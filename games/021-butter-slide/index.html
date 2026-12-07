@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trượt bơ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bs-canvas" width="1080" height="1920" aria-hidden="true"></canvas>
+  <div id="bs-top">
+    <div id="bs-title">TRƯỢT BƠ</div>
+    <div id="bs-sub">Nhấp lên bếp · áo khoác tất cả 4 góc trước khi bơ tan chảy!</div>
+    <div id="bs-hud">
+      <span id="bs-round">HIỆP 1</span>
+      <span id="bs-timer">⏱ 1:30</span>
+      <span id="bs-wins">🏆 0 bình phủ</span>
+      <span id="bs-losses">💧 0 chảo bị mất</span>
+    </div>
+    <div id="bs-corners">
+      <span class="bs-corner-icon" data-corner="0">⬢ TÂY BẮC</span>
+      <span class="bs-corner-icon" data-corner="1">⬢ · KHÔNG</span>
+      <span class="bs-corner-icon" data-corner="2">⬢ TÂY NAM</span>
+      <span class="bs-corner-icon" data-corner="3">⬢ ĐÔNG NAM</span>
+    </div>
+  </div>
+  <div id="bs-stove">
+    <div id="bs-pan">
+      <div id="bs-ring"></div>
+      <div class="bs-corner-zone" data-corner="0"><span>NHÓM:</span></div>
+      <div class="bs-corner-zone" data-corner="1"><span>KHÔNG</span></div>
+      <div class="bs-corner-zone" data-corner="2"><span>SƯ PHỤ</span></div>
+      <div class="bs-corner-zone" data-corner="3"><span>- ĐÚNG RỒI.</span></div>
+      <div id="bs-wet"></div>
+      <div id="bs-butter"><div class="bs-butter-shine"></div><div id="bs-freeze-badge">❄️</div></div>
+      <div id="bs-tags"></div>
+      <div id="bs-handle"></div>
+      <div id="bs-sizzle"><span>~</span><span>~</span><span>~</span><span>~</span><span>~</span></div>
+    </div>
+  </div>
+  <div id="bs-bars">
+    <div id="bs-butter-bar"></div>
+    <div id="bs-temp-bar"></div>
+  </div>
+  <div id="bs-status">Kéo cái chảo hoặc sử dụng các phím mũi tên để nghiêng · thích nghiêng hướng theo hướng yêu thích của đám đông!</div>
+  <div id="bs-feed"></div>
+  <div id="bs-ticker">🎁 Cung cấp cuối cùng:</div>
+  <div id="bs-bottom">
+    <div id="bs-cta">Nghiêng chảo để viên bơ lướt qua mọi góc trước khi tan hết.</div>
+  </div>
+  <div id="bs-overlay" class="hidden">
+    <div id="bs-overlay-card">
+      <div id="bs-overlay-emoji">🎉</div>
+      <div id="bs-overlay-title">NỒI PHỦ!</div>
+      <div id="bs-overlay-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

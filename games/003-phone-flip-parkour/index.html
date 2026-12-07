@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Parkour lật điện thoại · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1080" height="1920"></canvas>
+  <div id="hud-top">
+    <div id="game-title">PARKOUR LẬT ĐIỆN THOẠI</div>
+    <div id="course-label">CHẶNG 1 / 15</div>
+    <div id="timer-row"><span id="run-timer">0:00</span><span id="best-timer">TỐT NHẤT ·</span></div>
+    <div id="battery-wrap"></div>
+    <div id="status-line">Nhấp vào THẢ TIM để sạc điện thoại!</div>
+  </div>
+  <div id="vote-panel">
+    <div class="vote-title">Bình luận TRÁI hoặc PHẢI để điều hướng</div>
+    <div id="vote-bars">
+      <div class="vote-side left"><span class="vote-arrow">&#8592; TRÁI</span><div class="vote-track"><div id="vote-left-fill" class="vote-fill"></div></div><span id="vote-left-count">0</span></div>
+      <div class="vote-side right"><span id="vote-right-count">0</span><div class="vote-track"><div id="vote-right-fill" class="vote-fill"></div></div><span class="vote-arrow">PHẢI &#8594;</span></div>
+    </div>
+    <div id="vote-hint">Định hướng được bỏ phiếu nhiều nhất đẩy điện thoại mỗi 2 giây</div>
+  </div>
+  <div id="feed-panel">
+    <div class="panel-title">🔴 ĐƯỜNG TRUYỀN TRỰC TIẾP</div>
+    <div id="feed"></div>
+  </div>
+  <div id="stall-prompt" class="hidden">⚡ PIN CẠN · THẢ TIM ĐỂ SẠC!</div>
+  <div id="banner" class="hidden"></div>
+  <div id="win-screen" class="hidden">
+    <div class="win-inner">
+      <div class="win-title">&#127942; ĐÃ QUA CẢ 15 CHẶNG!</div>
+      <div id="win-time">Thời gian chạy: ·</div>
+      <div id="win-best">Thời gian tốt nhất: ·</div>
+      <div class="win-sub">Một cuộc chạy mới sẽ bắt đầu sớm…</div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

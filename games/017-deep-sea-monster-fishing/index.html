@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Câu quái vật biển sâu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ds-top">
+    <div id="ds-title">CÂU QUÁI VẬT BIỂN SÂU</div>
+    <div id="ds-round-line"><span id="ds-round">HIỆP 1</span><span id="ds-top-puller">Tấm trên: ·</span></div>
+    <div id="ds-depth-line"><span id="ds-depth">Độ sâu: 100 m</span><span id="ds-status">Chat, quay lại!</span></div>
+    <div id="ds-heat"></div>
+  </div>
+  <div id="ds-scene">
+    <canvas id="ds-canvas" width="1032" height="1152" aria-hidden="true"></canvas>
+    <div id="ds-rays"></div>
+    <div id="ds-surface">🌊 BỀ MẶT</div>
+    <div id="ds-boat">🚤</div>
+    <div id="ds-line"></div>
+    <div id="ds-bubbles"></div>
+    <div id="ds-monster" aria-hidden="true">
+      <div class="ds-body"></div><div class="ds-eyes"></div>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div id="ds-monster-label">CON QUÁI VẬT</div>
+    <div id="ds-gauge"><div id="ds-gauge-fill"></div><div id="ds-gauge-mark">0 m</div></div>
+    <div id="ds-sub" class="hidden">🚢💣</div>
+    <div id="ds-bomb" class="hidden">💣</div>
+    <button id="ds-mute" type="button" aria-label="Bật hoặc tắt tiếng">🔊</button>
+    <div id="ds-callout" class="hidden"></div>
+    <div id="ds-combo" class="hidden"></div>
+  </div>
+  <div id="ds-mid">
+    <div id="ds-stats">
+      <span id="ds-pull">Công suất kéo: 0 m/s</span>
+      <span id="ds-catches">Tác: 0</span>
+      <span id="ds-snaps">Tấm: 0</span>
+    </div>
+    <div id="ds-cols">
+      <div id="ds-lb-col"><div class="ds-col-h">🏆 CÁC MÁY KÉO CAO</div><div id="ds-leaderboard"></div></div>
+      <div id="ds-feed-col"><div class="ds-col-h">🌊 CHẤT NUÔI CHO THỦY THỦ ĐOÀN</div><div id="ds-feed"></div></div>
+    </div>
+  </div>
+  <div id="ds-bottom">
+    <div id="ds-cta">Cả phòng phối hợp kéo dây để đưa con vật từ biển sâu lên mặt nước.</div>
+  </div>
+  <div id="ds-overlay" class="hidden">
+    <div id="ds-overlay-card">
+      <div id="ds-overlay-emoji">🐙</div>
+      <div id="ds-overlay-title"></div>
+      <div id="ds-overlay-sub"></div>
+      <div id="ds-overlay-top"></div>
+      <div id="ds-overlay-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

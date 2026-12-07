@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hộp gạch · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bb-header">
+    <div id="bb-title">HỘP GẠCH</div>
+    <div id="bb-hud">
+      <div class="bb-hud-box"><span class="bb-hud-k">📦 THÙNG</span><span id="bb-boxnum" class="bb-hud-v">#1</span></div>
+      <div class="bb-hud-box"><span class="bb-hud-k">🧱 CÁC KHỐI</span><span id="bb-blocks" class="bb-hud-v">0</span></div>
+      <div class="bb-hud-box"><span class="bb-hud-k">✅ HOÀN THÀNH</span><span id="bb-completed" class="bb-hud-v">0</span></div>
+      <div class="bb-hud-box"><span class="bb-hud-k">📈 SẴN SÀNG</span><span id="bb-fill-num" class="bb-hud-v">0%</span></div>
+    </div>
+    <div id="bb-fill-bar"><span id="bb-fill-fill"></span></div>
+    <div id="bb-status">💬 Hãy bình luận bất cứ điều gì để giảm một khối · lấp đầy hộp đến dòng TOP!</div>
+  </div>
+  <div id="bb-scene">
+    <canvas id="bb-canvas" width="1032" height="900"></canvas>
+    <div id="bb-box">
+      <div id="bb-topline"><span id="bb-topline-flag">🚩 LẦU CAO</span></div>
+      <div id="bb-pile"></div>
+      <div id="bb-falling"></div>
+      <div id="bb-glass-shine"></div>
+    </div>
+    <div id="bb-hero"><span id="bb-hero-body">👷</span><span id="bb-hero-hammer">🔨</span></div>
+    <div id="bb-celebrate" class="hidden">
+      <div id="bb-celebrate-emoji">🎉</div>
+      <div id="bb-celebrate-title">THÙNG ĐẦY ĐỦ!</div>
+      <div id="bb-celebrate-sub"></div>
+    </div>
+    <div id="bb-fx"></div>
+  </div>
+  <div id="bb-mid">
+    <div id="bb-top-title">🏆 CÁC NHÀ XÂY DỰNG HÀNG ĐẦU</div>
+    <div id="bb-top"></div>
+    <div id="bb-feed"></div>
+  </div>
+  <div id="bb-bottom">
+    <div id="bb-cta">Góp khối gạch vào hộp kính cho đến khi chạm vạch trên cùng.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

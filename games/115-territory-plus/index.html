@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mở rộng lãnh thổ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="tp-header">
+    <div id="tp-title">MỞ RỘNG LÃNH THỔ</div>
+    <div id="tp-subtitle">Bình luận số của quốc gia để tô bản đồ và chiếm lâu đài!</div>
+    <div id="tp-hud">
+      <div class="tp-hud-box"><span class="tp-hud-k">⏱️ HIỆP</span><span id="tp-timer" class="tp-hud-v">--</span></div>
+      <div class="tp-hud-box"><span class="tp-hud-k">🏆 LÃNH ĐẠO</span><span id="tp-leader" class="tp-hud-v">—</span></div>
+      <div class="tp-hud-box"><span class="tp-hud-k">🏰 CÁC LÂU ĐÀI BỊ CHIẾM</span><span id="tp-castles" class="tp-hud-v">0</span></div>
+      <div class="tp-hud-box"><span class="tp-hud-k">⚪ · BÓNG CUỘN</span><span id="tp-balls" class="tp-hud-v">0</span></div>
+    </div>
+    <div id="tp-countries"></div>
+  </div>
+  <div id="tp-scene">
+    <div id="tp-banner">💬 BÌNH LUẬN A NUMBER TO THAM GIA!</div>
+    <canvas id="tp-canvas" width="1032" height="880"></canvas>
+    <div id="tp-tension" style="display:none"></div>
+    <div id="tp-attract" style="display:none"><div id="tp-attract-emoji">🔢</div><div id="tp-attract-big">Bình luận 1 · 6</div><div id="tp-attract-small">Chọn đất nước của bạn · quả bóng của bạn sinh ra</div></div>
+    <div id="tp-status">Chọn số phía trên để bóng xuất hiện theo màu của đội bạn.</div>
+    <div id="tp-moment">🎁 Quà = Đội Bão Castle · ❤️ ▪ 50 trái tim = miếng sơn · 🔁 chia sẻ bóng thưởng · ➕ Theo sau = Bóng cờ</div>
+    <div id="tp-ceremony" class="hidden">
+      <div id="tp-ceremony-emoji">🏆</div>
+      <div id="tp-ceremony-title">NGƯỜI CHIẾN THẮNG!</div>
+      <div id="tp-ceremony-sub"></div>
+      <div id="tp-ceremony-stand"></div>
+      <div id="tp-ceremony-recap"></div>
+    </div>
+    <div id="tp-fx"></div>
+  </div>
+  <div id="tp-mid">
+    <div id="tp-last">⚪ Những quả bóng vẽ mỗi tế bào mà chúng lăn lại.</div>
+    <div class="tp-cols">
+      <div class="tp-col"><div class="tp-col-title">🎨 CÁC HỌA SĨ HÀNG ĐẦU</div><div id="tp-board"></div></div>
+      <div class="tp-col"><div class="tp-col-title">🏰 CHÂN ĐÀI</div><div id="tp-castlewatch"></div></div>
+      <div class="tp-col"><div class="tp-col-title">📣 ĐỒ ĂN CHIẾN TRANH</div><div id="tp-feed"></div></div>
+    </div>
+  </div>
+  <div id="tp-bottom">
+    <div id="tp-cta">💬 bình luận <b>1–6</b> để tham gia / công tắc · 🎁 trái bóng nhỏ 1 · trung bình 3 · lớn 6 · 2000+10 bi bão · Phần lớn các bản đồ được vẽ thắng</div>
+    <div id="tp-streamer">
+      <button id="tp-btn-start" type="button">▶️ ▶ Bắt đầu chiến tranh (S)</button>
+      <button id="tp-btn-end" type="button">🏁 Kết thúc vòng (E)</button>
+      <button id="tp-btn-bots" type="button">🤖 Bots: BẬT</button>
+      <button id="tp-btn-reset" type="button">· Đặt lại (R)</button>
+      <button id="tp-btn-mute" type="button">🔊 Đang bật tiếng</button>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

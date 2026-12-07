@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đường tới lâu đài · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="cr-header">
+    <div id="cr-title">ĐƯỜNG TỚI LÂU ĐÀI</div>
+    <div id="cr-subtitle">Đạp xe thư thái tới tòa lâu đài trước khi mặt trời lặn.</div>
+    <div id="cr-hud">
+      <div class="cr-hud-box"><span class="cr-hud-k">🗺️ ĐẤT</span><span id="cr-land" class="cr-hud-v">Khu rừng</span></div>
+      <div class="cr-hud-box"><span class="cr-hud-k">🏰 CÁC LÂU ĐÀI ĐÃ ĐẠT ĐƯỢC</span><span id="cr-castles" class="cr-hud-v">0</span></div>
+      <div class="cr-hud-box"><span class="cr-hud-k">🛣️ KHOẢNG CÁCH</span><span id="cr-distance" class="cr-hud-v">0 m</span></div>
+      <div class="cr-hud-box"><span class="cr-hud-k">💨 TỐC ĐỘ</span><span id="cr-speed" class="cr-hud-v">0</span></div>
+    </div>
+    <div id="cr-bars">
+      <div id="cr-progress-bar"></div>
+      <div id="cr-scenery-bar"></div>
+    </div>
+  </div>
+  <div id="cr-scene">
+    <div id="cr-banner">🌿 CỎ XANH</div>
+    <canvas id="cr-canvas" width="1032" height="1060"></canvas>
+    <div id="cr-seats" class="hidden"></div>
+    <div id="cr-status">🚴 Con đường yên tĩnh và vàng. Nhận xét cho lá, quà tặng cho phép thuật.</div>
+    <div id="cr-moment">💨 gió nhỏ = đuôi · 🛡️ bình phương = lá chắn · 🎈 khí cầu lớn = · 🐉 Con rồng trời 2000+</div>
+    <div id="cr-ceremony" class="hidden">
+      <div id="cr-ceremony-emoji">🏰🌅🎉</div>
+      <div id="cr-ceremony-title">ANH ĐÃ ĐẾN LÂU ĐÀI RỒI!</div>
+      <div id="cr-ceremony-sub"></div>
+      <div id="cr-ceremony-stand"></div>
+    </div>
+    <div id="cr-fx"></div>
+  </div>
+  <div id="cr-mid">
+    <div id="cr-last">🏕️ Khi người cưỡi ngựa nghỉ ngơi, hãy nói tên mình ngồi trước ngọn lửa.</div>
+    <div class="cr-cols">
+      <div class="cr-col"><div class="cr-col-title">✨ NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div><div id="cr-helpers"></div></div>
+      <div class="cr-col"><div class="cr-col-title">🏮 ĐÈN ĐÈN</div><div id="cr-lanterns"></div></div>
+      <div class="cr-col"><div class="cr-col-title">🌸 CHẤT NUÔI ĐƯỜNG</div><div id="cr-feed"></div></div>
+    </div>
+  </div>
+  <div id="cr-bottom">
+    <div id="cr-cta">💬 Thông điệp chat = petal (ăn tại lửa khi nghỉ) · 🎁 đuôi gió / khiên / khinh khí cầu / rồng · ❤️ lượt thả tim fill the scenery · 🔁 Chia sẻ = tan rã cánh hoa · ➕ Hãy theo dõi = đèn</div>
+    <div id="cr-streamer"><button id="cr-btn-auto" type="button">🤖 Autopilot: BẬT</button><button id="cr-btn-pedal" type="button">🚴 Đạp (Hold Space)</button><button id="cr-btn-rest" type="button">🏕️ Ngơi dậy ngay bây giờ (C)</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

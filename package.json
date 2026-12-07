@@ -1,0 +1,15 @@
+{
+  "name": "tiktok-live-games-vi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "120 trò chơi TikTok LIVE với chế độ mô phỏng tiếng Việt",
+  "scripts": {
+    "start": "node LOCAL-SERVER.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "tiktok-live-connector": "2.5.0"
+  }
+}

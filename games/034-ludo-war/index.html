@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đại chiến cờ cá ngựa · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="lw-header">
+    <div id="lw-title">ĐẠI CHIẾN CỜ CÁ NGỰA</div>
+    <div id="lw-subtitle">Bốn đội Neon, một bảng · thích chơi xúc xắc!</div>
+    <div id="lw-teams"></div>
+    <div id="lw-turnbar">
+      <div id="lw-turn"><span id="lw-turn-label">CHUYỂN LẠI</span><span id="lw-turn-team">ĐỎ</span></div>
+      <div id="lw-meter-wrap"><div id="lw-meter"></div><div id="lw-votes">💬 Nhận phiếu 1 · 4 để chọn cái đinh nào di chuyển</div></div>
+      <div id="lw-timer"><span id="lw-timer-label">⏱ · QUAY ĐẦU VÀO</span><span id="lw-countdown">8s</span></div>
+      <div id="lw-dicebox"><span id="lw-dice-label">ĐỒ CHƠI ĐỐM</span><span id="lw-dice">🎲</span></div>
+    </div>
+  </div>
+  <div id="lw-canvas-wrap">
+    <canvas id="lw-canvas" width="1080" height="1080"></canvas>
+    <div id="lw-winner-overlay" class="hidden">
+      <div id="lw-winner-card">
+        <div id="lw-winner-emoji">🏆</div>
+        <div id="lw-winner-title">NGƯỜI CHIẾN THẮNG!</div>
+        <div id="lw-winner-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="lw-status">💬 Bình luận ĐỎ / XANH LAM / XANH LÁ / VÀNG to tham gia — ❤️ lượt thả tim roll!</div>
+  <div id="lw-mid">
+    <div class="lw-panel">
+      <div id="lw-top-title">🔝 CÁC CẦU THỦ HÀNG ĐẦU</div>
+      <div id="lw-top"></div>
+    </div>
+    <div class="lw-panel">
+      <div class="lw-panel-title">⚔️ · ĐÁNH GIÁ CHIẾN ĐẤU</div>
+      <div id="lw-feed"></div>
+    </div>
+  </div>
+  <div id="lw-bottom">
+    <div id="lw-cta">Chọn một trong bốn màu và đưa quân cờ về chuồng.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

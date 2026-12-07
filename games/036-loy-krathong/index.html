@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lễ hội Loy Krathong · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="lk-header">
+    <div id="lk-title">LỄ HỘI LOY KRATHONG</div>
+    <div id="lk-subtitle">Gửi quà để thả hoa đăng trên sông đêm và cùng thu gom.</div>
+    <div id="lk-hud">
+      <div id="lk-round"><span id="lk-round-label">HIỆP</span><span id="lk-round-num">1</span></div>
+      <div id="lk-timer"><span id="lk-timer-label">⏱ · SÔNG SAO TRONG</span><span id="lk-countdown">0:45</span></div>
+      <div id="lk-kcount"><span id="lk-kcount-label">🪷 TRÊN SÔNG</span><span id="lk-kcount-num">0</span></div>
+      <div id="lk-star"><span id="lk-star-label">⭐ NGÔI SAO SÔNG TIẾP THEO</span><span id="lk-star-name">—</span></div>
+    </div>
+  </div>
+  <div id="lk-canvas-wrap">
+    <canvas id="lk-canvas" width="1080" height="1150"></canvas>
+    <div id="lk-star-overlay" class="hidden">
+      <div id="lk-star-card">
+        <div id="lk-star-emoji">⭐</div>
+        <div id="lk-star-title">NGÔI SAO SÔNG!</div>
+        <div id="lk-star-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="lk-status">💬 Bơi / HUK / THUYỀN để phóng · quà tặng lơ lửng tiền xu krathong!</div>
+  <div id="lk-mid">
+    <div id="lk-left">
+      <div id="lk-top-title">🏆 NHỮNG NGƯỜI SƯU TẬP HÀNG ĐẦU</div>
+      <div id="lk-top"></div>
+      <div class="lk-legend">
+        <div class="lk-legend-row"><span>🏊 TRƯỢT BƠI</span><span>Chậm · 1 cho mỗi bắt</span></div>
+        <div class="lk-legend-row"><span>🎣 CÂY ĐẬP</span><span>rút tiền từ ngân hàng</span></div>
+        <div class="lk-legend-row"><span>⛵ · THUYỀN</span><span>Nhanh · mang 3</span></div>
+      </div>
+    </div>
+    <div id="lk-right">
+      <div id="lk-feed-title">🪷 SẢN PHẨM NUÔI BÊN BỜ SÔNG</div>
+      <div id="lk-feed"></div>
+      <div class="lk-legend">
+        <div class="lk-legend-row"><span>🎁 NHỮNG MÓN QUÀ</span><span>10 · 50 · Vàng 200</span></div>
+        <div class="lk-legend-row"><span>❤️ ❤ 25 LƯỢT THÍCH</span><span>tăng cường hiện tại cho bạn</span></div>
+        <div class="lk-legend-row"><span>➕ · THEO DÕI</span><span>🏮 lantern · ×2 radius 30s</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="lk-bottom">
+    <div id="lk-cta">💬 <b>BƠI</b> Chậm, 1/ctch ·  <b>MẮC CÂU</b> ♫ Kéo từ ngân hàng ♫ ·  <b>THUYỀN</b> fast, carries 3 &nbsp;•&nbsp; 🎁 10 / 50 / golden 200 🪙 &nbsp;•&nbsp; ❤️ 25 lượt thả tim = current boost &nbsp;•&nbsp; 🔁 Chia sẻ = free krathong &nbsp;•&nbsp; ➕ Theo dõi = lantern ×2 radius</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

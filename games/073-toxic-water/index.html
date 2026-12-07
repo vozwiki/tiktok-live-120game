@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vùng nước độc · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="tw-header">
+    <div id="tw-title">VÙNG NƯỚC ĐỘC</div>
+    <div id="tw-subtitle">Những món quà đẩy tôi, khóa tôi vào hoặc thả lũ quái vật!</div>
+    <div id="tw-hud">
+      <div class="tw-hud-box"><span class="tw-hud-k">⏱️ · CHẠY</span><span id="tw-timer" class="tw-hud-v">--</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">🏁 TẤT NHIÊN</span><span id="tw-course" class="tw-hud-v">1</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">🧱 KHỐI</span><span id="tw-block" class="tw-hud-v">0/10</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">🏆 TỐT NHẤT</span><span id="tw-best" class="tw-hud-v">—</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">💀 THẤT</span><span id="tw-falls" class="tw-hud-v">0</span></div>
+    </div>
+    <div id="tw-progress-wrap"><span>🏃</span><div id="tw-progress"><div id="tw-progress-fill"></div></div><span>🚪 KHẢ NĂNG RA</span></div>
+    <div id="tw-next">☣️ · Bấm vào khối · Đừng chạm vào nước độc!</div>
+  </div>
+  <div id="tw-scene">
+    <canvas id="tw-canvas" width="1032" height="1100"></canvas>
+    <div id="tw-warning" class="hidden"></div>
+    <div id="tw-floaters"></div>
+    <div id="tw-legacy">
+      <div id="tw-fog">🌫️ &nbsp; 👁️ &nbsp;&nbsp; 🌫️ &nbsp;&nbsp;&nbsp; 👁️ 👁️ &nbsp; 🌫️</div>
+      <div id="tw-course-view">
+        <div id="tw-blocks"></div>
+        <div id="tw-player">🏃</div>
+        <div id="tw-cage" class="hidden">🔒<span id="tw-cage-count"></span></div>
+        <div id="tw-monster" class="hidden">🐙</div>
+      </div>
+      <div id="tw-water"><span id="tw-water-eyes">👁️ &nbsp;&nbsp; 🫧 &nbsp; 👁️ 👁️ &nbsp;&nbsp; 🫧 &nbsp; 👁️</span></div>
+    </div>
+    <div id="tw-callout">🎁 Không phá hoại nào nữa · quà đẩy, lồng và thả quái vật!</div>
+    <div id="tw-moment">☣️ · Những bong bóng nước... những con quái vật đang nhìn từ dưới.</div>
+    <div id="tw-results" class="hidden">
+      <div id="tw-results-emoji">🏆🚪🎉</div>
+      <div id="tw-results-title">ĐIỂM ĐI!</div>
+      <div id="tw-results-sub"></div>
+      <div id="tw-results-stats"></div>
+    </div>
+    <div id="tw-fx"></div>
+  </div>
+  <div id="tw-mid">
+    <div class="tw-cols">
+      <div class="tw-col"><div class="tw-col-title">😈 NHỮNG KẺ PHÁ HOẠI HÀNG ĐẦU</div><div id="tw-saboteurs"></div></div>
+      <div class="tw-col"><div class="tw-col-title">💚 NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div><div id="tw-helpers"></div></div>
+      <div class="tw-col"><div class="tw-col-title">☣️ · LƯỢNG THỨC ĂN</div><div id="tw-feed"></div></div>
+    </div>
+  </div>
+  <div id="tw-bottom">
+    <div id="tw-cta">🎁 Small = ĐẨY · 🎁 Cái lồng vừa = LLL-LÊN · 🎁 Lớn = TIẾNG TÂM · ❤️ ♪ Trái tim / Chia sẻ / _ Theo sau đều đặn ♪ · 💬 Bình luận = cheers &amp; taunts · ⌨️ SPACE = nhảy lên</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

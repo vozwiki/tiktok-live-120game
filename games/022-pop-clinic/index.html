@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phòng khám nặn mụn · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="pc-canvas" width="1080" height="1920" aria-hidden="true"></canvas>
+  <div id="pc-top">
+    <div id="pc-title">PHÒNG KHÁM NẶN MỤN</div>
+    <div id="pc-sub">Mỗi món quà trồng một chỗ mới với tên của bạn · pop tất cả chúng!</div>
+    <div id="pc-hud">
+      <span id="pc-remaining">🔴 0 điểm</span>
+      <span id="pc-popped">💥 0 đã phát hiện tối nay</span>
+      <span id="pc-tool">🗜️ Máy nén</span>
+      <span id="pc-mode">KHÔNG TẬN CÙNG</span>
+    </div>
+  </div>
+  <div id="pc-skin">
+    <div id="pc-spots"></div>
+    <div id="pc-splats"></div>
+    <div id="pc-tool-el" class="hidden"><div class="pc-tool-prong p1"></div><div class="pc-tool-prong p2"></div><div class="pc-tool-label">🗜️</div></div>
+    <div id="pc-empty">Da sạch sẽ... quà tặng trồng những vết bẩn mới!</div>
+  </div>
+  <div id="pc-active">
+    <div id="pc-active-card">
+      <div id="pc-active-who">Nhấn một điểm để làm việc trên nó</div>
+      <div id="pc-active-type"></div>
+      <div id="pc-pressure-bar"></div>
+    </div>
+    <button id="pc-squeeze-btn" type="button">💥 SQUEEZE / KÉO</button>
+    <div id="pc-tools">
+      <button id="pc-tool-squeezer" type="button" class="active">🗜️ Máy nén</button>
+      <button id="pc-tool-tweezers" type="button">🔧 Tấm bông</button>
+    </div>
+  </div>
+  <div id="pc-feed"></div>
+  <div id="pc-bottom">
+    <div id="pc-queue">⏳ · 0 điểm chờ đợi trong hàng</div>
+    <div id="pc-cta">🎁 Bất kỳ món quà nào = một nơi mới · ❤️ ♪ Trái tim mạnh mẽ ♪ Thắt chặt lần tới · ➕ Theo sau = điểm nhỏ · 🔁 Chia sẻ = điểm ưu tiên, bật tiếp theo</div>
+    <button id="pc-reset-btn" type="button">🧹 ĐƠN VỊ ĐẶT LẠI</button>
+  </div>
+  <div id="pc-overlay" class="hidden">
+    <div id="pc-overlay-card">
+      <div id="pc-overlay-emoji">✨</div>
+      <div id="pc-overlay-title">MẤY CÁI DA SẠCH!</div>
+      <div id="pc-overlay-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chồng quà bất tận · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pp-top">
+    <div id="pp-title">CHỒNG QUÀ BẤT TẬN</div>
+    <div id="pp-counter"><span id="pp-collected">0</span> / <span id="pp-target">100,000</span> quà tặng</div>
+    <div id="pp-bar"></div>
+    <div id="pp-santa-line">Hô hô hô! Đống quà đang cao dần!</div>
+  </div>
+  <div id="pp-scene">
+    <canvas id="pp-canvas" width="1032" height="880"></canvas>
+    <div id="pp-sleigh">
+      <div id="pp-sleigh-emoji">🛷</div>
+      <div id="pp-sleigh-label">TRƯỢT TUYẾT</div>
+      <div id="pp-sleigh-fill"><div id="pp-sleigh-fill-bar"></div></div>
+      <div id="pp-sleigh-count">0 ngân hàng</div>
+    </div>
+    <div id="pp-helpers"></div>
+    <div id="pp-floaters"></div>
+    <div id="pp-claw" class="hidden">🪝</div>
+    <button id="pp-mute" type="button" aria-label="Bật hoặc tắt tiếng">🔊</button>
+    <div id="pp-callout" class="hidden"></div>
+    <div id="pp-combo" class="hidden"></div>
+  </div>
+  <div id="pp-mid">
+    <div id="pp-stats">
+      <span id="pp-pile">Lượng: 0</span>
+      <span id="pp-rate">Tiếp tục thu thập: 0/s</span>
+      <span id="pp-blaster">🔫 CẤP 1</span>
+    </div>
+    <div id="pp-workshop">Hội thảo: ·</div>
+    <div id="pp-feed"></div>
+  </div>
+  <div id="pp-bottom">
+    <div id="pp-cta">🎁 Quà tặng = presents (1 coin = 1 present) &nbsp;❤️ 10 lượt thả tim = lực hút pulse &nbsp;🐧 Quà nhỏ = penguin helper</div>
+  </div>
+  <div id="pp-overlay" class="hidden">
+    <div id="pp-overlay-card">
+      <div id="pp-overlay-emoji">🎄</div>
+      <div id="pp-overlay-title"></div>
+      <div id="pp-overlay-sub"></div>
+      <div id="pp-overlay-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

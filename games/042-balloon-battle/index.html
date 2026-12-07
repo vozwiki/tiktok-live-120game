@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đại chiến bóng bay · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bb-header">
+    <div id="bb-title">ĐẠI CHIẾN BÓNG BAY</div>
+    <div id="bb-hud">
+      <div class="bb-hud-box"><span class="bb-hud-k">⏱️ THỜI GIAN</span><span id="bb-timer" class="bb-hud-v">Phòng chờ</span></div>
+      <div class="bb-hud-box"><span class="bb-hud-k">👑 DẪN ĐẦU</span><span id="bb-leader" class="bb-hud-v">—</span></div>
+      <div class="bb-hud-box"><span class="bb-hud-k">🏁 MỤC TIÊU</span><span id="bb-target" class="bb-hud-v">1000</span></div>
+    </div>
+    <div id="bb-status">💬 Hãy bình luận về đất nước của bạn để tham gia vào quả bóng của nó!</div>
+  </div>
+  <div id="bb-sky">
+    <canvas id="bb-bg" width="1080" height="920"></canvas>
+    <canvas id="bb-canvas" width="1080" height="920"></canvas>
+    <div id="bb-sun">☀️</div>
+    <div class="bb-cloud" style="top:60px;left:60px;">☁️</div>
+    <div class="bb-cloud" style="top:150px;right:80px;">☁️</div>
+    <div class="bb-cloud" style="top:280px;left:180px;">☁️</div>
+    <div id="bb-finish">🏁 KẾT THÚC</div>
+    <div id="bb-track"></div>
+    <div id="bb-mountains">⛰️⛰️⛰️</div>
+    <div id="bb-fx"></div>
+  </div>
+  <div id="bb-mid">
+    <div id="bb-ticker">Không có quà nào · gửi một để nâng bóng của bạn!</div>
+    <div id="bb-bars-title">📊 TĂNG ĐỘ</div>
+    <div id="bb-bars"></div>
+    <div id="bb-feed"></div>
+  </div>
+  <div id="bb-bottom">
+    <div id="bb-cta">💬 Thông điệp chat cho quốc gia bạn (tên, mật mã hoặc cờ — e.g. Brazil, BR, ) · ❤️ Tim + 0,2 độ cao · 🎁 Nhỏ + 2, trung bình + 8 + lửa, lớn +25 + siêu điện thoại · 🔁 Chia sẻ + 3 · ➕ Đang theo + 5 · 💥 Đại bác bắn liên tục 8 tên vào đầu bọn chúng!</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

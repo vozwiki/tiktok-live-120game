@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Leo dây giữa trời · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sr-header">
+    <div id="sr-title">LEO DÂY GIỮA TRỜI</div>
+    <div id="sr-subtitle">Giữ bộ đi bộ cân bằng suốt cả đường qua · trò chuyện gửi chim bồ câu, quả bóng, gió và bão</div>
+    <div id="sr-hud">
+      <div class="sr-hud-box"><span class="sr-hud-k">📏 KHOẢNG CÁCH</span><span id="sr-distance" class="sr-hud-v">0%</span></div>
+      <div class="sr-hud-box"><span class="sr-hud-k">🎯 NHỮNG NỖ LỰC</span><span id="sr-attempts" class="sr-hud-v">●●●</span></div>
+      <div class="sr-hud-box"><span class="sr-hud-k">💨 GIÓ</span><span id="sr-wind" class="sr-hud-v">- Hơi yên tĩnh.</span></div>
+      <div class="sr-hud-box"><span class="sr-hud-k">🏆 ĐÃ QUA BÊN KIA</span><span id="sr-crossed" class="sr-hud-v">0</span></div>
+    </div>
+    <div id="sr-balance-wrap">
+      <div id="sr-balance-label">BALANCE · giữ cho người đi bộ tập trung</div>
+      <div id="sr-balance-track"><span id="sr-balance-danger-l"></span><span id="sr-balance-danger-r"></span><span id="sr-balance-marker"></span></div>
+      <div id="sr-balance-scale"><span>◀ · SỤP ĐỔ</span><span>VÙNG AN TOÀN</span><span>MÙA THU ▶</span></div>
+    </div>
+    <div id="sr-round-line">Hiệp 1 — rope 1× length, gentle breeze</div>
+  </div>
+  <div id="sr-canvas-wrap">
+    <canvas id="sr-canvas" width="1080" height="1000"></canvas>
+    <div id="sr-hazard"></div>
+    <div id="sr-win-overlay" class="hidden">
+      <div id="sr-win-card">
+        <div id="sr-win-emoji">🎉</div>
+        <div id="sr-win-title">- TRƯỢT QUA!</div>
+        <div id="sr-win-sub"></div>
+      </div>
+    </div>
+    <div id="sr-fall-overlay" class="hidden">
+      <div id="sr-win-card">
+        <div id="sr-win-emoji">🕸️</div>
+        <div id="sr-win-title">NHẬP VÀO LƯỚI!</div>
+        <div id="sr-fall-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="sr-mid">
+    <div id="sr-status">Di chuột sang trái hoặc phải, hoặc dùng phím ← và → để giữ thăng bằng. Nhân vật chỉ đi tiếp khi đã đứng vững.</div>
+    <div id="sr-feed"></div>
+    <div id="sr-buttons">
+      <button id="sr-left-btn" type="button">◀ NGHIÊNG TRÁI</button>
+      <button id="sr-right-btn" type="button">NGHIÊNG PHẢI ▶</button>
+    </div>
+  </div>
+  <div id="sr-bottom">
+    <div id="sr-cta">Dùng phím mũi tên giữ thăng bằng để qua dây giữa hai mái nhà.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

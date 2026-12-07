@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mèo ca sĩ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sc-header">
+    <div id="sc-title">MÈO CA SĨ</div>
+    <div id="sc-subtitle">GỬI QUÀ ĐỂ MÈO HÁT MỘT TRONG HAI MƯƠI BÀI TIẾNG VIỆT!</div>
+    <div id="sc-hud">
+      <div class="sc-hud-box"><span class="sc-hud-k">🎵 BÀI HÁT</span><span id="sc-songs" class="sc-hud-v">0</span></div>
+      <div class="sc-hud-box"><span class="sc-hud-k">🎯 ĐẶT MỤC TIÊU</span><span id="sc-goal" class="sc-hud-v">0 / 3</span></div>
+      <div class="sc-hud-box"><span class="sc-hud-k">🧾 ĐANG CHỜ</span><span id="sc-queue" class="sc-hud-v">0</span></div>
+      <div class="sc-hud-box"><span class="sc-hud-k">🎼 KHO BÀI HÁT</span><span id="sc-langs" class="sc-hud-v">20</span></div>
+    </div>
+    <div id="sc-goal-bar"></div>
+  </div>
+  <div id="sc-scene">
+    <canvas id="sc-canvas" width="1032" height="985"></canvas>
+    <div id="sc-banner">🎁 TẶNG QUÀ ĐỂ MÈO HÁT TẶNG BẠN!</div>
+    <div id="sc-lights">✨💡✨💡✨💡✨💡✨💡✨</div>
+    <div id="sc-curtain-left"></div>
+    <div id="sc-curtain-right"></div>
+    <div id="sc-spotlight"></div>
+    <div id="sc-song-title">🎵 Hãy gửi quà để tôi hát!</div>
+    <div id="sc-cat-wrap">
+      <span id="sc-costume"></span>
+      <span id="sc-cat">🐱</span>
+      <span id="sc-mic">🎤</span>
+      <span id="sc-eyes"></span>
+    </div>
+    <div id="sc-lyrics">♪ meo… ♪</div>
+    <div id="sc-gifter"></div>
+    <div id="sc-stage-floor"></div>
+    <div id="sc-status">🐾 Cô ấy ngồi yên giữa những món quà, lắc đuôi, xem trò chuyện.</div>
+    <div id="sc-moment">🎁 Small = bài hát · 🎩 trung bình = trang phục + bài hát · 🌟 lớn = severSTOPPS</div>
+    <div id="sc-ceremony" class="hidden"><div id="sc-ceremony-card">
+      <div id="sc-ceremony-emoji">🏆🐱🎤</div>
+      <div id="sc-ceremony-title">ĐẶT HOÀN CHỈNH · CUỐI CÙNG!</div>
+      <div id="sc-ceremony-face"></div>
+      <div id="sc-ceremony-sub"></div>
+      <div id="sc-ceremony-stand"></div></div>
+    </div>
+    <div id="sc-fx"></div>
+  </div>
+  <div id="sc-mid">
+    <div id="sc-last">💬 Gõ “hát” và tên bài để yêu cầu một bài hát!</div>
+    <div class="sc-cols">
+      <div class="sc-col"><div class="sc-col-title">🎁 TẶNG QUÀ NHIỀU NHẤT</div><div id="sc-gifters"></div></div>
+      <div class="sc-col"><div class="sc-col-title">🎵 CÁC YÊU CẦU</div><div id="sc-requests"></div></div>
+      <div class="sc-col"><div class="sc-col-title">🎤 ĐÁNH THỨC GIAI ĐOẠN</div><div id="sc-feed"></div></div>
+    </div>
+    <div id="sc-friends-title">💖 NHỮNG NGƯỜI BẠN MỚI</div>
+    <div id="sc-friends"></div>
+  </div>
+  <div id="sc-bottom">
+    <div id="sc-cta">🎁 Quà = Bài hát + tên của bạn trên sân khấu · 💬 <b>hát</b> + tên bài = yêu cầu · ❤️ 100 trái tim = trái tim-mắt · ➕ Xin mời theo sau. · 🔁 Chia sẻ = confetti</div>
+    <div id="sc-streamer"><button id="sc-btn-sing" type="button">🎤 Hãy hát đi.</button><button id="sc-btn-costume" type="button">🎩 Giói</button><button id="sc-btn-mute" type="button">🔇 Ngô</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

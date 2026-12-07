@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cuộc đua tuyết Giáng sinh · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sr-village">
+    <div id="sr-title">CUỘC ĐUA TUYẾT GIÁNG SINH</div>
+    <div id="sr-subtitle">Làm sạch tuyết, nấu nó thành cacao nóng, tăng trưởng hạm đội</div>
+    <div id="sr-hud">
+      <span id="sr-snow">❄️ · 0 / 100 tuyết</span>
+      <span id="sr-cocoa">☕ 0 ca cao</span>
+      <span id="sr-tool">🧹 Lỗ khử tay Lv 1</span>
+      <span id="sr-part">📍 Thành phố Phần 1 / 6</span>
+    </div>
+    <div id="sr-map"></div>
+    <div id="sr-progress-track"><span id="sr-progress-fill"></span></div>
+  </div>
+  <div id="sr-street">
+    <canvas id="sr-canvas" width="1080" height="860"></canvas>
+    <div id="sr-frozen" class="hidden">🧊 KHÔNG KHÍ ĐÓNG BĂNG!</div>
+    <div id="sr-status">Làm sạch tuyết…</div>
+  </div>
+  <div id="sr-mid">
+    <div id="sr-boost-label">⚡ LỰC HÚT BOOST <span id="sr-boost-state">tắt</span></div>
+    <div id="sr-boost-track"><span id="sr-boost-fill"></span></div>
+    <div id="sr-feed"></div>
+    <div id="sr-buttons">
+      <button id="sr-vacuum-btn" type="button">🌀 VACUUM BURST (+5 tuyết)</button>
+      <button id="sr-upgrade-btn" type="button">⬆️ · MUA NÂNG CẤP CÔNG CỤ</button>
+    </div>
+    <div id="sr-ticker">📣 Tham gia: Chào mừng đến với Tuyết Rush · hút bụi tuyết!</div>
+  </div>
+  <div id="sr-bottom">
+    <div id="sr-cta">Gom tuyết và nâng cấp máy hút để dọn được những đống tuyết lớn hơn.</div>
+  </div>
+  <div id="sr-overlay" class="hidden">
+    <div id="sr-overlay-card">
+      <div id="sr-overlay-emoji">🏆</div>
+      <div id="sr-overlay-title"></div>
+      <div id="sr-overlay-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

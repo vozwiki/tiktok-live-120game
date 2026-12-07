@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đại chiến người que · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sb-header">
+    <div id="sb-title">ĐẠI CHIẾN NGƯỜI QUE</div>
+    <div id="sb-subtitle">TYPPFOP VÀO — cây gậy cuối cùng thắng!</div>
+    <div id="sb-hud">
+      <div class="sb-hud-box"><span class="sb-hud-k">🎭 GIAI ĐOẠN</span><span id="sb-phase" class="sb-hud-v">PHÒNG CHỜ</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">⏱️ ĐỒNG HỒ</span><span id="sb-timer" class="sb-hud-v">--</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">🥊 CHIẾN BINH</span><span id="sb-alive" class="sb-hud-v">0</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">👑 TRÒN</span><span id="sb-round" class="sb-hud-v">1</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">🏆 NHÀ VÔ ĐỊCH</span><span id="sb-champion" class="sb-hud-v">—</span></div>
+    </div>
+    <div id="sb-progress"></div>
+  </div>
+  <div id="sb-scene">
+    <canvas id="sb-canvas" width="1032" height="1000"></canvas>
+    <div id="sb-banner" class="lobby">⏳ · LÁBY · gõ ĐẤU để rơi vào!</div>
+    <div id="sb-legacy">
+      <div id="sb-arena"><div id="sb-arena-ring"></div><div id="sb-fighter-layer"></div></div>
+    </div>
+    <div id="sb-queue"></div>
+    <div id="sb-moment">🥊 Gõ Đấu và máy đánh của bạn rơi vào đấu trường!</div>
+    <div id="sb-ceremony" class="hidden">
+      <div id="sb-ceremony-card">
+        <div id="sb-ceremony-emoji">👑🥊🎉</div>
+        <div id="sb-ceremony-title">- THẰNG VÔ ĐỊCH!</div>
+        <div id="sb-ceremony-face"></div>
+        <div id="sb-ceremony-sub"></div>
+        <div id="sb-ceremony-stand"></div>
+      </div>
+    </div>
+    <div id="sb-fx"></div>
+  </div>
+  <div id="sb-mid">
+    <div id="sb-last">🥊 Không có trận thua trận nào · quà tặng là những động thái đặc biệt, bình luận đấm!</div>
+    <div class="sb-cols">
+      <div class="sb-col"><div class="sb-col-title">💥 HƯ HẠI TRÊN CÙNG</div><div id="sb-leaderboard"></div></div>
+      <div class="sb-col"><div class="sb-col-title">🥊 ĐÁNH THỨC ĂN ĐỤNG ĐỤNG</div><div id="sb-feed"></div></div>
+    </div>
+  </div>
+  <div id="sb-bottom">
+    <div id="sb-cta">Bình luận tham gia để thả người que của bạn vào vòng đấu.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

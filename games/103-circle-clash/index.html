@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đấu trường vòng tròn · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="cc-header">
+    <div id="cc-title">ĐẤU TRƯỜNG VÒNG TRÒN</div>
+    <div id="cc-subtitle">Lời khuyên để thả vòng tròn của bạn · mỗi món quà làm cho nó phát triển!</div>
+    <div id="cc-hud">
+      <div class="cc-hud-box"><span class="cc-hud-k">⏱️ HIỆP</span><span id="cc-timer" class="cc-hud-v">0:00</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">👑 TỐI ĐA</span><span id="cc-leader" class="cc-hud-v">—</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">⭕ · KÍCH THƯỚC</span><span id="cc-size" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🔵 CHUYỆN</span><span id="cc-grid-count" class="cc-hud-v">0</span></div>
+    </div>
+    <div id="cc-bars">
+      <div id="cc-fuel-bar"></div>
+      <div id="cc-boost-bar"></div>
+    </div>
+  </div>
+  <div id="cc-scene">
+    <canvas id="cc-canvas" width="1032" height="980"></canvas>
+    <div id="cc-banner">💬 NHẮC LẠI ĐỂ THẢ VÒNG TRÒN CỦA ANH!</div>
+    <div id="cc-tower"></div>
+    <div id="cc-status">🔵 Các vòng tròn nhảy vọt · bình luận một quốc gia cho một vòng tròn cờ, quà tặng phát triển của bạn!</div>
+    <div id="cc-moment">🎁 Tiểu + 5% · trung bình +15% · lớn +30% + sóng xung kích!</div>
+    <div id="cc-ceremony" class="hidden">
+      <div id="cc-ceremony-emoji">👑🔵🎉</div>
+      <div id="cc-ceremony-title">CHUYỆN LỚN NHẤT!</div>
+      <div id="cc-ceremony-face"></div>
+      <div id="cc-ceremony-sub"></div>
+      <div id="cc-ceremony-stand"></div>
+    </div>
+    <div id="cc-fx"></div>
+  </div>
+  <div id="cc-mid">
+    <div id="cc-last">👑 Chuyện lớn nhất khi đồng hồ kết thúc · hoặc đầu tiên để kích thước mục tiêu · cai trị sân khấu!</div>
+    <div class="cc-cols">
+      <div class="cc-col"><div class="cc-col-title">🎁 CÁC NHÀ TRỒNG HÀNG ĐẦU</div><div id="cc-sponsors"></div></div>
+      <div class="cc-col"><div class="cc-col-title">👑 TRẬN THẮNG</div><div id="cc-wins"></div></div>
+      <div class="cc-col"><div class="cc-col-title">🔵 ĐỒ ĂN ARENA</div><div id="cc-feed"></div></div>
+    </div>
+  </div>
+  <div id="cc-bottom">
+    <div id="cc-cta">Vào đấu trường bằng lá cờ của bạn. Hãy giữ vòng tròn bật nảy trên sân.</div>
+    <div id="cc-streamer"><button id="cc-btn-start" type="button">👑 Trao vương miện</button><button id="cc-btn-next" type="button">⏭️ · Tiếp theo</button><button id="cc-btn-pause" type="button">⏸️ · Hỗng</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

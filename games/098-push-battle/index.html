@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đấu đẩy · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pb-header">
+    <div id="pb-title">ĐẤU ĐẨY</div>
+    <div id="pb-subtitle">Nhắc A hay B để đẩy!</div>
+    <div id="pb-hud">
+      <div class="pb-hud-box red"><span class="pb-hud-k">🔴 NHÓM A</span><span id="pb-count-a" class="pb-hud-v">0</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">⏱️ ĐỒNG HỒ</span><span id="pb-timer" class="pb-hud-v">0:25</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">🏆 VŨ KHÍ</span><span id="pb-round" class="pb-hud-v">1 · 0–0</span></div>
+      <div class="pb-hud-box blue"><span class="pb-hud-k">🔵 ĐỘI B</span><span id="pb-count-b" class="pb-hud-v">0</span></div>
+    </div>
+    <div id="pb-meter">
+      <span id="pb-meter-a">🔴 A</span>
+      <div id="pb-meter-track"><div id="pb-meter-center"></div><div id="pb-meter-fill"></div><div id="pb-meter-marker">💥</div></div>
+      <span id="pb-meter-b">B 🔵</span>
+    </div>
+    <div id="pb-power">
+      <div id="pb-power-a"></div>
+      <div id="pb-power-b"></div>
+    </div>
+  </div>
+  <div id="pb-scene">
+    <canvas id="pb-canvas" width="1032" height="960"></canvas>
+    <div id="pb-legacy">
+    <div id="pb-clouds">☁️ ☁️ ☁️ ☁️ ☁️</div>
+    <div id="pb-arena">
+      <div id="pb-edge-a">⬅️ · CẠNH</div>
+      <div id="pb-edge-b">Ê - DE - MA - XƠ</div>
+      <div id="pb-pushers-a" class="pb-pushers"></div>
+      <div id="pb-champ-a" class="pb-champ"><span class="pb-champ-face"></span><span class="pb-champ-emoji">🦍</span><span class="pb-champ-name">🔴 ĐỘI A VÔ ĐỊCH</span></div>
+      <div id="pb-clash">💥</div>
+      <div id="pb-champ-b" class="pb-champ"><span class="pb-champ-face"></span><span class="pb-champ-emoji">🦏</span><span class="pb-champ-name">🔵 B NHÀ VÔ ĐỊCH</span></div>
+      <div id="pb-pushers-b" class="pb-pushers"></div>
+      <div id="pb-platform"></div>
+    </div>
+    <div id="pb-lava">🌋🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🌋</div>
+    </div>
+    <div id="pb-banner">💥 Nhắc A hay B để đẩy!</div>
+    <div id="pb-callout" class="hidden"></div>
+    <div id="pb-moment">💪 Nhóm A hay B · mỗi bình luận và quà tặng đẩy vô địch của bạn!</div>
+    <div id="pb-ceremony" class="hidden">
+     <div id="pb-ceremony-card">
+      <div id="pb-ceremony-emoji">🏆💥🎉</div>
+      <div id="pb-ceremony-title">NHÓM A THẮNG TRẬN ĐẤU!</div>
+      <div id="pb-ceremony-face"></div>
+      <div id="pb-ceremony-sub"></div>
+      <div id="pb-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="pb-fx"></div>
+  </div>
+  <div id="pb-mid">
+    <div id="pb-last">💥 Các nhà vô địch khóa sừng · bình luận <b>A</b> hoặc <b>B</b> Đẩy!</div>
+    <div class="pb-cols">
+      <div class="pb-col"><div class="pb-col-title">🔴 ĐỨNG ĐẦU ĐỘI A</div><div id="pb-board-a"></div></div>
+      <div class="pb-col"><div class="pb-col-title">🔵 ĐỨNG ĐẦU ĐỘI B</div><div id="pb-board-b"></div></div>
+      <div class="pb-col"><div class="pb-col-title">💥 ĐÁNH GIÁ CHIẾN ĐẤU</div><div id="pb-feed"></div></div>
+    </div>
+  </div>
+  <div id="pb-bottom">
+    <div id="pb-cta">💬 Bình luận <b>A</b> hoặc <b>B</b> = Nhập + đẩy · 💬 bất kỳ tin nhắn chat = + 1 · ❤️ _10 trái tim = + 1 · 🎁 nhỏ +3 · trung bình + 8 · lớn + 20 + lắc màn hình · 🔁 Chia sẻ + 5 · ➕ Đang theo + 5 · Đẩy nhà vô địch của họ ra khỏi bờ vực — tốt nhất là 3 người!</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đại chiến lãnh thổ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="tw-header">
+    <div id="tw-title">ĐẠI CHIẾN LÃNH THỔ</div>
+    <div id="tw-subtitle">Nhận xét một quốc gia HÀM, CHÚA hoặc Số để tuyển dụng · quà khởi động các cuộc tấn công!</div>
+    <div id="tw-hud">
+      <div class="tw-hud-box"><span class="tw-hud-k">⏱️ HIỆP</span><span id="tw-timer" class="tw-hud-v">--</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">👑 KIỂM SOÁT</span><span id="tw-leader" class="tw-hud-v">—</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">⭐ VỐN ĐƯỢC LẤY</span><span id="tw-capitals" class="tw-hud-v">0</span></div>
+      <div class="tw-hud-box"><span class="tw-hud-k">🚀 CUỘC TẤN CÔNG TRỰC TIẾP</span><span id="tw-attacks" class="tw-hud-v">0</span></div>
+    </div>
+    <div id="tw-countries"></div>
+  </div>
+  <div id="tw-scene">
+    <div id="tw-banner">💬 TIẾNG: tin nhắn trò chuyện Brazil · 🇧🇷 · hay 1</div>
+    <canvas id="tw-canvas" width="1032" height="880"></canvas>
+    <div id="tw-tension" style="display:none"></div>
+    <div id="tw-attract" style="display:none"><div id="tw-attract-emoji">🎖️</div><div id="tw-attract-big">Nhận xét một quốc gia</div><div id="tw-attract-small">tên, cờ hoặc số · tất cả tham gia bạn</div></div>
+    <div id="tw-status">Chọn quốc gia của bạn · tên, biểu tượng biểu tượng cờ, hoặc số tất cả làm việc.</div>
+    <div id="tw-moment">🎁 tiểu đội · bình = bình · tên lửa lớn = · 2000+ = quỹ đạo tấn công</div>
+    <div id="tw-ceremony" class="hidden">
+      <div id="tw-ceremony-emoji">🏆</div>
+      <div id="tw-ceremony-title">CHIẾN THẮNG!</div>
+      <div id="tw-ceremony-sub"></div>
+      <div id="tw-ceremony-stand"></div>
+      <div id="tw-ceremony-recap"></div>
+    </div>
+    <div id="tw-fx"></div>
+  </div>
+  <div id="tw-mid">
+    <div id="tw-last">🎖️ Các đội vẽ biên giới, xe tăng phá pháo đài, tên lửa vẽ lại toàn bộ khu vực.</div>
+    <div class="tw-cols">
+      <div class="tw-col"><div class="tw-col-title">🎖️ NHỮNG KẺ TẤN CÔNG HÀNG ĐẦU</div><div id="tw-board"></div></div>
+      <div class="tw-col"><div class="tw-col-title">⭐ GIÁM SÁT VỐN</div><div id="tw-capitalwatch"></div></div>
+      <div class="tw-col"><div class="tw-col-title">📻 PHÒNG CHIẾN TRANH</div><div id="tw-feed"></div></div>
+    </div>
+  </div>
+  <div id="tw-bottom">
+    <div id="tw-cta">💬 tên / cờ / số = đăng nhập · ❤️ _100 trái tim = lá chắn · 🔁 Chia sẻ = Đội thưởng · Phần lớn địa hạt đều thắng</div>
+    <div id="tw-streamer">
+      <button id="tw-btn-start" type="button">▶️ ▶ Bắt đầu chiến tranh (S)</button>
+      <button id="tw-btn-end" type="button">🏁 Kết thúc vòng (E)</button>
+      <button id="tw-btn-bots" type="button">🤖 Bots: BẬT</button>
+      <button id="tw-btn-reset" type="button">· Đặt lại (R)</button>
+      <button id="tw-btn-mute" type="button">🔊 Đang bật tiếng</button>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bão lỗi · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="es-header">
+    <div id="es-title">BÃO LỖI</div>
+    <div id="es-subtitle">Sending a quà tặng = spawn an error. Chủ buổi phát có thể đóng tất cả chúng không?</div>
+    <div id="es-hud">
+      <div class="es-hud-box es-hud-time"><span class="es-hud-k">⏱ THỜI GIAN</span><span id="es-timer" class="es-hud-v">0:20</span></div>
+      <div class="es-hud-box"><span class="es-hud-k">🪟 MỞ CỬA</span><span id="es-open" class="es-hud-v">0</span></div>
+      <div class="es-hud-box"><span class="es-hud-k">🌀 TRÒN</span><span id="es-round" class="es-hud-v">1</span></div>
+      <div class="es-hud-box"><span class="es-hud-k">⭐ ĐIỂM</span><span id="es-score" class="es-hud-v">0</span></div>
+      <div class="es-hud-box"><span class="es-hud-k">📥 ĐƯỜNG XẾP</span><span id="es-queued" class="es-hud-v">0</span></div>
+    </div>
+    <div id="es-timerbar"><span id="es-timerbar-fill"></span></div>
+    <div id="es-controls">
+      <button id="es-start" type="button">▶ BẮT ĐẦU HIỆP</button>
+      <button id="es-pause" type="button">⏸ · DỪNG LẠI</button>
+      <button id="es-reset" type="button">↺ ĐẶT LẠI</button>
+      <span id="es-phase">IDLE · quà tặng đầu tiên tự động khởi động vòng 1</span>
+    </div>
+  </div>
+  <div id="es-desktop">
+    <canvas id="es-bg"></canvas>
+    <canvas id="es-mascot"></canvas>
+    <div class="es-icon es-icon-1">
+      <svg viewBox="0 0 100 100"><path d="M8 28a6 6 0 0 1 6-6h24l10 12h38a6 6 0 0 1 6 6v6H8z" fill="#f59e0b"/><path d="M4 44h92l-8 38a6 6 0 0 1-6 5H18a6 6 0 0 1-6-5z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><path d="M14 58h72" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/></svg>
+      <span>Các tập tin của tôi</span>
+    </div>
+    <div class="es-icon es-icon-2">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="4"/><ellipse cx="50" cy="50" rx="18" ry="40" fill="none" stroke="#e0f2fe" stroke-width="4"/><path d="M12 36h76M12 64h76" stroke="#e0f2fe" stroke-width="4"/><path d="M28 24c8 8 8 44 0 52M72 24c-8 8-8 44 0 52" fill="none" stroke="#bae6fd" stroke-width="3"/></svg>
+      <span>Trình duyệt</span>
+    </div>
+    <div class="es-icon es-icon-3">
+      <svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="18" fill="#7c3aed" stroke="#ddd6fe" stroke-width="4"/><path d="M62 26v38" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M62 26c10-4 18 0 22 8-8 2-15 0-22-4z" fill="#f472b6"/><circle cx="48" cy="68" r="13" fill="#fff"/><circle cx="48" cy="68" r="6" fill="#7c3aed"/></svg>
+      <span>Âm nhạc</span>
+    </div>
+    <div class="es-icon es-icon-4">
+      <svg viewBox="0 0 100 100"><path d="M24 30h52l-6 56a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5z" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/><path d="M16 30h68M40 30v-8a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v8" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M38 44v32M50 44v32M62 44v32" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M42 58l16 10M58 58L42 68" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>Thùng tái chế</span>
+    </div>
+    <div id="es-sticky">📌 VIỆC CẦN LÀM<br>đóng tất cả<br>những sai lầm!!<br><b>— Mya 💪</b></div>
+    <div id="es-widget"><div id="es-widget-clock">--:--</div><div id="es-widget-sub">☀️ Bình luận · Canh gác cơn bão</div></div>
+    <div id="es-windows"></div>
+    <canvas id="es-fx"></canvas>
+    <canvas id="es-facecam"></canvas>
+    <div id="es-taskbar">
+      <span id="es-startbtn">🪟 Bắt đầu</span>
+      <span class="es-task-chip">💥 Bão sai lầm</span>
+      <span class="es-task-chip es-task-chip-dim">🌐 Trình duyệt</span>
+      <span class="es-task-chip es-task-chip-dim">🎵 Âm nhạc</span>
+      <span id="es-clock">LỖI OS</span>
+      <span>🔊 🔋 📶</span>
+    </div>
+    <div id="es-overlay">
+      <div id="es-overlay-card">
+        <div id="es-overlay-emoji">💥</div>
+        <div id="es-overlay-title">BÃO LỖI</div>
+        <div id="es-overlay-sub">Những món quà tràn ngập màn hình máy tính này với các cửa sổ lỗi giả. Nhấp vào đóng tất cả trước khi bộ hẹn giờ hết · nhấp vào một thân cửa sổ chỉ làm rung nó.</div>
+        <button id="es-overlay-start" type="button">▶ BẮT ĐẦU HIỆP 1</button>
+      </div>
+    </div>
+  </div>
+  <div id="es-bottom">
+    <div id="es-latest">💬 Không có cơn bão nào nữa · gửi quà để bắt đầu một!</div>
+    <div id="es-cols">
+      <div id="es-col-top">
+        <div id="es-top-title">🌪️ NHỮNG NGƯỜI MANG BÃO LỚN NHẤT</div>
+        <div id="es-top"></div>
+      </div>
+      <div id="es-col-feed">
+        <div id="es-feed-title">📡 ĐỒ ĂN BÃO</div>
+        <div id="es-feed"></div>
+      </div>
+    </div>
+    <div id="es-cta">Quà tạo ra cửa sổ báo lỗi. Chủ phòng hãy đóng chúng trước khi màn hình bị lấp.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

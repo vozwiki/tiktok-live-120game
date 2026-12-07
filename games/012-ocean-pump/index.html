@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bơm nước đại dương · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="op-top">
+    <div id="op-title">BƠM NƯỚC ĐẠI DƯƠNG</div>
+    <div id="op-cove-line"><span id="op-cove">VỊNH 1</span><span id="op-harpoons"></span></div>
+    <div id="op-litres-line"><span class="op-litres-label">LITRES TRÁI</span><span id="op-litres">10,000,000</span></div>
+    <div id="op-bar"><div id="op-bar-fill"></div></div>
+    <div id="op-rate">Nhổ: 0 L/s</div>
+  </div>
+  <div id="op-kraken" class="hidden">🦑 MỰC KHỔNG LỒ! <span id="op-kraken-secs">60</span>S · gửi một món quà lớn để làm cho nó râu!</div>
+  <button id="op-mute" type="button" aria-label="Bật hoặc tắt tiếng">🔊</button>
+  <div id="op-wrap"><canvas id="op-scene" width="1080" height="1320"></canvas><div id="op-callout" class="hidden"></div><div id="op-combo" class="hidden"></div></div>
+  <div id="op-mid">
+    <div id="op-status">Nhắc lời để thả lều của bạn xuống vịnh!</div>
+    <div id="op-feed"></div>
+  </div>
+  <div id="op-bottom">
+    <div id="op-cta">💬 Bình luận = buoy &nbsp;🎁 Gifts = pumps or phá hoại &nbsp;❤️ Lượt thả tim = faster pumping</div>
+  </div>
+  <div id="op-wheel" class="hidden">
+    <div id="op-wheel-card">
+      <div id="op-wheel-spin">🎡</div>
+      <div id="op-wheel-title">BÁNH XE MAY MẮN</div>
+      <div id="op-wheel-prize"></div>
+    </div>
+  </div>
+  <div id="op-overlay" class="hidden">
+    <div id="op-overlay-card">
+      <div id="op-overlay-flag">🏝️💦🏝️</div>
+      <div id="op-overlay-title">HỒ KHÔ!</div>
+      <div id="op-overlay-sub"></div>
+      <div id="op-overlay-top"></div>
+      <div id="op-overlay-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Những cuộc vây thành · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="gs-header">
+    <div id="gs-title">NHỮNG CUỘC VÂY THÀNH</div>
+    <div id="gs-hud">
+      <div class="gs-hud-box"><span class="gs-hud-k">🏰 THÀNH PHỐ</span><span id="gs-city" class="gs-hud-v">Đá đá</span></div>
+      <div class="gs-hud-box"><span class="gs-hud-k">📜 CHIẾN DỊCH</span><span id="gs-campaign" class="gs-hud-v">#1</span></div>
+      <div class="gs-hud-box"><span class="gs-hud-k">⏱️ · VÒNG BAO VÂY</span><span id="gs-timer" class="gs-hud-v">—</span></div>
+      <div class="gs-hud-box"><span class="gs-hud-k">🪖 QUÂN ĐỘI</span><span id="gs-soldiers" class="gs-hud-v">0</span></div>
+    </div>
+    <div id="gs-wall-label">🧱 THÉP TRỌN VẸN <span id="gs-wall-pct">100%</span></div>
+    <div id="gs-wall-bar"><span id="gs-wall-fill"></span></div>
+    <div id="gs-status">💬 Nhập THAM GIA để diễu hành trong quân đội · thời gian bao vây bắt đầu khi binh sĩ đầu tiên tham gia!</div>
+  </div>
+  <div id="gs-scene">
+    <canvas id="gs-canvas" width="1040" height="940"></canvas>
+    <div id="gs-sky">tôm hùm&nbsp;&nbsp; & nnbsp; tôm sông</div>
+    <div id="gs-wall">
+      <div class="gs-tower">🏰</div>
+      <div id="gs-wall-body"><span id="gs-wall-face">🧱🧱🧱🧱🧱🧱🧱🧱</span><div id="gs-cracks"></div></div>
+      <div class="gs-tower">🏰</div>
+      <div id="gs-gate">🚪</div>
+    </div>
+    <div id="gs-machines">
+      <span id="gs-ram" title="bầy đàn">🐏</span>
+      <span id="gs-catapult" title="Phóng">🎯</span>
+      <span id="gs-trebuchet" title="Trà-bát">🏗️</span>
+    </div>
+    <div id="gs-army"></div>
+    <div id="gs-breach" class="hidden">💥 BỎ TAY VÀO!</div>
+    <div id="gs-fx"></div>
+    <div id="gs-result" class="hidden">
+      <div id="gs-result-emoji">🏆</div>
+      <div id="gs-result-title">THÀNH PHỐ BỊ ĐÁNH BẠI!</div>
+      <div id="gs-result-sub"></div>
+    </div>
+  </div>
+  <div id="gs-mid">
+    <div id="gs-lb-title">🏆 CÁC NHÀ BÁN THIỆT HẠI HÀNG ĐẦU</div>
+    <div id="gs-lb"></div>
+    <div id="gs-feed"></div>
+  </div>
+  <div id="gs-bottom">
+    <div id="gs-cta">💬 <b>THAM GIA</b> = Chiến binh · Bình luận bất kỳ = ram đẩy · ❤️ 20 quả tim = 1% thiệt hại trên tường · 🎁 Mũi tên nhỏ volley, phóng vừa, khối lượng lớn · 🔁 Chia sẻ + 3 tiếp viện · ➕ Theo sau = sĩ quan / người mang biểu ngữ</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

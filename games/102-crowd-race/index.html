@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đường đua khán giả · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="cr-header">
+    <div id="cr-title">ĐƯỜNG ĐUA KHÁN GIẢ</div>
+    <div id="cr-subtitle">BÌNH LUẬN ĐỂ VÀO ĐƯỜNG CHẠY · QUÀ GIÚP TĂNG TỐC!</div>
+    <div id="cr-hud">
+      <div class="cr-hud-box"><span class="cr-hud-k">📏 KHOẢNG CÁCH</span><span id="cr-dist" class="cr-hud-v">0 m</span></div>
+      <div class="cr-hud-box"><span class="cr-hud-k">👑 DẪN ĐẦU</span><span id="cr-leader" class="cr-hud-v">—</span></div>
+      <div class="cr-hud-box"><span class="cr-hud-k">⏱️ · CHỦNG TỘC</span><span id="cr-timer" class="cr-hud-v">0:00</span></div>
+      <div class="cr-hud-box"><span class="cr-hud-k">🏃 NGƯỜI CHẠY</span><span id="cr-grid-count" class="cr-hud-v">0</span></div>
+    </div>
+    <div id="cr-bars">
+      <div id="cr-fuel-bar"></div>
+      <div id="cr-boost-bar"></div>
+    </div>
+  </div>
+  <div id="cr-scene">
+    <canvas id="cr-canvas" width="1032" height="980"></canvas>
+    <div id="cr-banner">💬 BÌNH LUẬN ĐỂ THAM GIA CUỘC ĐUA!</div>
+    <div id="cr-countdown" class="hidden">3</div>
+    <div id="cr-tower"></div>
+    <div id="cr-status">🏃 Những người chạy đua xếp hàng · bình luận tham gia trước khi súng!</div>
+    <div id="cr-moment">🎁 Tăng trưởng nhỏ = · bình phương = Jetpack/kart · tên lửa lớn =!</div>
+    <div id="cr-ceremony" class="hidden">
+     <div id="cr-ceremony-card">
+      <div id="cr-ceremony-emoji">🏆🏃🎉</div>
+      <div id="cr-ceremony-title">NGƯỜI CHIẾN THẮNG!</div>
+      <div id="cr-ceremony-face"></div>
+      <div id="cr-ceremony-sub"></div>
+      <div id="cr-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="cr-fx"></div>
+  </div>
+  <div id="cr-mid">
+    <div id="cr-last">🏁 Ba người đầu tiên vượt qua đường đi lên sân khấu · tất cả mọi người khác vẫn ở trên bảng kết quả!</div>
+    <div class="cr-cols">
+      <div class="cr-col"><div class="cr-col-title">🎁 CÁC NHÀ TÀI TRỢ HÀNG ĐẦU</div><div id="cr-sponsors"></div></div>
+      <div class="cr-col"><div class="cr-col-title">🏆 TRẬN CHIẾN THẮNG</div><div id="cr-wins"></div></div>
+      <div class="cr-col"><div class="cr-col-title">📣 ĐƯỜNG MÒN</div><div id="cr-feed"></div></div>
+    </div>
+  </div>
+  <div id="cr-bottom">
+    <div id="cr-cta">Bình luận để vào đường chạy và đưa nhân vật của bạn lên trước.</div>
+    <div id="cr-streamer"><button id="cr-btn-start" type="button">🔫 Bắt đầu cuộc đua</button><button id="cr-btn-next" type="button">⏭️ · Cuộc đua tiếp theo</button><button id="cr-btn-pause" type="button">⏸️ · Hỗng</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

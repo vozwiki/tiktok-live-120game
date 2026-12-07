@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tháp chọc trời · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="st-header">
+    <div id="st-title">THÁP CHỌC TRỜI</div>
+    <div id="st-subtitle">GÕ LÊN HOẶC XUỐNG ĐỂ ĐƯA NGƯỜI LEO TỚI ĐỈNH HOẶC KÉO XUỐNG.</div>
+    <div id="st-hud">
+      <div class="st-hud-box"><span class="st-hud-k">🎭 GIAI ĐOẠN</span><span id="st-phase" class="st-hud-v">CÀO NÚI</span></div>
+      <div class="st-hud-box"><span class="st-hud-k">👣 BƯỚC</span><span id="st-steps" class="st-hud-v">0</span></div>
+      <div class="st-hud-box"><span class="st-hud-k">⬆️ LÊN</span><span id="st-up-count" class="st-hud-v">0</span></div>
+      <div class="st-hud-box"><span class="st-hud-k">⬇️ XUỐNG</span><span id="st-down-count" class="st-hud-v">0</span></div>
+      <div class="st-hud-box"><span class="st-hud-k">🏆 TRÒN</span><span id="st-round" class="st-hud-v">1 · 0–0</span></div>
+    </div>
+    <div id="st-power">
+      <div id="st-power-up"></div>
+      <div id="st-power-down"></div>
+    </div>
+  </div>
+  <div id="st-scene">
+    <div id="st-banner" class="climb">⬆️ GÕ LÊN OR XUỐNG TO PICK A SIDE! ⬇️</div>
+    <div id="st-weather">☁️ · bầu trời mây</div>
+    <canvas id="st-canvas" width="1032" height="960"></canvas>
+    <div id="st-legacy">
+    <div id="st-summit">🚩 HỘI NGHỊ THƯỢNG ĐỈNH</div>
+    <div id="st-tower">
+      <div id="st-tower-fill"></div>
+      <div id="st-ticks"></div>
+      <div id="st-climber"><span id="st-climber-face"></span><span id="st-climber-emoji">🧗</span></div>
+    </div>
+    <div id="st-ground">🌍 GROUND · bước 0</div>
+    <div id="st-flight" class="hidden"></div>
+    </div>
+    <div id="st-counter">0 / 1000</div>
+    <div id="st-callout" class="hidden"></div>
+    <div id="st-moment">🧗 Gõ LÊN để leo cao hoặc XUỐNG để kéo người leo xuống!</div>
+    <div id="st-ceremony" class="hidden">
+     <div id="st-ceremony-card">
+      <div id="st-ceremony-emoji">🏆🗼🎉</div>
+      <div id="st-ceremony-title">ĐỘI LÊN DẪN ĐẦU HIỆP!</div>
+      <div id="st-ceremony-face"></div>
+      <div id="st-ceremony-sub"></div>
+      <div id="st-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="st-fx"></div>
+  </div>
+  <div id="st-mid">
+    <div id="st-last">🧗 Người leo đang chờ. Gõ LÊN hoặc XUỐNG. Quà giúp dịch chuyển nhiều bậc!</div>
+    <div class="st-cols">
+      <div class="st-col"><div class="st-col-title">⬆️ · NGƯỜI NÂNG CAO</div><div id="st-lifters"></div></div>
+      <div class="st-col"><div class="st-col-title">⬇️ · TRỤC KÉO TRÊN</div><div id="st-draggers"></div></div>
+      <div class="st-col"><div class="st-col-title">🗼 ĐỒ NUÔI THÁP</div><div id="st-feed"></div></div>
+    </div>
+  </div>
+  <div id="st-bottom">
+    <div id="st-cta">💬 Bình luận <b>LÊN</b> / <b>XUỐNG</b> = tham gia bên + 1 bước · 🎁 LÊN: 🦅 +50 · 🚀 +200 · 🔥 Biểu tượng +500 · 🎁 XUỐNG: ☄️ −50 · 🌠 tắm _200 · 🕳️ black hole −500 · ❤️ 20 lượt thả tim = +1 majority side · 🔁 Chia sẻ = + 10 bên bạn · ➕ _Theo = + 25 bên bạn</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

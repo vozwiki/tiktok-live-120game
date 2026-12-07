@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Leo lều xiếc · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bt-tent">
+    <div id="bt-title">LEO LỀU XIẾC</div>
+    <div id="bt-subtitle">Nhảy trống lên trống · đạt lối ra trước khi âm nhạc dừng lại</div>
+    <div id="bt-hud">
+      <span id="bt-lives">❤️❤️❤️</span>
+      <span id="bt-drums">🥁 12 trống còn lại</span>
+      <span id="bt-music">🎵 CHƠI NHẠC</span>
+      <span id="bt-run">Đi 1</span>
+    </div>
+  </div>
+  <div id="bt-course">
+    <canvas id="bt-canvas" width="1032" height="1040"></canvas>
+    <div id="bt-clown-bar" class="hidden">
+      <div id="bt-clown-label">🤡 BỊ HỀ LẶNG LẼ ĐANG ĐẾN <span id="bt-stopper"></span> - Đừng âm nhạc!</div>
+      <div id="bt-clown-track"><span id="bt-clown-fill"></span></div>
+      <div id="bt-clown-hint">Cúp, thích hay bình luận · nhạc · để khởi động lại ban nhạc!</div>
+    </div>
+    <!-- DOM state hooks; the scene itself is drawn on canvas -->
+    <div id="bt-exit">🚪 KHẢ NĂNG RA</div>
+    <div id="bt-clown" class="hidden">🤡</div>
+    <div id="bt-drums-row"></div>
+    <div id="bt-player"><div id="bt-hands"><span class="bt-hand">🤚</span><span class="bt-hand">🤚</span></div><div id="bt-player-body">🧑‍🎤</div></div>
+  </div>
+  <div id="bt-status">Nhóm nhạc đang chơi.</div>
+  <div id="bt-band"><div id="bt-band-label">🎶 NHÓM NHẠC ĐỒNG HỒ</div></div>
+  <div id="bt-mid">
+    <div id="bt-meter-label">🎵 điệu nhạc “Trích dẫn ” — thích nhạc &amp;“ Những lời bình luận của bản nhạc bắt đầu lại nhạc</div>
+    <div id="bt-meter-track"><span id="bt-meter-fill"></span></div>
+    <div id="bt-feed"></div>
+    <button id="bt-jump-btn" type="button">⬆️ NHẢY SANG TRỐNG TIẾP THEO</button>
+  </div>
+  <div id="bt-bottom">
+    <div id="bt-cta">🎁 Quà (100 cộng với xu) = dừng âm nhạc và triệu hồi chú hề · 🎁 Bất kỳ món quà nào trong khi dừng lại = khởi động lại ban nhạc · ❤️ ▪ Trái tim lấp đầy đồng hồ âm nhạc · 💬 “ Âm nhạc cũng giúp ích</div>
+  </div>
+  <div id="bt-overlay" class="hidden">
+    <div id="bt-overlay-card">
+      <div id="bt-overlay-emoji">🎉</div>
+      <div id="bt-overlay-title"></div>
+      <div id="bt-overlay-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

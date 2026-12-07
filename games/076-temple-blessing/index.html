@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xin lộc đền thiêng · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="tb-header">
+    <div id="tb-title">XIN LỘC ĐỀN THIÊNG</div>
+    <div id="tb-subtitle">Quỳ xuống cầu nguyện · mọi món quà trở thành một lễ chuộc và một ân phước</div>
+    <div id="tb-devotion"></div>
+    <div id="tb-hud">
+      <div class="tb-hud-box"><span class="tb-hud-k">🙏 CÁC MÓN QUÀ</span><span id="tb-offerings" class="tb-hud-v">0</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">👑 NGƯỜI BẢO TRỢ ĐỀN THỜ</span><span id="tb-patron" class="tb-hud-v">—</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">⏳ · VÒNG CHÚC PHÚC</span><span id="tb-timer" class="tb-hud-v">--</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">🧎 TRONG HÀNH LANG</span><span id="tb-figures" class="tb-hud-v">0</span></div>
+    </div>
+    <div id="tb-next">✨ Tham gia tự động · quà tặng, thích hoặc bình luận và lấy vị trí của bạn trong hội trường</div>
+  </div>
+  <div id="tb-scene">
+    <canvas id="tb-canvas" width="1032" height="950"></canvas>
+    <div id="tb-moment">🕯️ Ngọn nến nhấp nháy, hội trường yên tĩnh, hãy đưa ra một món quà.</div>
+    <div id="tb-banner" class="hidden"></div>
+    <div id="tb-ceremony" class="hidden">
+      <div id="tb-ceremony-card">
+        <div id="tb-ceremony-emoji">🔔🪷🕯️</div>
+        <div id="tb-ceremony-title">LỄ LỄ</div>
+        <div id="tb-ceremony-sub"></div>
+      </div>
+    </div>
+    <div id="tb-legacy">
+      <div id="tb-lanterns">🏮 🏮 🏮 🏮 🏮</div>
+      <div id="tb-altar">
+        <div id="tb-buddha">🧘</div>
+        <div id="tb-altar-row">🕯️ 🪷 🔔 🪷 🕯️</div>
+        <div id="tb-incense"></div>
+        <div id="tb-lamps"></div>
+      </div>
+      <div id="tb-pond">🪷 <span id="tb-lotus"></span> 🪷</div>
+      <div id="tb-hall"></div>
+    </div>
+    <div id="tb-fx"></div>
+  </div>
+  <div id="tb-mid">
+    <div class="tb-cols">
+      <div class="tb-col"><div class="tb-col-title">👑 NHỮNG NGƯỜI KHÁCH HÀNG HÀNG ĐẦU</div><div id="tb-leaderboard"></div></div>
+      <div class="tb-col"><div class="tb-col-title">🙏 CHĂN NUÔI CHÚC PHÚC</div><div id="tb-feed"></div></div>
+    </div>
+  </div>
+  <div id="tb-bottom">
+    <div id="tb-cta">🎁 Cái que nhỏ = cây hương thắp sáng · 🎁 Vừa = sen nở + đèn thắp sáng · 🎁 Lớn = chuông lớn + ân phước cá nhân · ❤️ ♪ Những trái tim = khói thuốc lá · 💬 Bình luận <b>chúc phúc</b> = Hạ cánh xuống · 🔁 Chia sẻ đèn xanh trời · ➕ Hãy theo hàng đầu =</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

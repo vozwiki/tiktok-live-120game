@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trường lái xe của Mya · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ds-header">
+    <div id="ds-presents">🐱 NHỮNG MÓN QUÀ CỦA TÔI</div>
+    <div id="ds-title">THI BẰNG LÁI XE</div>
+    <div id="ds-prompt">💬 Kể một chuyện bạn từng gặp khi lái xe để Mya chấm điểm!</div>
+    <div id="ds-location">📍 TRƯỜNG LÁI XE PAWSVILLE</div>
+    <div id="ds-tabs">
+      <span id="ds-tab-review" class="ds-tab active">● XÉT CẤP BẰNG</span>
+      <span id="ds-tab-next" class="ds-tab">TIẾP THEO: GA-RA DINH THỰ MA ÁM →</span>
+    </div>
+  </div>
+
+  <div id="ds-scene">
+    <canvas id="ds-canvas" width="1032" height="1020"></canvas>
+
+    <div id="ds-queue-chip">🚗 <span id="ds-queue-count">0</span> tài xế đang chờ</div>
+
+    <div id="ds-poster">
+      <div id="ds-poster-title">★ TẶNG QUÀ NHIỀU NHẤT ★</div>
+      <div id="ds-poster-sub">HỌC VIÊN CỦA THÁNG</div>
+      <div id="ds-poster-avatar">?</div>
+      <div id="ds-poster-name">Tên bạn ở đây!</div>
+      <div id="ds-poster-coins">Gửi quà để lên khung ảnh</div>
+    </div>
+
+    <div id="ds-bubble" class="hidden"></div>
+    <div id="ds-toast" class="hidden"></div>
+    <div id="ds-attract" class="hidden">
+      <div id="ds-attract-cta">💬 Kể một chuyện bạn từng gặp khi lái xe!</div>
+      <div id="ds-attract-example"></div>
+    </div>
+
+    <div id="ds-card-wrap" class="hidden">
+      <div id="ds-card">
+        <div id="ds-card-head">
+          <span id="ds-card-crest">🐾</span>
+          <span id="ds-card-title">BẰNG LÁI XE PAWSVILLE</span>
+          <span id="ds-card-flag">🚦</span>
+        </div>
+        <div id="ds-card-body">
+          <div id="ds-card-photo"></div>
+          <div id="ds-card-fields">
+            <div class="ds-field"><span class="ds-k">HỌ VÀ TÊN</span><span id="ds-card-name" class="ds-v">—</span></div>
+            <div class="ds-field"><span class="ds-k">SỐ BẰNG</span><span id="ds-card-no" class="ds-v">—</span></div>
+            <div class="ds-field"><span class="ds-k">HẠNG</span><span id="ds-card-class" class="ds-v">—</span></div>
+            <div class="ds-field"><span class="ds-k">NGÀY SINH</span><span id="ds-card-dob" class="ds-v">—</span>
+              <span class="ds-k">HẾT HẠN</span><span id="ds-card-exp" class="ds-v">—</span></div>
+          </div>
+        </div>
+        <div id="ds-card-quote">“—”</div>
+        <div id="ds-card-foot">
+          <span id="ds-card-sig">Mya Pawsworth</span>
+          <span id="ds-card-office">Trưởng giáo viên, Pawsville</span>
+        </div>
+        <div id="ds-stamp" class="hidden">ĐẠT</div>
+      </div>
+    </div>
+
+    <div id="ds-fx"></div>
+  </div>
+
+  <div id="ds-mid">
+    <div class="ds-cols">
+      <div class="ds-col"><div class="ds-col-title">🪪 KẾT QUẢ GẦN ĐÂY</div><div id="ds-feed"></div></div>
+      <div class="ds-col"><div class="ds-col-title">🚦 LƯỢT TIẾP THEO</div><div id="ds-upnext"></div></div>
+    </div>
+    <div id="ds-session">
+      <span id="ds-session-text">🪪 0 phán quyết · ✅ (Tiếng Ý) 0 được chấp thuận · 🚫 0 bị cấm · 🚗 0 đợi</span>
+      <button id="ds-btn-session" type="button" title="Ẩn thống kê phiên">✕</button>
+    </div>
+  </div>
+
+  <div id="ds-bottom">
+    <div id="ds-banner">🚗 MỜI TÀI XẾ TIẾP THEO…</div>
+    <div id="ds-streamer">
+      <button id="ds-btn-next" type="button">⏭ Tài xế tiếp theo</button>
+      <button id="ds-btn-theme" type="button">📍 Địa điểm tiếp theo</button>
+      <button id="ds-btn-sound" type="button">🔊 Đang bật tiếng</button>
+      <button id="ds-btn-voice" type="button">🗣 Giọng đọc đang tắt</button>
+      <button id="ds-btn-reset" type="button">↺ Đặt lại</button>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

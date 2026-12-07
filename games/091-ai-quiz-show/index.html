@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đố vui cùng AI · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="q-header">
+    <div id="q-title">ĐỐ VUI CÙNG AI</div>
+    <div id="q-subtitle">GÕ A, B, C hoặc D · câu trả lời chính xác nhanh nhất ghi điểm cao nhất!</div>
+    <div id="q-hud">
+      <div class="q-hud-box"><span class="q-hud-k">❓ CÂU HỎI</span><span id="q-num" class="q-hud-v">–</span></div>
+      <div class="q-hud-box"><span class="q-hud-k">⏱️ ĐỒNG HỒ</span><span id="q-timer" class="q-hud-v">–</span></div>
+      <div class="q-hud-box"><span class="q-hud-k">🙋 CÂU TRẢ LỜI</span><span id="q-answers" class="q-hud-v">0</span></div>
+      <div class="q-hud-box"><span class="q-hud-k">👑 DẪN ĐẦU</span><span id="q-leader" class="q-hud-v">—</span></div>
+    </div>
+    <div id="q-timerbar"><div id="q-timerfill"></div></div>
+  </div>
+  <div id="q-scene">
+    <canvas id="q-bg" width="1032" height="1080"></canvas>
+    <div id="q-host"><span id="q-host-face"><canvas id="q-host-canvas" width="230" height="300"></canvas></span><span id="q-host-line">Chào mừng đến với chương trình!</span></div>
+    <div id="q-card">
+      <div id="q-cat">THÔNG TIN CHUNG</div>
+      <div id="q-question">Hãy chuẩn bị…</div>
+    </div>
+    <div id="q-tiles"></div>
+    <div id="q-moment">💬 Trả lời bằng A, B, C hoặc D · câu trả lời đầu tiên được tính!</div>
+    <div id="q-ceremony" class="hidden">
+      <canvas id="q-ceremony-canvas" width="1032" height="1080"></canvas>
+      <div id="q-ceremony-emoji">🏆🎙️🎉</div>
+      <div id="q-ceremony-title">- THẰNG VÔ ĐỊCH!</div>
+      <div id="q-ceremony-face"></div>
+      <div id="q-ceremony-sub"></div>
+      <div id="q-ceremony-stand"></div>
+    </div>
+    <div id="q-fx"></div>
+  </div>
+  <div id="q-mid">
+    <div id="q-last">🎙️ Người dẫn chương trình đang làm ấm phòng thu…</div>
+    <div class="q-cols">
+      <div class="q-col"><div class="q-col-title">🏆 NĂM HẠNG ĐẦU</div><div id="q-board"></div></div>
+      <div class="q-col"><div class="q-col-title">🎙️ ĐÁNH GIÁ STUDIO</div><div id="q-feed"></div></div>
+    </div>
+  </div>
+  <div id="q-bottom">
+    <div id="q-cta">Đọc câu hỏi và chọn đáp án bằng bình luận trước khi hết giờ.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

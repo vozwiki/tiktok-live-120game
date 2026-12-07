@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đường đua cờ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="fs-header">
+    <div id="fs-title">ĐƯỜNG ĐUA CỜ</div>
+    <div id="fs-subtitle">Nhắc vào quốc gia của bạn để tham gia cuộc đua · quà tặng làm cho động vật của bạn đập!</div>
+    <div id="fs-hud">
+      <div class="fs-hud-box"><span class="fs-hud-k">🏁 GIAI ĐOẠN</span><span id="fs-phase" class="fs-hud-v">Phòng chờ</span></div>
+      <div class="fs-hud-box"><span class="fs-hud-k">⏱️ THỜI GIAN</span><span id="fs-time" class="fs-hud-v">--</span></div>
+      <div class="fs-hud-box"><span class="fs-hud-k">👑 DẪN ĐẦU</span><span id="fs-leader" class="fs-hud-v">—</span></div>
+      <div class="fs-hud-box"><span class="fs-hud-k">🔥 ĐỘ HÀO HỨNG</span><span id="fs-hype" class="fs-hud-v">0</span></div>
+    </div>
+    <div id="fs-strip"></div>
+    <div id="fs-next">Nhận xét tên, cờ hoặc mã ISO của quốc gia của bạn · ví dụ: Mexico, hoặc FR</div>
+  </div>
+  <div id="fs-scene">
+    <canvas id="fs-canvas" width="1032" height="900"></canvas>
+    <div id="fs-moment">🐾 Động vật đang tập hợp tại đường khởi động · bình luận về đất nước của bạn!</div>
+    <div id="fs-flash" class="hidden"></div>
+    <div id="fs-podium" class="hidden">
+      <div id="fs-podium-card">
+        <div id="fs-podium-emoji">🏆</div>
+        <div id="fs-podium-title">NGƯỜI CHIẾN THẮNG!</div>
+        <div id="fs-podium-sub"></div>
+      </div>
+    </div>
+    <div id="fs-fx"></div>
+    <div id="fs-legacy">
+      <div id="fs-crowd">📣 🎉 📣 🎉 📣 🎉 📣</div>
+      <div id="fs-track"></div>
+    </div>
+  </div>
+  <div id="fs-mid">
+    <div id="fs-standings"></div>
+    <div class="fs-cols">
+      <div class="fs-col">
+        <div class="fs-col-title">🏆 NHỮNG NGƯỜI ỦNG HỘ HÀNG ĐẦU</div>
+        <div id="fs-leaderboard"></div>
+      </div>
+      <div class="fs-col">
+        <div class="fs-col-title">📣 DIỄN BIẾN ĐƯỜNG ĐUA</div>
+        <div id="fs-feed"></div>
+      </div>
+    </div>
+  </div>
+  <div id="fs-bottom">
+    <div id="fs-cta">💬 Bình luận <b>quốc gia / cờ / ISO</b> = Tham gia đội · ❤️ 10 Trái tim = 1 bước · 🎁 Small = sprint · 🎁 Trung bình = lớn hơn gạch chéo + bụi · 🌪️ Lớn = Sự gia tăng tốc độ · ➕ _Theo dõi / Chia sẻ = Biểu đồ tự do · 🔥 Những cuộc trò chuyện khác = hoan hô hype</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

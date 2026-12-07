@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Gà qua đường · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="cc-header">
+    <div id="cc-title">GÀ QUA ĐƯỜNG</div>
+    <div id="cc-subtitle">Giúp con gà qua đường, sông và đường ray · hoặc gửi xe đến nó</div>
+    <div id="cc-hud">
+      <div class="cc-hud-box"><span class="cc-hud-k">🛣️ KHOẢNG CÁCH</span><span id="cc-distance" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🏆 ĐI CHẠY TỐT NHẤT</span><span id="cc-best" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🪽 GIÚP</span><span id="cc-helped" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🚗 TẠO PHÁ HOẠI</span><span id="cc-sabotaged" class="cc-hud-v">0</span></div>
+    </div>
+    <div id="cc-bars">
+      <div id="cc-goal-bar"></div>
+      <div id="cc-like-bar"></div>
+    </div>
+  </div>
+  <div id="cc-scene">
+    <div id="cc-banner">🐔 TẠI SAO CON GÀ LẠI ĐI QUA?</div>
+    <canvas id="cc-canvas" width="1032" height="1060"></canvas>
+    <div id="cc-strip"></div>
+    <div id="cc-tension" style="display:none"></div>
+    <div id="cc-attract" style="display:none"><div id="cc-attract-emoji">🪽</div><div id="cc-attract-big">Giúp nó bay</div><div id="cc-attract-small">những món quà trung bình / lớn mang nó đi</div></div>
+    <div id="cc-status">🐔 Con gà nhảy đường theo đường, những món quà lớn và trung bình bay về phía trước.</div>
+    <div id="cc-moment">🎁 chiếc xe nhỏ = · md/da lớn = bay · ❤️ _100 trái tim = hop · 🔁 chia sẻ = hop · 💬 đi = vui vẻ</div>
+    <div id="cc-ceremony" class="hidden">
+      <div id="cc-ceremony-emoji">🏁</div>
+      <div id="cc-ceremony-title">LẦN XA ĐẾN RỒI!</div>
+      <div id="cc-ceremony-sub"></div>
+      <div id="cc-ceremony-stand"></div>
+      <div id="cc-ceremony-recap"></div>
+    </div>
+    <div id="cc-fx"></div>
+  </div>
+  <div id="cc-mid">
+    <div id="cc-last">🪽 Những người giúp đỡ đưa con gà đi trước, những kẻ phá hoại gửi xe với tên của họ lên.</div>
+    <div class="cc-cols">
+      <div class="cc-col"><div class="cc-col-title">🪽 NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div><div id="cc-helpers"></div></div>
+      <div class="cc-col"><div class="cc-col-title">🚗 NHỮNG KẺ PHÁ HOẠI HÀNG ĐẦU</div><div id="cc-saboteurs"></div></div>
+      <div class="cc-col"><div class="cc-col-title">🐔 ĐỒ ĂN VƯỢT QUA</div><div id="cc-feed"></div></div>
+    </div>
+  </div>
+  <div id="cc-bottom">
+    <div id="cc-cta">🎁 chiếc xe nhỏ = tên phá hoại · 🎁 trung bình/fala/2000+ = bay về phía trước · ❤️ # Tim nhảy lên # · 🔁 chia sẻ hop · 💬 “ Hãy đi nâng ly</div>
+    <div id="cc-streamer"><button id="cc-btn-left" type="button">⬅️</button><button id="cc-btn-hop" type="button">🐔 Tăng (↑/không gian)</button><button id="cc-btn-right" type="button">➡️</button><button id="cc-btn-auto" type="button">🤖 Autopilot: BẬT</button><button id="cc-btn-mute" type="button">🔊</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

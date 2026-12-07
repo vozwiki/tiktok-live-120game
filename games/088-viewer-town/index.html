@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thị trấn khán giả · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="vt-header">
+    <div id="vt-title">THỊ TRẤN KHÁN GIẢ</div>
+    <div id="vt-subtitle">ĐI · N TH · I Đ · I Đ · I Đ · I Đ · I · N Đ · I · N · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·</div>
+    <div id="vt-hud">
+      <div class="vt-hud-box"><span class="vt-hud-k">🏠 GIA ĐÌNH</span><span id="vt-houses" class="vt-hud-v">0</span></div>
+      <div class="vt-hud-box"><span class="vt-hud-k">🎯 MỤC TIÊU CỦA THÀNH PHỐ</span><span id="vt-goal" class="vt-hud-v">0</span></div>
+      <div class="vt-hud-box"><span class="vt-hud-k">🎉 CÁC SỰ KIỆN</span><span id="vt-events" class="vt-hud-v">0</span></div>
+      <div class="vt-hud-box"><span class="vt-hud-k">🏆 TỐI CAO NHẤT</span><span id="vt-tallest" class="vt-hud-v">—</span></div>
+      <div class="vt-hud-box"><span class="vt-hud-k">⏳ · CHỜ ĐỢI</span><span id="vt-waiting" class="vt-hud-v">0</span></div>
+    </div>
+    <div id="vt-progress"></div>
+  </div>
+  <div id="vt-scene">
+    <canvas id="vt-canvas" width="1032" height="1000"></canvas>
+    <div id="vt-banner">🏘️ Đề xuất một âm mưu · mỗi người xem đều có một ngôi nhà!</div>
+    <div id="vt-legacy"><div id="vt-town"></div><div id="vt-event"></div></div>
+    <div id="vt-waitlist"></div>
+    <div id="vt-tier-banner" class="hidden"></div>
+    <div id="vt-moment">🏠 Nhận xét, như, theo dõi hoặc quà tặng · nhà của bạn xuất hiện ở thị trấn!</div>
+    <div id="vt-fx"></div>
+  </div>
+  <div id="vt-mid">
+    <div id="vt-last">🏘️ Không có cấp độ tăng lên · quà tặng phát triển nhà nhanh nhất, quà tặng lớn nhảy một cấp độ!</div>
+    <div class="vt-cols">
+      <div class="vt-col"><div class="vt-col-title">🏙️ NHỮNG NGÔI NHÀ CAO NHẤT</div><div id="vt-leaderboard"></div></div>
+      <div class="vt-col"><div class="vt-col-title">🏘️ ĐỒ ĂN CỦA THỊ TRẤN</div><div id="vt-feed"></div></div>
+    </div>
+  </div>
+  <div id="vt-bottom">
+    <div id="vt-cta">💬 Bình luận = +1 growth · ❤️ _10 trái tim = + 1 · 🎁 Nhỏ = + 10 · 🎁 Vừa = + 30 và trang trí · 🎁 Lớn = + 100 + TIER NHẢY LÊN · 🔁 Chia sẻ = + 5 · ➕ Theo = Bắt đầu tại Cotage · 🎯 Mục tiêu thành phố = cuộc diễu hành trên trời / trang trí / giờ cao điểm</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

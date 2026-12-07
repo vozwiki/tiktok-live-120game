@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vịnh nắng mai · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sb-header">
+    <div id="sb-title">VỊNH NẮNG MAI</div>
+    <div id="sb-subtitle">Khám phá thành phố ven biển và tự chọn hướng đi cho nhân vật của bạn.</div>
+    <div id="sb-hud">
+      <div id="sb-day"><span id="sb-day-label">🌅 NGÀY KẾT THÚC</span><span id="sb-countdown">1:00</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">🌆 NGÀY</span><span id="sb-daynum" class="sb-hud-v">1</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">👥 CÔNG DÂN</span><span id="sb-citizens" class="sb-hud-v">0</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">🔥 NHIỆT</span><span id="sb-heat" class="sb-hud-v">0</span></div>
+      <div class="sb-hud-box"><span class="sb-hud-k">🔒 TRONG NHÀ TÙ</span><span id="sb-jailed" class="sb-hud-v">0</span></div>
+    </div>
+    <div id="sb-day-bar"><span id="sb-day-fill"></span></div>
+  </div>
+  <div id="sb-canvas-wrap">
+    <canvas id="sb-canvas" width="1080" height="960"></canvas>
+    <div id="sb-day-overlay" class="hidden">
+      <div id="sb-day-card">
+        <div id="sb-day-emoji">👑</div>
+        <div id="sb-day-title">KINGPIN CỦA VỊNH!</div>
+        <div id="sb-day-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="sb-mid">
+    <div id="sb-status">💬 Thông điệp chat bất cứ điều gì để chuyển vào — rồi gõ: cướp ngân hàng · cửa hàng cướp · trở thành cảnh sát · Lái taxi · Công việc · Ẩn · thoát</div>
+    <div id="sb-cols">
+      <div id="sb-top-col">
+        <div id="sb-top-title">💰 DÂN TỘC GIÀU NHẤT</div>
+        <div id="sb-top"></div>
+      </div>
+      <div id="sb-jail-col">
+        <div id="sb-jail-title">🔒 DANH SÁCH TÙ</div>
+        <div id="sb-jail"></div>
+      </div>
+    </div>
+    <div id="sb-feed"></div>
+  </div>
+  <div id="sb-bottom">
+    <div id="sb-cta">💬 cướp ngân hàng / cướp cửa hàng / cảnh sát / taxi / công việc / trốn / trốn tránh · ❤️ _Trái tim = hype_ Bay Cash · 🎁 Quà = Xe chạy trốn / phi hành đoàn / cướp · 🔁 Chia sẻ = Mẹo du lịch · ➕ Theo sau = phù hiệu cục bộ + 25 · Công dân giàu có nhất cuối ngày được trao vương miện cho ông Kingpin.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

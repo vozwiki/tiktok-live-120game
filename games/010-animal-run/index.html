@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đường đua thú cưng · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ar-top">
+    <div id="ar-title">ĐƯỜNG ĐUA THÚ CƯNG</div>
+    <div id="ar-race-line"><span id="ar-race">CUỘC ĐUA 1</span><span id="ar-clock">⏱ 0:00</span><span id="ar-target"></span></div>
+    <div id="ar-tally"></div>
+  </div>
+  <div id="ar-track"><canvas id="ar-canvas" width="1080" height="1160"></canvas></div>
+  <div id="ar-mid">
+    <div id="ar-status">Hãy bình luận về quốc gia hoặc cờ của bạn để tham gia một đội!</div>
+    <div id="ar-feed"></div>
+  </div>
+  <div id="ar-bottom">
+    <div id="ar-cta">🌍 Bình luận tên quốc gia hoặc cờ. Quà làm thú tăng tốc. Mỗi 50 tim giúp thú nhảy tới.</div>
+  </div>
+  <div id="ar-overlay" class="hidden">
+    <div id="ar-overlay-card">
+      <div id="ar-overlay-flag"></div>
+      <div id="ar-overlay-title"></div>
+      <div id="ar-overlay-sub"></div>
+      <div id="ar-overlay-top"></div>
+      <div id="ar-overlay-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

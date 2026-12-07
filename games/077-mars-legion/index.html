@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quân đoàn Sao Hỏa · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ml-header">
+    <div id="ml-title">QUÂN ĐOÀN SAO HỎA</div>
+    <div id="ml-subtitle">Hãy bỏ phiếu ở mọi cổng, tham gia đoàn quân, hạ Titan Walker!</div>
+    <div id="ml-hud">
+      <div class="ml-hud-box"><span class="ml-hud-k">🪖 QUÂN ĐỘI</span><span id="ml-soldiers" class="ml-hud-v">0</span></div>
+      <div class="ml-hud-box"><span class="ml-hud-k">🗺️ TỶ LỆ</span><span id="ml-level" class="ml-hud-v">1</span></div>
+      <div class="ml-hud-box"><span class="ml-hud-k">⏱️ · GIAI ĐOẠN</span><span id="ml-timer" class="ml-hud-v">--</span></div>
+      <div class="ml-hud-box"><span class="ml-hud-k">❤️ ❤ TÂM LÝ</span><span id="ml-morale" class="ml-hud-v">0</span></div>
+      <div class="ml-hud-box"><span class="ml-hud-k">🏆 TITANS XUỐNG</span><span id="ml-score" class="ml-hud-v">0</span></div>
+    </div>
+    <div id="ml-bossbar"></div>
+    <div id="ml-next">LOẠI <b>1</b> hoặc <b>2</b> ĐỂ BÌNH CHỌN VÀ GIA NHẬP QUÂN ĐOÀN!</div>
+  </div>
+  <div id="ml-scene">
+    <canvas id="ml-canvas" width="1032" height="1000"></canvas>
+    <div id="ml-moment">🔴 Hạm đội sẽ di chuyển qua sao Hỏa, loại 1 hoặc 2 ở cổng!</div>
+    <div id="ml-legacy">
+    <div id="ml-sky">🪐 &nbsp; ☀️ &nbsp;&nbsp; ✨ &nbsp; 🛰️</div>
+    <div id="ml-mesas">⛰️🏜️&nbsp;&nbsp;🏜️⛰️&nbsp;&nbsp;🏜️</div>
+    <div id="ml-gates">
+      <div class="ml-gate" id="ml-gate1"></div>
+      <div class="ml-gate" id="ml-gate2"></div>
+    </div>
+    <div id="ml-votebar"><div id="ml-vote1"></div><div id="ml-vote2"></div></div>
+    <div id="ml-boss" class="hidden">
+      <div id="ml-boss-emoji">🦾🤖🦿</div>
+      <div id="ml-boss-name">NGƯỜI ĐI KHỔNG LỒ</div>
+    </div>
+    <div id="ml-track">
+      <div id="ml-legion"></div>
+      <div id="ml-dust">💨 💨 💨</div>
+    </div>
+    </div>
+    <div id="ml-ceremony" class="hidden">
+      <div id="ml-ceremony-card">
+      <div id="ml-ceremony-emoji">🏆🚀🔴</div>
+      <div id="ml-ceremony-title">TẦNG ĐƯỢC GIẢI PHÓNG!</div>
+      <div id="ml-ceremony-sub"></div>
+      <div id="ml-ceremony-stand"></div>
+      </div>
+    </div>
+    <div id="ml-fx"></div>
+  </div>
+  <div id="ml-mid">
+    <div class="ml-cols">
+      <div class="ml-col"><div class="ml-col-title">🎖️ CUNG CẤP TĂNG CƯỜNG CAO NHẤT</div><div id="ml-leaderboard"></div></div>
+      <div class="ml-col"><div class="ml-col-title">📡 TRUYỀN THÔNG LEGION</div><div id="ml-feed"></div></div>
+    </div>
+  </div>
+  <div id="ml-bottom">
+    <div id="ml-cta">Bỏ phiếu chọn cổng để quân đoàn vượt qua địa hình Sao Hỏa.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

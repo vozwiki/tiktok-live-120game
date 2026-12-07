@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sàn nhảy khối vuông · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bd-header">
+    <div id="bd-title">SÀN NHẢY KHỐI VUÔNG</div>
+    <div id="bd-subtitle">GÕ NHẢY ĐỂ VÀO SÀN · QUÀ GIÚP BẠN MỞ GHẾ VÀ TRANH NGAI VÀNG.</div>
+    <div id="bd-hud">
+      <div class="bd-hud-box"><span class="bd-hud-k">🎭 CHẾ ĐỘ</span><span id="bd-mode" class="bd-hud-v">KHỐI VUÔNG</span></div>
+      <div class="bd-hud-box"><span class="bd-hud-k">⚡ NĂNG LƯỢNG</span><span id="bd-energy" class="bd-hud-v">0%</span></div>
+      <div class="bd-hud-box"><span class="bd-hud-k">🕺 VŨ CÔNG</span><span id="bd-dancers" class="bd-hud-v">0</span></div>
+      <div class="bd-hud-box"><span class="bd-hud-k">👑 VUA SÀN NHẢY</span><span id="bd-king" class="bd-hud-v">—</span></div>
+      <div class="bd-hud-box"><span class="bd-hud-k">💥 GIẢM</span><span id="bd-drops" class="bd-hud-v">0</span></div>
+    </div>
+    <div id="bd-progress"></div>
+  </div>
+  <div id="bd-scene" class="mode-voxel">
+    <canvas id="bd-canvas" width="1032" height="1000"></canvas>
+    <div id="bd-banner">🪩 GÕ NHẢY · ĐE đầy máy đo năng lượng cho DROP!</div>
+    <div id="bd-legacy">
+    <div id="bd-laser-a" class="bd-laser"></div>
+    <div id="bd-laser-b" class="bd-laser"></div>
+    <div id="bd-ball">🪩</div>
+    <div id="bd-throne">
+      <div id="bd-throne-title">👑 NGAI VÀNG 👑</div>
+      <div id="bd-throne-face"></div>
+      <div id="bd-throne-name">Không có gì cả.</div>
+      <div id="bd-throne-queue"></div>
+    </div>
+    <div id="bd-floor"></div>
+    <div id="bd-dancer-layer"></div>
+    <div id="bd-seats"></div>
+    </div>
+    <button id="bd-mode-btn" type="button">🔀 ĐỔI CHẾ ĐỘ (M)</button>
+    <div id="bd-moment">🪩 Nhập NHẢY và vũ công voxel của bạn chạm vào sàn sáng!</div>
+    <div id="bd-drop" class="hidden">
+     <div id="bd-drop-card">
+      <div id="bd-drop-emoji">🪩💥🎉</div>
+      <div id="bd-drop-title">NHẠC LÊN ĐỈNH!</div>
+      <div id="bd-drop-sub"></div>
+     </div>
+    </div>
+    <div id="bd-fx"></div>
+  </div>
+  <div id="bd-mid">
+    <div id="bd-last">🪩 Lầu đang ấm lên · thích và quà tặng làm tăng năng lượng!</div>
+    <div class="bd-cols">
+      <div class="bd-col"><div class="bd-col-title">👑 CẦM GHẾ TRÊN</div><div id="bd-leaderboard"></div></div>
+      <div class="bd-col"><div class="bd-col-title">🪩 CHĂN NUÔI CHO BỮA TIỆC</div><div id="bd-feed"></div></div>
+    </div>
+  </div>
+  <div id="bd-bottom">
+    <div id="bd-cta">💬 <b>NHẢY</b>, <b>TÔI</b> hoặc bất kỳ bình luận nào để nhảy · ❤️ 20 tim tăng năng lượng · 🎁 Quà nhỏ mở ghế, quà vừa mở bàn VIP, quà lớn tranh ngai vàng · 🔁 Chia sẻ để phát sáng · ➕ Theo dõi để lên hàng đầu · Phím M đổi chế độ</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

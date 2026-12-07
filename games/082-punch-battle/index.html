@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đấu quyền · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pb-header">
+    <div id="pb-title">ĐẤU QUYỀN</div>
+    <div id="pb-subtitle">GÕ 1 OR 2 TO PICK A FIGHTER — every bình luận is a punch!</div>
+    <div id="pb-hud">
+      <div class="pb-hud-box"><span class="pb-hud-k">🔴 MẶT 1</span><span id="pb-side1" class="pb-hud-v">0</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">⏱️ ĐỒNG HỒ</span><span id="pb-timer" class="pb-hud-v">--</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">🥊 TRÒN</span><span id="pb-round" class="pb-hud-v">1</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">🏆 ĐIỂM SỐ</span><span id="pb-score" class="pb-hud-v">0 – 0</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">🔵 ĐỘI 2</span><span id="pb-side2" class="pb-hud-v">0</span></div>
+    </div>
+    <div id="pb-progress"></div>
+  </div>
+  <div id="pb-scene">
+    <canvas id="pb-canvas" width="1032" height="1000"></canvas>
+    <div id="pb-banner" class="intro">⏳ · Chọn người đấu của bạn · loại 1 hoặc 2!</div>
+    <div id="pb-legacy"><div id="pb-ring">
+      <div id="pb-fighter-1" class="pb-fighter red"></div>
+      <div id="pb-vs">VS</div>
+      <div id="pb-fighter-2" class="pb-fighter blue"></div>
+      <div id="pb-ring-floor"></div>
+    </div></div>
+    <div id="pb-callout"></div>
+    <div id="pb-moment">🥊 Gõ 1 cho RUBY hoặc 2 cho AZURE · sau đó chat để đấm!</div>
+    <div id="pb-ceremony" class="hidden"><div id="pb-ceremony-card">
+      <div id="pb-ceremony-emoji">💥🥊🏆</div>
+      <div id="pb-ceremony-title">K.O.!</div>
+      <div id="pb-ceremony-face"></div>
+      <div id="pb-ceremony-sub"></div>
+      <div id="pb-ceremony-stand"></div>
+    </div></div>
+    <div id="pb-fx"></div>
+  </div>
+  <div id="pb-mid">
+    <div id="pb-last">🥊 Không có cú đấm nào · kiểu 1 hoặc 2, sau đó mỗi bình luận đều đấm!</div>
+    <div class="pb-cols">
+      <div class="pb-col"><div class="pb-col-title">💥 ĐÁNH THỦ HÀNG ĐẦU</div><div id="pb-leaderboard"></div></div>
+      <div class="pb-col"><div class="pb-col-title">🥊 CHĂN NUÔI CHIẾN ĐẤU</div><div id="pb-feed"></div></div>
+    </div>
+  </div>
+  <div id="pb-bottom">
+    <div id="pb-cta">Chọn võ sĩ đỏ hoặc xanh và tiếp sức bằng tim hoặc quà.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

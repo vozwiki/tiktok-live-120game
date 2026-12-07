@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hòa nhạc trực tiếp · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="lc-header">
+    <div id="lc-title">HÒA NHẠC TRỰC TIẾP</div>
+    <div id="lc-subtitle">Nhận xét để tham gia đám đông · hype cao kiếm được một ENCORE!</div>
+    <div id="lc-hud">
+      <div class="lc-hud-box"><span class="lc-hud-k">🔥 ĐỘ HÀO HỨNG</span><span id="lc-hype" class="lc-hud-v">35%</span></div>
+      <div class="lc-hud-box"><span class="lc-hud-k">🎵 BÀI HÁT</span><span id="lc-song-num" class="lc-hud-v">1 / 3</span></div>
+      <div class="lc-hud-box"><span class="lc-hud-k">👥 DÂN SỐ</span><span id="lc-crowd" class="lc-hud-v">0</span></div>
+      <div class="lc-hud-box"><span class="lc-hud-k">🏄 ĐƯỜNG XẾP HÀNG LƯỚT SÓNG</span><span id="lc-surf-q" class="lc-hud-v">0</span></div>
+    </div>
+    <div id="lc-hype-bar"></div>
+    <div id="lc-show-level">Tầng trình diễn: Tháp lại</div>
+  </div>
+
+  <div id="lc-venue">
+    <canvas id="lc-canvas" width="1032" height="1000"></canvas>
+    <div id="lc-legacy" aria-hidden="true">
+      <div id="lc-stage-area">
+        <div class="lc-beam lc-beam-l"></div>
+        <div class="lc-beam lc-beam-r"></div>
+        <div id="lc-led">
+          <div id="lc-led-song">🎵 Tầng trời Neon</div>
+          <div id="lc-led-sub">Đặt 1 · Bài hát 1 · 0:04 trái</div>
+        </div>
+        <div id="lc-band"><span>🎸</span><span class="lc-singer">🎤</span><span>🥁</span><span>🎹</span></div>
+        <div class="lc-speaker lc-speaker-l">🔊</div>
+        <div class="lc-speaker lc-speaker-r">🔊</div>
+      </div>
+      <div id="lc-crowd-label">— CÂU CHUYỆN · Nhảy trên nhịp điệu —</div>
+      <div id="lc-crowd-floor"></div>
+      <div id="lc-surfer" class="hidden">
+        <div id="lc-surfer-avatar"></div>
+        <div id="lc-surfer-name">🏄 ĐỘI ĐÔNG LƯỚT SÓNG!</div>
+      </div>
+      <div id="lc-fx"></div>
+    </div>
+    <div id="lc-banner" class="hidden">
+      <div id="lc-banner-card">
+        <div id="lc-banner-emoji">🌟</div>
+        <div id="lc-banner-title">NGƯỜI HÂM MỘ BÀI HÁT</div>
+        <div id="lc-banner-sub"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lc-mid">
+    <div id="lc-left">
+      <div id="lc-fan-title">🌟 NGƯỜI HÂM MỘ BÀI HÁT: <span id="lc-fan-song">· chưa được vương miện ·</span></div>
+      <div id="lc-lb-title">🎁 NHỮNG NGƯỜI ĐÓNG GÓP HÀNG ĐẦU TRONG BỘ NÀY</div>
+      <div id="lc-leaderboard"></div>
+    </div>
+    <div id="lc-right">
+      <div id="lc-roster-title">👥 DANH SÁCH ĐÁM ĐÔNG</div>
+      <div id="lc-roster">Không có fan nào tham gia đám đông!</div>
+      <div id="lc-feed-title">🎤 HÌNH ẢNH CẤP DỮ LIỆU</div>
+      <div id="lc-feed"></div>
+      <div class="lc-legend">
+        <div class="lc-legend-row"><span>🎁 Quà tặng</span><span>điện thoại → đèn pha → pyro</span></div>
+        <div class="lc-legend-row"><span>🔁 Chia sẻ / · Theo dõi</span><span>+5% hype / hàng đầu</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lc-bottom">
+    <div id="lc-cta">💬 Bất kỳ tin nhắn chat = gia nhập đám đông · 🏄 Bình luận <b>lướt sóng</b> = hàng đợi đám đông · ❤️ _25 trái tim = 1.% hype · 🔥 Cao lên ở cuối trường quay = ENCORE!</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

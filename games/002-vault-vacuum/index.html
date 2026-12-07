@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hút sạch kho báu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <header class="vv-top">
+    <div class="vv-cash-box">
+      <div class="vv-label">SỐ TIỀN MẶT ĐƯỢC LƯU TRỮ</div>
+      <div class="vv-cash" id="cashTotal">$0</div>
+      <div class="vv-sub" id="cashSub">Số # 1 · chạy kho</div>
+    </div>
+    <div class="vv-pile-box">
+      <div id="barPile"></div>
+    </div>
+    <div class="vv-suction-box">
+      <div id="barSuction"></div>
+      <div class="vv-suction-num" id="suctionNum">2 /s</div>
+    </div>
+  </header>
+
+  <div class="vv-vault" id="vault">
+    <canvas id="vv-canvas" width="1032" height="675" aria-hidden="true"></canvas>
+    <div class="vv-door-ring"></div>
+    <div class="vv-door">
+      <div class="vv-door-spokes"></div>
+      <div class="vv-door-hub">THƯ PHÒNG</div>
+    </div>
+    <div class="vv-pile-wrap" id="pileWrap">
+      <div class="vv-pile" id="pile"></div>
+    </div>
+    <div class="vv-hose"></div>
+    <div class="vv-nozzle" id="nozzle"></div>
+    <div class="vv-bundles" id="bundles"></div>
+    <div class="vv-fx" id="fx"></div>
+    <div class="vv-banner" id="banner" hidden></div>
+    <div class="vv-win" id="winOverlay" hidden>
+      <div class="vv-win-title">XE TẢI VÀNG MỞ KHÓA!</div>
+      <div class="vv-win-sub" id="winSub"></div>
+      <div class="vv-win-top" id="winTop"></div>
+      <button class="vv-win-btn" id="btnKeepGoing" type="button">Cứ tiếp tục hút bụi</button>
+    </div>
+  </div>
+
+  <div class="vv-mid">
+    <div class="vv-machine-col">
+      <div class="vv-h">ĐƯỜNG THANG MÁY</div>
+      <div id="ladder"></div>
+      <div id="upgradePrice" class="vv-upgrade-label"></div>
+      <div class="vv-upgrade-track"><span id="upgradeProgress"></span></div>
+      <div class="vv-helpers" id="helpers"></div>
+    </div>
+    <div class="vv-side-col">
+      <div class="vv-h">TẶNG QUÀ NHIỀU NHẤT</div>
+      <div id="lb"></div>
+      <div class="vv-h vv-feed-h">ĐƯỜNG TRUYỀN TRỰC TIẾP</div>
+      <div id="feed"></div>
+    </div>
+  </div>
+
+  <footer class="vv-bottom">
+    <div class="vv-join" id="joinText">Nhấp vào THẢ TIM để tăng tốc độ hút bụi! bình luận để thả gói tiền mặt của riêng bạn · hoặc bình luận TÔI để tham gia!</div>
+    <div class="vv-controls">
+      <button id="btnBuy" type="button">Mua máy tiếp theo</button>
+      <button id="btnPause" type="button">Tạm dừng</button>
+      <button id="btnReset" type="button">Đặt lại</button>
+      <button id="btnMute" type="button">Tắt tiếng</button>
+      <span class="vv-session" id="sessionInfo"></span>
+    </div>
+  </footer>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

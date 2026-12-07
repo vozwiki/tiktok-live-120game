@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cô gái AI · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ag-header">
+    <div id="ag-title">CÔ GÁI AI</div>
+    <div id="ag-subtitle">Gửi quà · Mia kiểm tra hồ sơ của bạn: GÕ của tôi hay KHÔNG GÕ của tôi?</div>
+    <div id="ag-hud">
+      <div class="ag-hud-box"><span class="ag-hud-k">💘 NHỮNG NGƯỜI NHƯ TÔI</span><span id="ag-types" class="ag-hud-v">0</span></div>
+      <div class="ag-hud-box"><span class="ag-hud-k">🙈 KHÔNG PHẢI KIỂU CỦA TÔI.</span><span id="ag-nots" class="ag-hud-v">0</span></div>
+      <div class="ag-hud-box"><span class="ag-hud-k">🔥 DÒNG ĐƯỜNG</span><span id="ag-streak" class="ag-hud-v">—</span></div>
+      <div class="ag-hud-box"><span class="ag-hud-k">📋 ĐƯỜNG XẾP</span><span id="ag-queuecount" class="ag-hud-v">0</span></div>
+      <div class="ag-hud-box"><span class="ag-hud-k">👗 NHÌN XEM.</span><span id="ag-look" class="ag-hud-v">—</span></div>
+    </div>
+    <div id="ag-like-bar"></div>
+  </div>
+  <div id="ag-scene">
+    <div id="ag-banner" class="idle">🎁 Hãy gửi quà cho tôi và tôi sẽ kiểm tra cho anh!</div>
+    <canvas id="ag-canvas" width="1028" height="1056"></canvas>
+    <div id="ag-set">
+      <div id="ag-neon">✨ MIA ✨</div>
+      <div id="ag-girl"></div>
+      <div id="ag-profile" class="hidden">
+        <div id="ag-profile-photo"></div>
+        <div id="ag-profile-name">—</div>
+        <div id="ag-profile-tag">kiểm tra hồ sơ</div>
+      </div>
+      <div id="ag-queue-list"></div>
+    </div>
+    <div id="ag-meter-wrap">
+      <div id="ag-meter-label">💞 SỰ TƯƠNG THÍCH</div>
+      <div id="ag-meter-track"><div id="ag-meter-fill"></div><div id="ag-meter-needle"></div></div>
+      <div id="ag-meter-value">— %</div>
+    </div>
+    <div id="ag-caption-card">
+      <div id="ag-caption-who">💖 Mia</div>
+      <div id="ag-caption-text">Xin chào, xin chào, xin tặng tôi và tôi sẽ kiểm tra hồ sơ của bạn…</div>
+    </div>
+    <div id="ag-verdict" class="hidden"></div>
+    <div id="ag-ceremony" class="hidden">
+      <div id="ag-ceremony-emoji">👑💖🎉</div>
+      <div id="ag-ceremony-title">LOẠI GIỜ</div>
+      <div id="ag-ceremony-face"></div>
+      <div id="ag-ceremony-sub"></div>
+    </div>
+    <div id="ag-fx"></div>
+  </div>
+  <div id="ag-mid">
+    <div id="ag-last">💖 Không kiểm tra nào nữa · là người đầu tiên Mia kiểm tra hồ sơ!</div>
+    <div class="ag-cols">
+      <div class="ag-col"><div class="ag-col-title">💘 BẢNG KIỂU</div><div id="ag-leaderboard"></div></div>
+      <div class="ag-col"><div class="ag-col-title">💬 CHUYỆN NÓI</div><div id="ag-feed"></div></div>
+    </div>
+  </div>
+  <div id="ag-bottom">
+    <div id="ag-cta">Gửi quà để Mia gửi lời chào và nhận xét vui về người tham gia.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

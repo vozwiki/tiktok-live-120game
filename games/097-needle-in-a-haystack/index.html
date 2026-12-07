@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mò kim đáy bể · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="nh-header">
+    <div id="nh-title">MÒ KIM ĐÁY BỂ</div>
+    <div id="nh-subtitle">Nhận xét một hình vuông lưới như <b>C5</b> Tìm cái kim và được trao vương miện!</div>
+    <div id="nh-hud">
+      <div class="nh-hud-box"><span class="nh-hud-k">⏱️ ĐỒNG HỒ</span><span id="nh-timer" class="nh-hud-v">0:45</span></div>
+      <div class="nh-hud-box"><span class="nh-hud-k">🪡 NHỰA</span><span id="nh-status" class="nh-hud-v">CẤT GIẤU</span></div>
+      <div class="nh-hud-box"><span class="nh-hud-k">🔍 TÌM KIẾM</span><span id="nh-searched" class="nh-hud-v">0/36</span></div>
+      <div class="nh-hud-box"><span class="nh-hud-k">🏆 TRÒN</span><span id="nh-round" class="nh-hud-v">1</span></div>
+    </div>
+    <div id="nh-progress"></div>
+  </div>
+  <div id="nh-scene">
+    <canvas id="nh-canvas" width="1032" height="960"></canvas>
+    <div id="nh-legacy">
+    <div id="nh-sky"><span id="nh-sun">☀️</span><span class="nh-cloud c1">☁️</span><span class="nh-cloud c2">☁️</span><span id="nh-barn">🏚️</span><span id="nh-fence">🪵🪵🪵🪵🪵🪵🪵🪵🪵🪵</span></div>
+    <div id="nh-grid-wrap">
+      <div id="nh-colheads"></div>
+      <div id="nh-grid"></div>
+    </div>
+    <div id="nh-ufo" class="hidden">🛸<div id="nh-beam"></div></div>
+    <div id="nh-volcano" class="hidden">🌋</div>
+    </div>
+    <div id="nh-banner">🪡 · bình luận một hình vuông, ví dụ C5!</div>
+    <div id="nh-hint-strip">💡 Loại <b>GỢI Ý</b> Để tìm ra một manh mối, hãy xem ánh sáng của kim ✨</div>
+    <div id="nh-ceremony" class="hidden">
+     <div id="nh-ceremony-card">
+      <div id="nh-ceremony-emoji">👑🪡🎉</div>
+      <div id="nh-ceremony-title">- NHẪN ĐƯỢC TÌM THẤY!</div>
+      <div id="nh-ceremony-face"></div>
+      <div id="nh-ceremony-sub"></div>
+      <div id="nh-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="nh-fx"></div>
+  </div>
+  <div id="nh-mid">
+    <div id="nh-last">🌾 A fresh haystack! Bình luận a square thả tim <b>B4</b> để tìm kiếm nó.</div>
+    <div class="nh-cols">
+      <div class="nh-col"><div class="nh-col-title">👑 NHỮNG NGƯỜI TÌM KIẾM HÀNG ĐẦU</div><div id="nh-finders"></div></div>
+      <div class="nh-col"><div class="nh-col-title">🔍 NHỮNG NGƯỜI TÌM KIẾM HÀNG ĐẦU</div><div id="nh-searchers"></div></div>
+      <div class="nh-col"><div class="nh-col-title">🌾 CHẤT NUÔI NÔNG NGHIỆP</div><div id="nh-feed"></div></div>
+    </div>
+  </div>
+  <div id="nh-bottom">
+    <div id="nh-cta">💬 Bình luận <b>A1–F6</b> = Tìm kiếm vuông · 💡 <b>GỢI Ý</b> = clue &nbsp;•&nbsp; ❤️ 100 lượt thả tim = 🌬️ wind gust clears a patch &nbsp;•&nbsp; 🎁 small = 💡 gợi ý · medium = 🛸 UFO beam lifts 3×3 · large = 🌋 hay volcano re-covers hay (phá hoại!) &nbsp;•&nbsp; ➕ Theo dõi = free gợi ý &nbsp;•&nbsp; 🔁 Chia sẻ = hay rain</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

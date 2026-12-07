@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đấu rắn · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sd-header">
+    <div id="sd-title">ĐẤU RẮN</div>
+    <div id="sd-hud">
+      <div class="sd-hud-box"><span class="sd-hud-k">🏁 TRÒN</span><span id="sd-round" class="sd-hud-v">Phòng chờ</span></div>
+      <div class="sd-hud-box"><span class="sd-hud-k">⏱️ ĐỒNG HỒ</span><span id="sd-timer" class="sd-hud-v">--</span></div>
+      <div class="sd-hud-box"><span class="sd-hud-k">🏆 ĐẤU ĐẤU THẮNG</span><span id="sd-wins" class="sd-hud-v">0 — 0</span></div>
+    </div>
+    <div id="sd-scorebar"></div>
+    <div id="sd-next">Bình luận <b>A</b> hoặc <b>B</b> để tham gia một bên!</div>
+  </div>
+  <div id="sd-scene">
+    <canvas id="sd-arena" width="1032" height="1010"></canvas>
+    <div id="sd-banner" class="hidden">
+      <div id="sd-banner-emoji">🏆</div>
+      <div id="sd-banner-title"></div>
+      <div id="sd-banner-sub"></div>
+    </div>
+    <div id="sd-fx"></div>
+  </div>
+  <div id="sd-mid">
+    <div class="sd-col">
+      <div class="sd-col-title" id="sd-side-a-title">🅰️ NHỮNG NGƯỜI ỦNG HỘ</div>
+      <div id="sd-supporters-a" class="sd-supporters"></div>
+    </div>
+    <div class="sd-col">
+      <div class="sd-col-title">👑 CÁC BỘ CẤP THỨC ĂN CAO NHẤT</div>
+      <div id="sd-leaderboard"></div>
+      <div class="sd-col-title" style="margin-top:10px">⚡ · ĐẤU ĐẤU</div>
+      <div id="sd-feed"></div>
+    </div>
+    <div class="sd-col">
+      <div class="sd-col-title" id="sd-side-b-title">🅱️ NHỮNG NGƯỜI ỦNG HỘ</div>
+      <div id="sd-supporters-b" class="sd-supporters"></div>
+    </div>
+  </div>
+  <div id="sd-bottom">
+    <div id="sd-cta">💬 Bình luận <b>A</b> / <b>B</b> hoặc một quốc gia tên = tham gia con rắn đó · ❤️ _10 trái tim = thức ăn · 🎁 Nhỏ + 10 và phát triển · 🎁 Một quả cầu trung bình + 30 quả cầu vỡ + tốc độ · 🎁 Quả cầu vàng +100 lớn · 🔁 Chia sẻ / _ Theo _ = Quả cầu tự do</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

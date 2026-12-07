@@ -1,0 +1,84 @@
+.tl-tools {
+  position: fixed;
+  z-index: 9980;
+  top: .65rem;
+  left: .65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  max-width: calc(100% - 1.3rem);
+  font: 650 .78rem/1.2 system-ui, sans-serif;
+}
+.tl-tools button, .tl-tools a, .tl-tools output:not(:empty) {
+  appearance: none;
+  color: #ecf4ff;
+  border: 1px solid #62708f;
+  border-radius: .55rem;
+  padding: .55rem .66rem;
+  background: #131b2bf5;
+  text-decoration: none;
+  font: inherit;
+}
+.tl-tools button[aria-pressed="true"] { color: #11251f; border-color: #93e6bb; background: #93e6bb; }
+.tl-tools button:focus-visible, .tl-tools a:focus-visible { outline: 2px solid #91eff5; outline-offset: 2px; }
+.tl-tools button { cursor: pointer; }
+.tl-tools output { flex-basis: 100%; }
+.tl-tools output:empty { display: none; }
+#tl-live-status { top: auto; bottom: .6rem; max-width: 90%; }
+.tl-light {
+  pointer-events: none;
+  z-index: 30;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  box-shadow: inset 0 0 80px #101c3b38, inset 0 0 2px 2px #c4d4ff24;
+  background: radial-gradient(ellipse at 50% 52%, transparent 65%, #08173530);
+}
+.tl-light-particles { position: absolute; left: 88%; top: 46%; }
+.tl-light-burst { position: absolute; animation: tl-light-life 780ms linear both; }
+.tl-light-burst i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--tl-event-color);
+  border-radius: 50%;
+  box-shadow: 0 0 16px 4px var(--tl-event-color);
+  animation: tl-particle-travel 580ms var(--tl-delay) ease-out both;
+}
+@keyframes tl-light-life { from { opacity: .92; } to { opacity: 0; } }
+@keyframes tl-particle-travel {
+  from { transform: scale(.35); }
+  to { transform: translate(var(--tl-x), var(--tl-y)) scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) { .tl-light-burst { display: none; } }
+
+.tl-help {
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  background: #14223b;
+  color: #f4f7ff;
+  border: 1px solid #88aaa8;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+  box-shadow: 0 1rem 4rem #111c36aa;
+}
+.tl-help::backdrop { background: #071023b8; }
+.tl-help h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+.tl-help p { margin: .4rem 0 1rem; }
+.tl-help button { border: 1px solid #7692b4; background: #202f4d; color: inherit; border-radius: .55rem; font: inherit; padding: .4rem .75rem; margin-right: .35rem; cursor: pointer; }
+.tl-light {
+  background:
+    radial-gradient(ellipse at 4% 0%, color-mix(in srgb, var(--tl-main) 14%, transparent), transparent 32%),
+    radial-gradient(ellipse at 96% 100%, color-mix(in srgb, var(--tl-secondary) 11%, transparent), transparent 30%),
+    radial-gradient(ellipse at 50% 52%, transparent 65%, #08173530);
+}
+.tl-light[data-motif="gems"] i, .tl-light[data-motif="stage"] i,
+.tl-light[data-motif="blocks"] i, .tl-light[data-motif="grid"] i { border-radius: 2px; }
+.tl-light[data-motif="water"] i, .tl-light[data-motif="bubbles"] i {
+  background: transparent;
+  border: 3px solid var(--tl-event-color);
+  box-shadow: 0 0 9px var(--tl-event-color);
+}
+.tl-has-tools #stage { top: calc(50% + 24px); }

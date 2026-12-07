@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xe kem của Mya · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ic-header">
+    <div id="ic-title">🍦 GIÚP MYA MỞ RỘNG XE KEM!</div>
+    <div id="ic-level">CẤP 1 · XE KEM GÓC PHỐ</div>
+    <div id="ic-progress"></div>
+    <div id="ic-goal-line">Còn 250 viên kem để mở quầy ở quảng trường</div>
+    <div id="ic-hud">
+      <div class="ic-hud-box"><span class="ic-hud-k">🍦 ĐÃ BÁN</span><span id="ic-scoops" class="ic-hud-v">0</span></div>
+      <div class="ic-hud-box"><span class="ic-hud-k">❤️ LƯỢT THẢ TIM</span><span id="ic-likes" class="ic-hud-v">0</span></div>
+      <div class="ic-hud-box"><span class="ic-hud-k">🔁 LƯỢT CHIA SẺ</span><span id="ic-shares" class="ic-hud-v">0</span></div>
+    </div>
+    <div id="ic-goals">
+      <div id="ic-featured" title="Mỗi lượt bán vị đặc biệt tính 2 viên kem">⭐ Vị kem hôm nay: —</div>
+      <div class="ic-goalbar"><span class="ic-goalbar-k">💗 Theo dõi</span><div class="ic-goalbar-track"><div id="ic-follow-fill" class="ic-goalbar-fill follow"></div></div><span id="ic-follow-num" class="ic-goalbar-num">0/50</span></div>
+      <div class="ic-goalbar"><span class="ic-goalbar-k">❤️ Thả tim</span><div class="ic-goalbar-track"><div id="ic-like-fill" class="ic-goalbar-fill like"></div></div><span id="ic-like-num" class="ic-goalbar-num">0/1,000</span></div>
+    </div>
+    <div id="ic-freeze"></div>
+  </div>
+  <div id="ic-scene">
+    <canvas id="ic-canvas" width="1032" height="980"></canvas>
+    <div id="ic-combo" class="hidden">
+      <div id="ic-combo-title">🚂 CHUỖI CHIA SẺ ×2</div>
+      <div class="ic-combo-track"><div id="ic-combo-fill"></div></div>
+      <div id="ic-combo-sub">tiếp tục chia sẻ nhé!</div>
+    </div>
+    <div id="ic-golden" class="hidden">✨ KEM VÀNG · Chia sẻ hoặc bình luận vị kem để nhận thêm 10 viên! ✨</div>
+    <div id="ic-top3">
+      <div id="ic-top3-title">🏆 BA HẠNG ĐẦU</div>
+      <div id="ic-top3-board"></div>
+      <div id="ic-race" class="hidden"></div>
+    </div>
+    <div id="ic-bubble" class="hidden"></div>
+    <div id="ic-queue"></div>
+    <div id="ic-command" class="hidden"></div>
+    <div id="ic-attract" class="hidden"></div>
+    <div id="ic-alert" class="hidden"></div>
+    <div id="ic-announce">Mya đang múc kem! Chia sẻ buổi LIVE để bán thêm một viên 🍦</div>
+    <div id="ic-party" class="hidden">
+      <div id="ic-party-emoji">🎉🍦🎉</div>
+      <div id="ic-party-title">MỞ TIỆC Ở QUẢNG TRƯỜNG!</div>
+      <div id="ic-party-sub"></div>
+    </div>
+    <div id="ic-fx"></div>
+  </div>
+  <div id="ic-mid">
+    <div class="ic-cols">
+      <div class="ic-col"><div class="ic-col-title">🍦 LƯỢT BÁN GẦN ĐÂY</div><div id="ic-feed"></div></div>
+      <div class="ic-col"><div class="ic-col-title">🌹 ĐANG LÊN SÓNG</div><div id="ic-roses"></div></div>
+    </div>
+    <div id="ic-session">
+      <span id="ic-session-text">⏱ 0:00 · 🍦 0/min · 🔁 chia sẻ hàng đầu — · 🎁 Món quà lớn nhất —</span>
+      <button id="ic-btn-session" type="button" title="Ẩn thống kê phiên">✕</button>
+    </div>
+  </div>
+  <div id="ic-bottom">
+    <div id="ic-banner-main">🌹 Tặng hoa hồng để lên sóng cùng Mya!</div>
+    <div id="ic-banner-free">Chia sẻ buổi LIVE để bán thêm một viên kem!</div>
+    <div id="ic-streamer">
+      <button id="ic-btn-reset" type="button">↺ Đặt lại tiến độ</button>
+      <button id="ic-btn-party" type="button">🎉 Thử mở tiệc</button>
+      <button id="ic-btn-sound" type="button">🔊 Đang bật tiếng</button>
+      <button id="ic-btn-voice" type="button">🗣 Giọng đọc đang tắt</button>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đại chiến tên lửa · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="mw-header">
+    <div id="mw-title">ĐẠI CHIẾN TÊN LỬA</div>
+    <div id="mw-subtitle">Bình luận ĐỎ hoặc XANH LAM để chọn đội. Tim và quà giúp đội tấn công.</div>
+    <div id="mw-hp-row">
+      <div class="mw-hp-side mw-red">
+        <div class="mw-team-name">🔴 <span id="mw-red-name">ĐỎ</span> <span id="mw-red-count" class="mw-count">0 đấu sĩ</span></div>
+        <div class="mw-hp-track"><span id="mw-red-fill" class="mw-hp-fill"></span></div>
+        <div class="mw-hp-num"><span id="mw-red-hp">1000</span> HP ·  <span id="mw-red-dpm">0</span> Sát thương mỗi phút</div>
+      </div>
+      <div id="mw-timer-box"><span id="mw-timer-label">⚔️ · TRẬN CHIẾN</span><span id="mw-timer">1:00</span></div>
+      <div class="mw-hp-side mw-blue">
+        <div class="mw-team-name">🔵 <span id="mw-blue-name">XANH</span> <span id="mw-blue-count" class="mw-count">0 đấu sĩ</span></div>
+        <div class="mw-hp-track"><span id="mw-blue-fill" class="mw-hp-fill"></span></div>
+        <div class="mw-hp-num"><span id="mw-blue-hp">1000</span> HP ·  <span id="mw-blue-dpm">0</span> Sát thương mỗi phút</div>
+      </div>
+    </div>
+    <div id="mw-banner" class="hidden">⏳ Đang chờ người bảo vệ thành. Bình luận ĐỎ hoặc XANH LAM để tham gia!</div>
+  </div>
+  <div id="mw-canvas-wrap">
+    <canvas id="mw-canvas" width="1080" height="980"></canvas>
+    <div id="mw-overlay" class="hidden">
+      <div id="mw-overlay-card">
+        <div id="mw-overlay-emoji">🏆</div>
+        <div id="mw-overlay-title">ĐỎ WINS!</div>
+        <div id="mw-overlay-sub"></div>
+        <div id="mw-overlay-rematch"></div>
+      </div>
+    </div>
+  </div>
+  <div id="mw-mid">
+    <div id="mw-status">💬 Bình luận ĐỎ hoặc XANH LAM. Mỗi tim giúp thành của bạn phản công!</div>
+    <div id="mw-cols">
+      <div id="mw-col-top">
+        <div id="mw-top-title">🎯 NHỮNG KẺ TẤN CÔNG HÀNG ĐẦU</div>
+        <div id="mw-top"></div>
+      </div>
+      <div id="mw-col-feed">
+        <div id="mw-feed-title">📡 ĐÁNH GIÁ CHIẾN ĐẤU</div>
+        <div id="mw-feed"></div>
+      </div>
+    </div>
+  </div>
+  <div id="mw-bottom">
+    <div id="mw-cta">Chọn thành đỏ hoặc thành xanh. Thả tim và gửi quà để tiếp sức cho thành bạn.</div>
+    <div id="mw-controls"><button id="mw-reset" type="button">↺ ĐẶT LẠI MATCH</button><span id="mw-phase">TRẬN CHIẾN ĐANG DIỄN RA</span></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hộ tống đoàn xe · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ec-header">
+    <div id="ec-title">HỘ TỐNG ĐOÀN XE</div>
+    <div id="ec-subtitle">Cảnh sát, đưa những chiếc xe kho báu đến cổng thành phố · bọn cướp, cướp đi trước!</div>
+    <div id="ec-hud">
+      <div class="ec-hud-box"><span class="ec-hud-k">🚩 ĐI CHẠY</span><span id="ec-run" class="ec-hud-v">1</span></div>
+      <div class="ec-hud-box"><span class="ec-hud-k">🏰 ĐẾN CỔNG</span><span id="ec-distance" class="ec-hud-v">100%</span></div>
+      <div class="ec-hud-box"><span class="ec-hud-k">🛒 HỘI NGHỊ</span><span id="ec-carts-alive" class="ec-hud-v">3 / 3</span></div>
+      <div class="ec-hud-box"><span class="ec-hud-k">⏱️ · GIAI ĐOẠN</span><span id="ec-phase" class="ec-hud-v">Chờ đợi</span></div>
+    </div>
+    <div id="ec-cart-bars"></div>
+  </div>
+
+  <div id="ec-scene">
+    <canvas id="ec-canvas" width="1032" height="1000"></canvas>
+    <div id="ec-legacy" aria-hidden="true">
+      <div id="ec-side-meter-guard" class="ec-side-meter"><span class="ec-meter-label">🛡️ CÁC VỆ SĨ</span><div class="ec-meter-track"><div id="ec-guard-fill" class="ec-meter-fill"></div></div><span id="ec-guard-score" class="ec-meter-score">0</span></div>
+      <div id="ec-gate">🏰<span>CỔNG THÀNH PHỐ</span></div>
+      <div id="ec-trees"></div>
+      <div id="ec-road"></div>
+      <div id="ec-guards" class="ec-flank"></div>
+      <div id="ec-bandits" class="ec-flank"></div>
+      <div id="ec-caravan"></div>
+      <div id="ec-side-meter-bandit" class="ec-side-meter"><span class="ec-meter-label">🏹 NHỮNG TÊN CƯỚP</span><div class="ec-meter-track"><div id="ec-bandit-fill" class="ec-meter-fill"></div></div><span id="ec-bandit-score" class="ec-meter-score">0</span></div>
+    </div>
+    <div id="ec-banner" class="hidden"></div>
+    <div id="ec-results" class="hidden">
+      <div id="ec-results-card">
+        <div id="ec-results-emoji">🏰</div>
+        <div id="ec-results-title">ĐỘNG CƠ ĐÃ ĐẾN!</div>
+        <div id="ec-results-sub"></div>
+      </div>
+    </div>
+    <div id="ec-fx"></div>
+  </div>
+
+  <div id="ec-mid">
+    <div id="ec-left">
+      <div id="ec-tops">
+        <div class="ec-top-box" id="ec-top-guard"><span class="ec-top-k">🛡️ CẢNH SÁT HÀNG ĐẦU</span><span class="ec-top-v">—</span></div>
+        <div class="ec-top-box" id="ec-top-bandit"><span class="ec-top-k">🏹 TÊN TRỘM HÀNG ĐẦU</span><span class="ec-top-v">—</span></div>
+      </div>
+      <div class="ec-section-title">🏆 HỘ VỆ VÀ ĐỘI PHỤC KÍCH DẪN ĐẦU</div>
+      <div id="ec-leaderboard"></div>
+    </div>
+    <div id="ec-right">
+      <div class="ec-section-title">🐴 CHĂN NUÔI CHO ĐOÀN XE</div>
+      <div id="ec-feed"></div>
+      <div class="ec-legend">
+        <div class="ec-legend-row"><span>🎁 Các vệ sĩ</span><span>sửa chữa + khiên</span></div>
+        <div class="ec-legend-row"><span>🎁 Những tên cướp</span><span>mũi tên · mai phục</span></div>
+        <div class="ec-legend-row"><span>🔁 Chia sẻ · ➕ Theo dõi</span><span>+20 / pick ×2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ec-bottom">
+    <div id="ec-cta">💬 Bình luận <b>HỘ VỆ</b> hoặc <b>1</b> để bảo vệ các xe đẩy · Bình luận <b>CƯỚP ĐƯỜNG</b> hoặc <b>2</b> Để phục kích họ · ❤️ ▪ 50 trái tim = 10 điểm phụ</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

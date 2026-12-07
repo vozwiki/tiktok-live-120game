@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chạy thoát hiểm · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="dr-header">
+    <div id="dr-title">CHẠY THOÁT HIỂM</div>
+    <div id="dr-subtitle">LÀN H · N H · N H · N CỦA TH · N TH · N CỦA TH · N TH · N TH · N!</div>
+    <div id="dr-hud">
+      <div class="dr-hud-box"><span class="dr-hud-k">📏 KHOẢNG CÁCH</span><span id="dr-dist" class="dr-hud-v">0 m</span></div>
+      <div class="dr-hud-box"><span class="dr-hud-k">❤️ ❤ SỨC KHỎE</span><span id="dr-hp" class="dr-hud-v">❤️❤️❤️</span></div>
+      <div class="dr-hud-box"><span class="dr-hud-k">🔫 THẢ ĐẠN</span><span id="dr-ammo" class="dr-hud-v">6 / 0</span></div>
+      <div class="dr-hud-box"><span class="dr-hud-k">🏆 TỐT NHẤT</span><span id="dr-best" class="dr-hud-v">0 m</span></div>
+    </div>
+    <div id="dr-route-bar"></div>
+  </div>
+  <div id="dr-scene">
+    <canvas id="dr-canvas" width="1032" height="980"></canvas>
+    <div id="dr-banner">🎁 BỨC QUÀ = ZOMBIE VỚI TÊN CỦA BẠN TRÊN NÓ!</div>
+    <div id="dr-skyline">tôm hùm & nnbsp;&nbsp; tôm & nnbsp;&nbsp; & nnbsp; tôm & nnbsp; & nnbsp; tôm&nbsp;&nbsp;&nbsp; vànbsp;</div>
+    <div id="dr-safe">🚩 AN TOÀN<br>KHU VỰC</div>
+    <div id="dr-entities"></div>
+    <div id="dr-hero"><span id="dr-hero-badge"></span><span id="dr-hero-emoji">🏃</span><span id="dr-hero-name">NGƯỜI SỐNG SÓT</span></div>
+    <div id="dr-road"></div>
+    <div id="dr-status">🌆 Tối qua thành phố bị tàn phá... cuộc chạy bắt đầu bất cứ giây phút nào.</div>
+    <div id="dr-moment">🧟 Một món quà nhỏ = zombie · 💪 trung bình = thô lỗ · 🌊 lớn = men · 🔁 chia sẻ = gói viện trợ thả</div>
+    <div id="dr-ceremony" class="hidden">
+      <div id="dr-ceremony-emoji">🏕️🎉🏃</div>
+      <div id="dr-ceremony-title">KHU AN TOÀN ĐÃ ĐƯỢC TIẾP CẬN!</div>
+      <div id="dr-ceremony-face"></div>
+      <div id="dr-ceremony-sub"></div>
+      <div id="dr-ceremony-stand"></div>
+    </div>
+    <div id="dr-fx"></div>
+  </div>
+  <div id="dr-mid">
+    <div id="dr-last">💬 Nhập CHẠY để tham gia đường sắt người ủng hộ · người ủng hộ hàng đầu đi như huy hiệu của anh hùng!</div>
+    <div class="dr-cols">
+      <div class="dr-col"><div class="dr-col-title">🆘 NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div><div id="dr-helpers"></div></div>
+      <div class="dr-col"><div class="dr-col-title">🧟 NHỮNG KẺ PHÁ HOẠI HÀNG ĐẦU</div><div id="dr-saboteurs"></div></div>
+      <div class="dr-col"><div class="dr-col-title">📻 TIẾP TỤC CẤP DỮ LIỆU</div><div id="dr-feed"></div></div>
+    </div>
+    <div id="dr-rail-title">🏃 ĐƯỜNG SẮT HỖ TRỢ</div>
+    <div id="dr-rail"></div>
+  </div>
+  <div id="dr-bottom">
+    <div id="dr-cta">Giúp người sống sót chạy qua thành phố và tránh các chướng ngại.</div>
+    <div id="dr-streamer"><button id="dr-btn-jump" type="button">⬆️ · Nhảy</button><button id="dr-btn-slide" type="button">⬇️ · Đăng slide</button><button id="dr-btn-shoot" type="button">🔫 Đánh đạn</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

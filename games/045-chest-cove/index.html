@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vịnh rương báu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="cc-header">
+    <div id="cc-title">VỊNH RƯƠNG BÁU</div>
+    <div id="cc-hud">
+      <div class="cc-hud-box"><span class="cc-hud-k">📦 TRÊN BÃI BIỂN</span><span id="cc-count" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🔓 ĐÃ MỞ</span><span id="cc-opened" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🏆 VŨ KHÍ</span><span id="cc-rounds" class="cc-hud-v">0</span></div>
+      <div class="cc-hud-box"><span class="cc-hud-k">🪙 TÌM KIẾM MÃ THÔNG BÁO</span><span id="cc-finder" class="cc-hud-v">—</span></div>
+    </div>
+    <div id="cc-status">🎁 Cung cấp và thích thêm những chiếc hộp · một người giấu Token vàng!</div>
+  </div>
+  <div id="cc-scene">
+    <canvas id="cc-canvas" width="1080" height="960"></canvas>
+    <div id="cc-sea">🌊</div>
+    <div id="cc-beach"></div>
+    <div id="cc-hero">🕵️</div>
+    <div id="cc-celebrate" class="hidden">
+      <div id="cc-celebrate-emoji">👑</div>
+      <div id="cc-celebrate-title">ĐỒ TÍN HIỆU ĐƯỢC TÌM THẤY!</div>
+      <div id="cc-celebrate-sub"></div>
+    </div>
+    <div id="cc-fx"></div>
+  </div>
+  <div id="cc-mid">
+    <div id="cc-top-title">🏆 CÁC CÔNG CỤ TÌM KIẾM TOKEN</div>
+    <div id="cc-top"></div>
+    <div id="cc-feed"></div>
+  </div>
+  <div id="cc-bottom">
+    <div id="cc-cta">🎁 Ngực nhỏ + 1, trung bình + 3, lớn + 5 và một ngực vàng · ❤️ 25 lượt thả tim = +1 chest · 💬 <b>MỞ RƯƠNG VÀ GHI TÊN</b> bỏ phiếu nào để mở ngực tiếp theo · 🔁 Chia sẻ + 1 · ➕ Theo dõi +1 · 💰 Món quà tiền xu 2000+ loại bỏ hòm cũ nhất (không bao giờ là biểu tượng!)</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sân bay náo nhiệt · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <button id="ap-mute" type="button" aria-label="Bật hoặc tắt tiếng">🔊</button>
+  <div id="ap-top">
+    <div id="ap-title">SÂN BAY NÁO NHIỆT</div>
+    <div id="ap-flight-line"><span id="ap-flight">CHUYẾN BAY 1</span><span id="ap-phase">NHẬP TÀU</span><span id="ap-pax"></span></div>
+    <div id="ap-fuel"></div>
+    <div id="ap-votes">
+      <div class="ap-votes-head">🗳️ Định mệnh · bình luận tên thành phố</div>
+      <div id="ap-vote-list"></div>
+    </div>
+  </div>
+  <div id="ap-scene">
+    <canvas id="ap-canvas" width="1080" height="1060" aria-hidden="true"></canvas>
+    <!-- legacy scene nodes kept (hidden) so game logic writes to them unchanged;
+         the canvas above is the visible scene -->
+    <div id="ap-legacy" aria-hidden="true">
+      <div id="ap-plane-wrap">
+        <div id="ap-route"></div>
+        <div id="ap-route-caption"></div>
+        <div id="ap-plane">
+          <div id="ap-cockpit"><span id="ap-captain" class="ap-cap-empty">👨‍✈️</span></div>
+          <div id="ap-windows"></div>
+          <div id="ap-tail"></div>
+        </div>
+        <div id="ap-jets"></div>
+        <div id="ap-runway"></div>
+      </div>
+      <div id="ap-gate">
+        <div id="ap-gate-label">🛂 KIỂM TRA AN NINH → CỬA A1 · ĐANG LÊN MÁY BAY</div>
+        <div id="ap-queue"></div>
+        <div id="ap-standby"></div>
+      </div>
+    </div>
+    <div id="ap-callout" class="hidden"></div><div id="ap-combo" class="hidden"></div>
+  </div>
+  <div id="ap-mid">
+    <div id="ap-status">Bình luận để lên máy bay. Thả tim để tiếp nhiên liệu và gửi quà để mở làn ưu tiên.</div>
+    <div id="ap-feed"></div>
+  </div>
+  <div id="ap-bottom">
+    <div id="ap-cta">💬 Bình luận để lên máy bay hoặc bình chọn thành phố. Thả tim để tiếp nhiên liệu. Quà mở dịch vụ ưu tiên hoặc máy bay riêng.</div>
+  </div>
+  <div id="ap-overlay" class="hidden">
+    <div id="ap-overlay-card">
+      <div id="ap-overlay-stamp">✈️ · ĐẾN</div>
+      <div id="ap-overlay-dest"></div>
+      <div id="ap-overlay-sub"></div>
+      <div id="ap-overlay-pax"></div>
+      <div id="ap-overlay-jets"></div>
+      <div id="ap-overlay-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

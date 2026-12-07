@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bể cá · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="aq-header">
+    <div id="aq-title">BỂ CÁ</div>
+    <div id="aq-subtitle">Mỗi người xem đều nhận được một con cá.</div>
+    <div id="aq-hud">
+      <div class="aq-hud-box"><span class="aq-hud-k">🐟 CÁ TRONG BỂ</span><span id="aq-count" class="aq-hud-v">0</span></div>
+      <div class="aq-hud-box"><span class="aq-hud-k">👑 NGƯỜI GIỮ VƯƠNG MIỆN</span><span id="aq-crown" class="aq-hud-v">—</span></div>
+      <div class="aq-hud-box"><span class="aq-hud-k">🍽️ THỰC PHẨM</span><span id="aq-food" class="aq-hud-v">0 viên</span></div>
+      <div class="aq-hud-box"><span class="aq-hud-k">⏳ LẦN TRAO VƯƠNG MIỆN TIẾP THEO</span><span id="aq-timer" class="aq-hud-v">—</span></div>
+    </div>
+    <div id="aq-bars">
+      <div id="aq-like-bar"></div>
+      <div id="aq-frenzy-bar"></div>
+    </div>
+  </div>
+  <div id="aq-scene">
+    <div id="aq-banner">🫧 BỂ ĐÃ MỞ · BÌNH LUẬN ĐỂ NHẬN CÁ CỦA BẠN!</div>
+    <canvas id="aq-canvas" width="1032" height="1020"></canvas>
+    <div id="aq-tension" style="display:none"></div>
+    <div id="aq-attract" style="display:none"><div id="aq-attract-emoji">🐠</div><div id="aq-attract-big">Bình luận · cá ·</div><div id="aq-attract-small">cá tên của bạn bơi vào</div></div>
+    <div id="aq-status">🐠 Bình luận, gửi quà hoặc thả tim để đưa chú cá của bạn vào bể.</div>
+    <div id="aq-moment">🎁 nhỏ = Phát triển · trung bình = phát triển thêm · lớn = nhảy một sân khấu · 🦈 Săn cá mập!</div>
+    <div id="aq-ceremony" class="hidden">
+      <div id="aq-ceremony-emoji">👑🦈🎉</div>
+      <div id="aq-ceremony-title">CÁ LỚN NHẤT!</div>
+      <div id="aq-ceremony-sub"></div>
+      <div id="aq-ceremony-stand"></div>
+      <div id="aq-ceremony-recap"></div>
+    </div>
+    <div id="aq-fx"></div>
+  </div>
+  <div id="aq-mid">
+    <div id="aq-legend">🐠 Cá vàng → 🐟 Cá nhiệt đới → 🐡 Cá thần tiên → 🐢 Rùa → 🦈 Cá mập ·  <span id="aq-waiting">Không ai chờ đợi để bơi vào</span></div>
+    <div class="aq-cols">
+      <div class="aq-col"><div class="aq-col-title">🏆 CÁ LỚN NHẤT</div><div id="aq-board"></div></div>
+      <div class="aq-col"><div class="aq-col-title">🎁 TẶNG QUÀ NHIỀU NHẤT</div><div id="aq-gifters"></div></div>
+      <div class="aq-col"><div class="aq-col-title">🫧 DIỄN BIẾN TRONG BỂ</div><div id="aq-feed"></div></div>
+    </div>
+  </div>
+  <div id="aq-bottom">
+    <div id="aq-cta">Bình luận để có chú cá của riêng bạn. Gửi quà để cá lớn lên.</div>
+    <div id="aq-streamer"><button id="aq-btn-crown" type="button">👑 Crown hiện tại (C)</button><button id="aq-btn-frenzy" type="button">🍽️ Sự điên cuồng ăn (F)</button><button id="aq-btn-hunt" type="button">🦈 Đánh giá:)</button><button id="aq-btn-reset" type="button">· Đặt lại bể</button><button id="aq-btn-mute" type="button">🔊 Đang bật tiếng</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

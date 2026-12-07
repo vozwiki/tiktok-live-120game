@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phi công trên mây · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sp-header">
+    <div id="sp-title">PHI CÔNG TRÊN MÂY</div>
+    <div id="sp-subtitle">GÕ BOARD TO TAK A SEAT · quà tặng làm hỏng hoặc sửa chữa máy bay!</div>
+    <div id="sp-hud">
+      <div class="sp-hud-box"><span class="sp-hud-k">🛩️ GIAI ĐOẠN</span><span id="sp-phase" class="sp-hud-v">NHẬP TÀU</span></div>
+      <div class="sp-hud-box"><span class="sp-hud-k">🧭 ĐƯỜNG</span><span id="sp-route" class="sp-hud-v">—</span></div>
+      <div class="sp-hud-box"><span class="sp-hud-k">🪑 HÀNH KHÁCH</span><span id="sp-pax" class="sp-hud-v">0 / 24</span></div>
+      <div class="sp-hud-box"><span class="sp-hud-k">🏆 CÁC CHUYẾN BAY</span><span id="sp-flights" class="sp-hud-v">0 hạ cánh</span></div>
+    </div>
+    <div id="sp-bars">
+      <div id="sp-hull-bar"></div>
+      <div id="sp-dist-bar"></div>
+    </div>
+    <div id="sp-gauges">
+      <span id="sp-alt">Độ cao 0 bộ</span><span id="sp-speed">Tốc độ 0 hải lý mỗi giờ</span>
+      <span id="sp-thrust">ĐỘNG LỰC 100%</span><span id="sp-vspeed">Tốc độ lên xuống</span>
+      <span id="sp-queue">🎁 hàng 0</span>
+    </div>
+  </div>
+  <div id="sp-scene">
+    <canvas id="sp-canvas" width="1032" height="960"></canvas>
+    <div id="sp-banner" class="boarding">🪑 BÂY GIỜ LÊN MÁY BAY HAY BAY!</div>
+    <div id="sp-sky">
+      <div class="sp-cloud" style="left:6%;top:16%">☁️</div>
+      <div class="sp-cloud" style="left:72%;top:10%">☁️</div>
+      <div class="sp-cloud" style="left:44%;top:30%">☁️</div>
+      <div id="sp-plane">✈️</div>
+      <div id="sp-runway">🛬 <span id="sp-runway-label">ĐƯỜNG BĂNG</span> ▬▬▬▬▬▬▬▬▬▬▬▬</div>
+    </div>
+    <div id="sp-cabin">
+      <div id="sp-cabin-title">💺 CABIN · hành khách phản ứng trực tiếp <span id="sp-standby"></span></div>
+      <div id="sp-seats"></div>
+    </div>
+    <div id="sp-toast" class="hidden"></div>
+    <div id="sp-moment">🛫 Khởi mở lên máy bay · gõ BOARD để lấy ghế trước khi cất cánh!</div>
+    <div id="sp-ceremony" class="hidden">
+      <div id="sp-ceremony-emoji">🛬🎉</div>
+      <div id="sp-ceremony-title">CHUYẾN BAY HOÀN TẤT!</div>
+      <div id="sp-ceremony-sub"></div>
+      <div id="sp-ceremony-stand"></div>
+    </div>
+    <div id="sp-fx"></div>
+  </div>
+  <div id="sp-mid">
+    <div id="sp-last">✈️ Chào mừng bạn lên máy bay · gõ BOARD, sau đó giữ cho máy bay này một mảnh!</div>
+    <div class="sp-cols">
+      <div class="sp-col"><div class="sp-col-title">🔧 MÁY SỬA CHỮA HÀNG ĐẦU</div><div id="sp-repairers"></div></div>
+      <div class="sp-col"><div class="sp-col-title">💥 CÁC TÁC NHÂN GÂY HẠI CAO NHẤT</div><div id="sp-damagers"></div></div>
+      <div class="sp-col"><div class="sp-col-title">🛩️ CHẤT NUÔI BAY</div><div id="sp-feed"></div></div>
+    </div>
+  </div>
+  <div id="sp-bottom">
+    <div id="sp-cta">💬 Bình luận <b>LÊN MÁY BAY</b> / <b>CẤT CÁNH</b> = Mời ngồi. · 🎁 Kích thước nhỏ = Điều khiển vội vã 5% thân tàu · 🎁 Sửa chữa vừa +15% · 🎁 Lớn = Sửa chữa khẩn cấp +40% · ❤️ _100 trái tim = + 2% lực đẩy · ➕ Hãy theo dõi tự động bảng · 🔁 Chia sẻ = cabin vỗ tay · ⌨️ tử cung cấp thông tin về cách tiếp cận</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

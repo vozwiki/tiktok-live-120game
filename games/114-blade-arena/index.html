@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đấu trường kiếm · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ba-header">
+    <div id="ba-title">ĐẤU TRƯỜNG KIẾM</div>
+    <div id="ba-subtitle">Nhấn hoặc bình luận · tham gia · / · blade · ảnh của bạn trở thành một cây cưa xoay</div>
+    <div id="ba-hud">
+      <div class="ba-hud-box"><span class="ba-hud-k">🏟️ TRÒN</span><span id="ba-round" class="ba-hud-v">1</span></div>
+      <div class="ba-hud-box"><span class="ba-hud-k">🪚 BLADE SỐNG</span><span id="ba-alive" class="ba-hud-v">0</span></div>
+      <div class="ba-hud-box"><span class="ba-hud-k">⏱️ ĐỒNG HỒ</span><span id="ba-timer" class="ba-hud-v">—</span></div>
+      <div class="ba-hud-box"><span class="ba-hud-k">💥 THÁO DỠ</span><span id="ba-kos" class="ba-hud-v">0</span></div>
+    </div>
+    <div id="ba-timer-bar"></div>
+  </div>
+  <div id="ba-scene">
+    <div id="ba-banner">🪚 ĐANG CHỜ NGƯỜI CHƠI · THẢ TIM HOẶC BÌNH LUẬN “THAM GIA” 🪚</div>
+    <canvas id="ba-canvas" width="1032" height="1032"></canvas>
+    <div id="ba-tension" style="display:none"></div>
+    <div id="ba-attract" style="display:none"><div id="ba-attract-emoji">🪚</div><div id="ba-attract-big">Nhấp vào hoặc bình luận · làm kết ·</div><div id="ba-attract-small">ảnh của bạn trở thành một cây cưa xoay</div></div>
+    <div id="ba-status">⚔️ · Blade sinh ra ở cạnh đấu trường. Blade cuối cùng quay giành được vương miện!</div>
+    <div id="ba-moment">🎁 nhỏ = quay tròn · trung bình = cạnh sắc nét · lớn = vòng khiên · 2000+ = lưỡi vàng</div>
+    <div id="ba-ceremony" class="hidden">
+      <div id="ba-ceremony-emoji">👑</div>
+      <div id="ba-ceremony-title">- THẰNG VÔ ĐỊCH!</div>
+      <div id="ba-ceremony-champ"></div>
+      <div id="ba-ceremony-stand"></div>
+      <div id="ba-ceremony-recap"></div>
+    </div>
+    <div id="ba-fx"></div>
+  </div>
+  <div id="ba-mid">
+    <div id="ba-last">👑 Không có nhà vô địch nào tối nay · là thanh kiếm đầu tiên đứng.</div>
+    <div class="ba-cols">
+      <div class="ba-col"><div class="ba-col-title">🪚 BÀN ĐÁ CAO</div><div id="ba-board"></div></div>
+      <div class="ba-col"><div class="ba-col-title">👑 PHÒNG VÔ ĐỊCH</div><div id="ba-champs"></div></div>
+      <div class="ba-col"><div class="ba-col-title">💥 ĐỒ ĂN ARENA</div><div id="ba-feed"></div></div>
+    </div>
+  </div>
+  <div id="ba-bottom">
+    <div id="ba-cta">Bình luận để đưa kiếm của bạn vào vòng đấu. Tiếp sức để giữ vị trí!</div>
+    <div id="ba-streamer">
+      <button id="ba-btn-start" type="button">⚔️ · Bắt đầu trận chiến (Thế giới)</button>
+      <button id="ba-btn-end" type="button">👑 Crown hiện tại (E)</button>
+      <button id="ba-btn-auto" type="button">🤖 Auto-rounds: BẬT</button>
+      <button id="ba-btn-mute" type="button">🔊 Đang bật tiếng</button>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

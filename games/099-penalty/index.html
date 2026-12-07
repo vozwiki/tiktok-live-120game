@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sút luân lưu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pn-header">
+    <div id="pn-title">SÚT LUÂN LƯU</div>
+    <div id="pn-subtitle">MỖI MÓN QUÀ LÀ MỘT CÚ SÚT · HÃY ĐƯA TÊN BẠN LÊN ÁO ĐẤU!</div>
+    <div id="pn-hud">
+      <div class="pn-hud-box red"><span class="pn-hud-k">🔴 ĐỎ</span><span id="pn-red-score" class="pn-hud-v">0</span><span id="pn-red-dots" class="pn-dots">• • • • •</span></div>
+      <div class="pn-hud-box"><span class="pn-hud-k">🎭 GIAI ĐOẠN</span><span id="pn-phase" class="pn-hud-v">VỤ NỔ SÚNG</span><span id="pn-clock" class="pn-dots">0:00</span></div>
+      <div class="pn-hud-box"><span class="pn-hud-k">👟 CHẠY</span><span id="pn-kick-count" class="pn-hud-v">0 / 10</span><span id="pn-queue-count" class="pn-dots">hàng 0</span></div>
+      <div class="pn-hud-box blue"><span class="pn-hud-k">🔵 XANH</span><span id="pn-blue-score" class="pn-hud-v">0</span><span id="pn-blue-dots" class="pn-dots">• • • • •</span></div>
+    </div>
+    <div id="pn-momentum"></div>
+  </div>
+  <div id="pn-scene">
+    <div id="pn-banner">🎁 SEND A QUÀ TẶNG TO TAKE A SÚT!</div>
+    <canvas id="pn-canvas" width="1032" height="960"></canvas>
+    <div id="pn-legacy">
+    <div id="pn-crowd">🙌 📣 🙌 🎉 🙌 📣 🙌 🎉 🙌 📣 🙌</div>
+    <div id="pn-flood left">💡</div><div id="pn-flood right">💡</div>
+    <div id="pn-goal">
+      <div id="pn-net"></div>
+      <div id="pn-keeper"><span id="pn-keeper-emoji">🧍</span><span id="pn-keeper-gloves">🧤🧤</span></div>
+      <div id="pn-ball">⚽</div>
+      <div id="pn-result" class="hidden">MỤC TIÊU!</div>
+    </div>
+    <div id="pn-pitch">
+      <div id="pn-spot"></div>
+      <div id="pn-striker">
+        <div id="pn-striker-face"></div>
+        <div id="pn-shirt"><span id="pn-shirt-name">TÊN CỦA ANH</span><span id="pn-shirt-num">9</span></div>
+        <div id="pn-striker-legs">🦵🦵</div>
+      </div>
+      <div id="pn-kicker-card">🧤 Người giữ bàn chơi bóng · gửi quà để bước lên!</div>
+    </div>
+    </div>
+    <div id="pn-queue-strip"><span id="pn-queue-label">⏭️ · NHỮNG NGƯỜI ĐÁ TIẾP THEO</span><span id="pn-queue-list"></span></div>
+    <div id="pn-moment">⚽ · Cúp = đá! Cúp lớn hơn = vị trí tốt hơn = cơ hội ghi bàn cao hơn!</div>
+    <div id="pn-ceremony" class="hidden">
+     <div id="pn-ceremony-card">
+      <div id="pn-ceremony-emoji">🏆⚽🎉</div>
+      <div id="pn-ceremony-title">ĐỘI ĐỎ THẮNG LOẠT SÚT!</div>
+      <div id="pn-ceremony-face"></div>
+      <div id="pn-ceremony-sub"></div>
+      <div id="pn-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="pn-fx"></div>
+  </div>
+  <div id="pn-mid">
+    <div id="pn-last">⚽ · Cuộc bắn súng trực tiếp · Mỗi món quà xếp hàng một cú đá với tên của bạn trên áo!</div>
+    <div class="pn-cols">
+      <div class="pn-col"><div class="pn-col-title">⚽ · CẦU THỦ GHI BÀN HÀNG ĐẦU</div><div id="pn-scorers"></div></div>
+      <div class="pn-col"><div class="pn-col-title">🎁 TẶNG QUÀ NHIỀU NHẤT</div><div id="pn-gifters"></div></div>
+      <div class="pn-col"><div class="pn-col-title">🏟️ ĐỒ ĂN SÂN VẬN ĐỘNG</div><div id="pn-feed"></div></div>
+    </div>
+  </div>
+  <div id="pn-bottom">
+    <div id="pn-cta">🎁 Hành quà = <b>LƯỢT SÚT CỦA BẠN</b> (ít hơn 40% · trung bình 70% · mục tiêu lớn 90%) · 💬 Bình luận <b>ĐỎ</b>/<b>XANH LAM</b> để chọn phía của bạn, <b>SÚT</b> = đá tự do · ❤️ _100 trái tim = đà + 10% tiếp theo sút · 🔁 Chia sẻ / _ Theo = đá tự do</div>
+    <div id="pn-streamer"><button id="pn-btn-next" type="button">⏭️ · Cuộc bắn súng tiếp theo (N)</button><button id="pn-btn-kick" type="button">👟 Bắn ngay)</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

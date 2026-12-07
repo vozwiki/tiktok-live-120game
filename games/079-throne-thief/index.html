@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cướp ngai vàng · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="tt-header">
+    <div id="tt-title">CƯỚP NGAI VÀNG</div>
+    <div id="tt-subtitle">ĐI · T T · I LẠI Đ · U · N C · · N Đ · U · N Đ · U · N Đ · U · N!</div>
+    <div id="tt-hud">
+      <div class="tt-hud-box"><span class="tt-hud-k">🎭 GIAI ĐOẠN</span><span id="tt-phase" class="tt-hud-v">TRÁNH</span></div>
+      <div class="tt-hud-box"><span class="tt-hud-k">👑 TRÒN</span><span id="tt-round" class="tt-hud-v">1</span></div>
+      <div class="tt-hud-box"><span class="tt-hud-k">🥷 NHỮNG TÊN TRỘM</span><span id="tt-thieves" class="tt-hud-v">0</span></div>
+      <div class="tt-hud-box"><span class="tt-hud-k">🏃 LÃNH ĐẠO</span><span id="tt-leader" class="tt-hud-v">—</span></div>
+      <div class="tt-hud-box"><span class="tt-hud-k">🚨 LẦN CUỐI CÙNG BỊ BẮT</span><span id="tt-caught" class="tt-hud-v">—</span></div>
+    </div>
+    <div id="tt-progress"></div>
+  </div>
+  <div id="tt-scene">
+    <canvas id="tt-canvas" width="1032" height="1000"></canvas>
+    <div id="tt-banner" class="sneak">🤫 Nhận xét để lướt qua phía trước…</div>
+    <div id="tt-legacy">
+      <div id="tt-columns">🏛️ 🚩 🏛️ 🚩 🏛️</div>
+      <div id="tt-carpet"></div>
+      <div id="tt-throne">👑<span id="tt-throne-seat">🪑</span></div>
+      <div id="tt-king"><div id="tt-king-face">🤴</div><div id="tt-king-label">CÁC VUA</div></div>
+      <div id="tt-thief-layer"></div>
+      <div id="tt-smoke" class="hidden">🌫️🌫️🌫️ MÀN HÌNH KHÓI</div>
+    </div>
+    <div id="tt-moment">🥷 Nhập quốc gia của bạn (hoặc TÔI) và bắt đầu thâm nhập!</div>
+    <div id="tt-ceremony" class="hidden">
+      <div id="tt-ceremony-card">
+        <div id="tt-ceremony-emoji">👑🎉🐔</div>
+        <div id="tt-ceremony-title">THỊ VƯƠNG ĐƯỢC ĐÁNH CẮP!</div>
+        <div id="tt-ceremony-sub"></div>
+        <div id="tt-ceremony-stand"></div>
+      </div>
+    </div>
+    <div id="tt-fx"></div>
+  </div>
+  <div id="tt-mid">
+    <div id="tt-last">👑 Không có vương miện nào bị đánh cắp.</div>
+    <div class="tt-cols">
+      <div class="tt-col"><div class="tt-col-title">👑 VƯƠNG MIỆN THEO QUỐC GIA</div><div id="tt-leaderboard"></div></div>
+      <div class="tt-col"><div class="tt-col-title">🥷 CHĂN NUÔI LẤP LÁNH</div><div id="tt-feed"></div></div>
+    </div>
+  </div>
+  <div id="tt-bottom">
+    <div id="tt-cta">Lén tiến lên khi nhà vua quay lưng và đứng yên khi ông nhìn lại.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

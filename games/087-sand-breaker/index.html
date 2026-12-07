@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phá khối cát · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sdb-header">
+    <div id="sdb-title">PHÁ KHỐI CÁT</div>
+    <div id="sdb-subtitle">EVERY BÌNH LUẬN BURIES TÔI IN SAND — chủ buổi phát digs, chat piles!</div>
+    <div id="sdb-hud">
+      <div class="sdb-hud-box"><span class="sdb-hud-k">🎭 GIAI ĐOẠN</span><span id="sdb-phase" class="sdb-hud-v">CỐM</span></div>
+      <div class="sdb-hud-box"><span class="sdb-hud-k">⏱️ ĐỒNG HỒ</span><span id="sdb-timer" class="sdb-hud-v">--</span></div>
+      <div class="sdb-hud-box"><span class="sdb-hud-k">🧱 CÁC KHỐI</span><span id="sdb-blocks" class="sdb-hud-v">0</span></div>
+      <div class="sdb-hud-box"><span class="sdb-hud-k">⛏️ · ĐÀO</span><span id="sdb-dug" class="sdb-hud-v">0</span></div>
+      <div class="sdb-hud-box"><span class="sdb-hud-k">🏆 ĐIỂM SỐ</span><span id="sdb-score" class="sdb-hud-v">0–0</span></div>
+    </div>
+    <div id="sdb-progress"></div>
+  </div>
+  <div id="sdb-scene">
+    <canvas id="sdb-canvas" width="1032" height="1000"></canvas>
+    <div id="sdb-banner" class="digging">⛏️ DIG, hãy xóa cánh đồng trước khi đống đạn đạt giới hạn!</div>
+    <div id="sdb-legacy">
+    <div id="sdb-sky"><span id="sdb-sun">☀️</span><span class="sdb-palm left">🌴</span><span class="sdb-palm right">🌴</span></div>
+    <div id="sdb-field"></div>
+    <div id="sdb-shovel">🪏</div>
+    </div>
+    <div id="sdb-queue"></div>
+    <div id="sdb-moment">🏖️ Mỗi bình luận đều rơi một khối cát với bức ảnh của bạn trên đó!</div>
+    <div id="sdb-ceremony" class="hidden">
+     <div id="sdb-ceremony-card">
+      <div id="sdb-ceremony-emoji">🏖️⛏️🎉</div>
+      <div id="sdb-ceremony-title">VÙNG ĐƯỢC GIẢI PHÓNG!</div>
+      <div id="sdb-ceremony-face"></div>
+      <div id="sdb-ceremony-sub"></div>
+      <div id="sdb-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="sdb-fx"></div>
+  </div>
+  <div id="sdb-mid">
+    <div id="sdb-last">🏖️ Không còn vòng nào kết thúc nữa · trò chuyện đống cát, người chơi lướt qua sẽ đào sạch!</div>
+    <div class="sdb-cols">
+      <div class="sdb-col"><div class="sdb-col-title">🧱 NHỮNG NGƯỜI CHÔN CẤT HÀNG ĐẦU</div><div id="sdb-leaderboard"></div></div>
+      <div class="sdb-col"><div class="sdb-col-title">🌊 ĐỒ ĂN CÁT</div><div id="sdb-feed"></div></div>
+    </div>
+  </div>
+  <div id="sdb-bottom">
+    <div id="sdb-cta">Đổ thêm khối cát và quan sát những thay đổi trên đảo.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quán cà phê lưu động · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pc-header">
+    <div id="pc-title">QUÁN CÀ PHÊ LƯU ĐỘNG</div>
+    <div id="pc-subtitle">Bình luận để tìm chỗ ngồi, gọi cà phê sữa, vuốt ve mèo và phát triển quán!</div>
+    <div id="pc-hud">
+      <div class="pc-hud-box"><span class="pc-hud-k">🏠 CAFÉ</span><span id="pc-stage" class="pc-hud-v">Quầy</span></div>
+      <div class="pc-hud-box"><span class="pc-hud-k">🧾 CHƯA ĐƯỢC PHỤC VỤ</span><span id="pc-served" class="pc-hud-v">0</span></div>
+      <div class="pc-hud-box"><span class="pc-hud-k">🛎️ ĐỨNG HÀNG</span><span id="pc-queue" class="pc-hud-v">0</span></div>
+      <div class="pc-hud-box"><span class="pc-hud-k">⭐ XẾP HẠNG</span><span id="pc-rating" class="pc-hud-v">5.0</span></div>
+    </div>
+    <div id="pc-growth-bar"></div>
+    <div id="pc-growth-label">Growth: 0 / 4 to Small Café</div>
+    <div id="pc-cozy-label">🕯️ Meter thoải mái: 30%</div>
+  </div>
+
+  <div id="pc-cafe">
+    <canvas id="pc-canvas" width="1032" height="900"></canvas>
+    <div id="pc-legacy" aria-hidden="true">
+      <div id="pc-counter">
+        <span class="pc-lamp">🪴</span>
+        <span id="pc-display">🧁 🍰 🥐 🍩 🧋</span>
+        <span id="pc-counter-sign">- Thợ rèn · Thứ tự bằng cách bình luận về mục trình đơn —</span>
+        <span class="pc-lamp">💡</span>
+      </div>
+      <div id="pc-helpers"></div>
+      <div id="pc-tables"></div>
+      <div id="pc-cats"></div>
+      <div id="pc-fx"></div>
+    </div>
+    <div id="pc-banner" class="hidden">
+      <div id="pc-banner-card">
+        <div id="pc-banner-emoji">🏠</div>
+        <div id="pc-banner-title">CAFÉ GREW!</div>
+        <div id="pc-banner-sub"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pc-mid">
+    <div id="pc-menu-title">📋 Menu · bình luận tên của mục để đặt hàng</div>
+    <div id="pc-menu"></div>
+    <div id="pc-cols">
+      <div id="pc-tickets-col">
+        <div class="pc-col-title">🎟️ ĐƯỜNG SẮT VÉ</div>
+        <div id="pc-tickets">Không có lệnh nào.</div>
+        <button id="pc-cook-btn" type="button">👩‍🍳 Nấu ăn theo thứ tự tiếp theo (là thủ công / khóa C)</button>
+      </div>
+      <div id="pc-side-col">
+        <div class="pc-col-title">💛 NHỮNG KHÁCH HÀNG THƯỜNG XUYÊN HÀNG ĐẦU</div>
+        <div id="pc-leaderboard"></div>
+        <div class="pc-col-title">🐾 CAFÉ DIỄN BIẾN</div>
+        <div id="pc-feed"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pc-bottom">
+    <div id="pc-cta">💬 Bất cứ tin nhắn nào = bước vào và ngồi xuống · ☕ Tin nhắn trò chuyện _ thâu tóm <b>latte / bánh / matcha</b> = Thứ tự = · 👩‍🍳 <b>giúp đỡ</b> = tạp dề trên · 🐱 <b>thú cưng Miso</b> (Pepper, Mochi, Biscuit) · ➕ Theo sau = mèo trên đùi bạn</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

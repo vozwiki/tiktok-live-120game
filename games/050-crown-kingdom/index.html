@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vương quốc vương miện · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ck-header">
+    <div id="ck-title">VƯƠNG QUỐC VƯƠNG MIỆN</div>
+    <div id="ck-subtitle">Cả cuộc trò chuyện này xây dựng ngôi làng · lên từ nông dân đến Tòa án Hoàng gia!</div>
+    <div id="ck-hud">
+      <div class="ck-hud-box"><span class="ck-hud-k">🏘️ NGÔI LÀNG</span><span id="ck-stage" class="ck-hud-v">Xóm nhỏ</span></div>
+      <div class="ck-hud-box"><span class="ck-hud-k">👥 NGƯỜI DÂN LÀNG</span><span id="ck-villagers" class="ck-hud-v">0</span></div>
+      <div class="ck-hud-box"><span class="ck-hud-k">👑 SỰ TRAO VƯƠNG MIỆN TIẾP THEO</span><span id="ck-crown-timer" class="ck-hud-v">—</span></div>
+      <div class="ck-hud-box"><span class="ck-hud-k">🏗️ TÒA NHÀ</span><span id="ck-buildings" class="ck-hud-v">0</span></div>
+    </div>
+    <div id="ck-growth-bar"><span id="ck-growth-fill">🌱</span></div>
+    <div id="ck-growth-label">Tăng trưởng làng: 0 / 500 đến làng</div>
+  </div>
+  <div id="ck-village">
+    <canvas id="ck-canvas" width="1032" height="1008"></canvas>
+    <div id="ck-legacy" aria-hidden="true">
+      <div id="ck-thrones">
+        <div class="ck-throne" id="ck-throne-king">
+          <div class="ck-throne-emoji">👑🪑</div>
+          <div class="ck-throne-avatar"></div>
+          <div class="ck-throne-name">Vua · chờ được trao vương miện</div>
+        </div>
+        <div id="ck-castle">🏰</div>
+        <div class="ck-throne" id="ck-throne-queen">
+          <div class="ck-throne-emoji">👸🪑</div>
+          <div class="ck-throne-avatar"></div>
+          <div class="ck-throne-name">Nữ hoàng · chờ lễ trao vương quốc</div>
+        </div>
+      </div>
+      <div id="ck-square-label">· THỊ TRƯỜNG QUẢNG TRƯỜNG ·</div>
+      <div id="ck-square"></div>
+      <div id="ck-fx"></div>
+    </div>
+    <div id="ck-crowning" class="hidden">
+      <div id="ck-crowning-card">
+        <div id="ck-crowning-emoji">👑</div>
+        <div id="ck-crowning-title">LỄ TRAO VƯƠNG MIỆN!</div>
+        <div id="ck-crowning-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="ck-mid">
+    <div id="ck-left">
+      <div id="ck-ladder-title">🏆 ĐƯỜNG BẬC</div>
+      <div id="ck-ladder"></div>
+      <div id="ck-lb-title">👑 ĐƯỜNG CAO NHẤT</div>
+      <div id="ck-leaderboard"></div>
+    </div>
+    <div id="ck-right">
+      <div id="ck-roster-title">🏘️ DANH SÁCH LÀNG</div>
+      <div id="ck-roster">Không có người dân nào nói chuyện về việc chuyển đến đây!</div>
+      <div id="ck-feed-title">🏰 CHĂN NUÔI CỦA VƯƠNG QUỐC</div>
+      <div id="ck-feed"></div>
+      <div class="ck-legend">
+        <div class="ck-legend-row"><span>🎁 Quà tặng</span><span>1 pt/ đồng xu + mảnh xây dựng</span></div>
+        <div class="ck-legend-row"><span>🔁 Chia sẻ</span><span>+ 10 điểm + nâng cấp nhà</span></div>
+        <div class="ck-legend-row"><span>➕ Theo dõi</span><span>bắt đầu tại +20 pts</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="ck-bottom">
+    <div id="ck-cta">💬 Bất kỳ tin nhắn trò chuyện nào = di chuyển vào dạng hạt ( + 1 pt) · ❤️ _10 trái tim = 1, pt · 👑 Hai vị vua và Nữ hoàng đứng đầu mọi triều đại!</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

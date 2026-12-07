@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chở hàng qua vách đá · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ch-header">
+    <div id="ch-title">CHỞ HÀNG QUA VÁCH ĐÁ</div>
+    <div id="ch-subtitle">Lôi kéo xe kéo dài dọc theo con đường sương mù · đừng rơi xuống</div>
+    <div id="ch-hud">
+      <span id="ch-deliveries">📦 0 giao hàng</span>
+      <span id="ch-checkpoint">🚩 Điểm kiểm soát 0/3</span>
+      <span id="ch-speed">💨 0 km/h</span>
+      <span id="ch-rails">🛡️ 0 đường ray phía trước</span>
+      <span id="ch-falls">💥 0 rơi</span>
+    </div>
+    <div id="ch-progress"></div>
+  </div>
+  <div id="ch-scene">
+    <canvas id="ch-canvas" width="1080" height="1092"></canvas>
+    <div id="ch-fog"></div>
+    <div id="ch-warning" class="hidden">⚠️ · QUÁ GẦN BỜ!</div>
+    <div id="ch-status">Động cơ đang nóng lên…</div>
+    <div id="ch-hazards"></div>
+  </div>
+  <div id="ch-steer">
+    <button id="ch-steer-left" type="button">⬅️ STEER TRÁI</button>
+    <button id="ch-steer-right" type="button">STEER PHẢI ➡️</button>
+  </div>
+  <div id="ch-mid">
+    <div id="ch-feed"></div>
+  </div>
+  <div id="ch-bottom">
+    <div id="ch-cta">🎁 Món quà nhỏ = đường sắt bảo vệ · 🎁 Món quà trung bình = dê / Rockfall · 🎁 Một món quà lớn = đoàn hộ tống đường bộ · ❤️ ¶ Tim = Tăng tốc độ ¶ · Theo = đường sắt miễn phí</div>
+  </div>
+  <div id="ch-fall-overlay" class="hidden">
+    <div id="ch-fall-card">
+      <div id="ch-fall-emoji">😱</div>
+      <div id="ch-fall-title">RA KHỎI VÁCH ĐÁ!</div>
+      <div id="ch-fall-sub"></div>
+    </div>
+  </div>
+  <div id="ch-delivery-overlay" class="hidden">
+    <div id="ch-delivery-card">
+      <div id="ch-delivery-emoji">🎉</div>
+      <div id="ch-delivery-title">CHUYỂN HOÀN TẤT!</div>
+      <div id="ch-delivery-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

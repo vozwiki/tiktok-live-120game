@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khu bệnh viện tĩnh lặng · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sw-header">
+    <div id="sw-title">KHU BỆNH VIỆN TĨNH LẶNG</div>
+    <div id="sw-subtitle">Hỗn trốn khỏi nơi tị nạn · quà tặng triệu tập kẻ giết người đeo mặt nạ!</div>
+    <div id="sw-hud">
+      <div class="sw-hud-box"><span class="sw-hud-k">🚪 PHÒNG</span><span id="sw-room" class="sw-hud-v">– / 4</span></div>
+      <div class="sw-hud-box"><span class="sw-hud-k">❤️ HITS TRÁI</span><span id="sw-hits" class="sw-hud-v">❤️❤️❤️</span></div>
+      <div class="sw-hud-box"><span class="sw-hud-k">🎭 GIAI ĐOẠN</span><span id="sw-phase" class="sw-hud-v">TƯƠNG TỰ</span></div>
+      <div class="sw-hud-box"><span class="sw-hud-k">👥 TIỆC</span><span id="sw-party-count" class="sw-hud-v">0</span></div>
+    </div>
+    <div id="sw-bars">
+      <div id="sw-escape-bar"></div>
+      <div id="sw-threat-bar"></div>
+    </div>
+  </div>
+  <div id="sw-scene">
+    <div id="sw-banner">💬 GÕ THOÁT ĐỂ THAM GIA!</div>
+    <canvas id="sw-canvas" width="1032" height="960"></canvas>
+    <div id="sw-legacy">
+    <div id="sw-light">💡</div>
+    <div id="sw-room-name">🏥 Tự tị nạn St. Silence</div>
+    <div id="sw-dark"></div>
+    <button id="sw-door-left" class="sw-door" type="button">
+      <span class="sw-door-sign">⬅️ TRÁI</span>
+      <span class="sw-door-window">🪟</span>
+      <span class="sw-door-clue"></span>
+      <span class="sw-door-votes" id="sw-votes-left">0 phiếu</span>
+    </button>
+    <button id="sw-door-right" class="sw-door" type="button">
+      <span class="sw-door-sign">PHẢI ➡️</span>
+      <span class="sw-door-window">🪟</span>
+      <span class="sw-door-clue"></span>
+      <span class="sw-door-votes" id="sw-votes-right">0 phiếu</span>
+    </button>
+    <div id="sw-killer" class="hidden"><span id="sw-killer-mask">🎭</span><span id="sw-killer-body">🧥</span></div>
+    <div id="sw-whisper" class="hidden">...tác lại phía sau anh…</div>
+    <div id="sw-summoner" class="hidden"></div>
+    <div id="sw-beam"></div>
+    <div id="sw-player">
+      <div id="sw-player-emoji">🔦🧍</div>
+      <div id="sw-party"></div>
+    </div>
+    </div>
+    <div id="sw-status">🏥 Phòng này im lặng... kiểu trốn thoát, quà thức dậy kẻ giết người.</div>
+    <div id="sw-moment">🎭 Món quà nhỏ = lời thì thầm · bình = anh ta xuất hiện · lớn = tấn công · Lớn nhất = HUNT!</div>
+    <div id="sw-ceremony" class="hidden">
+     <div id="sw-ceremony-card">
+      <div id="sw-ceremony-emoji">🌅🏃🎉</div>
+      <div id="sw-ceremony-title">ANH TRỐN THOÁT RỒI!</div>
+      <div id="sw-ceremony-face"></div>
+      <div id="sw-ceremony-sub"></div>
+      <div id="sw-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="sw-vignette"></div>
+    <div id="sw-fx"></div>
+  </div>
+  <div id="sw-mid">
+    <div id="sw-last">🏥 Thoát qua từng phòng. Bình chọn TRÁI hoặc PHẢI và để ý ánh sáng dưới cửa an toàn!</div>
+    <div class="sw-cols">
+      <div class="sw-col"><div class="sw-col-title">🎭 NHỮNG NGƯỜI GỌI HÀNG ĐẦU</div><div id="sw-summoners"></div></div>
+      <div class="sw-col"><div class="sw-col-title">🔦 NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div><div id="sw-helpers"></div></div>
+      <div class="sw-col"><div class="sw-col-title">🏥 THỨC ĂN PHÒNG</div><div id="sw-feed"></div></div>
+    </div>
+  </div>
+  <div id="sw-bottom">
+    <div id="sw-cta">💬 <b>THOÁT</b> hoặc <b>CHẠY</b> để tham gia · <b>TRÁI</b> hoặc <b>PHẢI</b> để chọn cửa · 🎁 Tặng quà để gọi kẻ truy đuổi · ❤️ Thả tim để tăng tiến độ thoát hiểm và năng lượng truy đuổi · 🔁 Chia sẻ để lộ vị trí · ➕ Theo dõi để nhận đèn lồng</div>
+    <div id="sw-streamer"><button id="sw-btn-left" type="button">⬅️ · Cửa (← sửa đổi)</button><button id="sw-btn-run" type="button">🏃 Chạy (phím cách)</button><button id="sw-btn-right" type="button">Cửa (→) ➡</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

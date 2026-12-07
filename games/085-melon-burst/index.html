@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dưa hấu bùng nổ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="mb-header">
+    <div id="mb-title">DƯA HẤU BÙNG NỔ</div>
+    <div id="mb-subtitle">MỖI BÌNH LUẬN THÊM MỘT DÂY THUN · DÂY CỦA AI SẼ LÀM DƯA TÁCH?</div>
+    <div id="mb-hud">
+      <div class="mb-hud-box"><span class="mb-hud-k">🎭 GIAI ĐOẠN</span><span id="mb-phase" class="mb-hud-v">TẢI BĂNG</span></div>
+      <div class="mb-hud-box"><span class="mb-hud-k">🎗️ CÁC BĂNG</span><span id="mb-bands" class="mb-hud-v">0/36</span></div>
+      <div class="mb-hud-box"><span class="mb-hud-k">📈 DÒNG</span><span id="mb-strain" class="mb-hud-v">0%</span></div>
+      <div class="mb-hud-box"><span class="mb-hud-k">🍉 DƯA BẮP</span><span id="mb-melon-no" class="mb-hud-v">#1</span></div>
+      <div class="mb-hud-box"><span class="mb-hud-k">💥 DỤNG CỤ NẶN</span><span id="mb-popper" class="mb-hud-v">—</span></div>
+    </div>
+    <div id="mb-progress"></div>
+  </div>
+  <div id="mb-scene">
+    <canvas id="mb-canvas" width="1032" height="1000"></canvas>
+    <div id="mb-banner" class="banding">🎗️ Mỗi bình luận đều có ý nghĩa!</div>
+    <div id="mb-legacy">
+    <div id="mb-kitchen">tôm và nho; & nnbsp; tôm và nho;&nbsp; & & nnbsp; dời&nbsp; & nnbsp; & nnbsp;</div>
+    <div id="mb-melon-wrap">
+      <div id="mb-melon">
+        <div id="mb-melon-stripes"></div>
+        <div id="mb-cracks"></div>
+        <div id="mb-band-layer"></div>
+        <div id="mb-stem">🌿</div>
+      </div>
+      <div id="mb-counter"></div>
+    </div>
+    </div>
+    <div id="mb-queue"></div>
+    <div id="mb-moment">🍉 Nói bất cứ điều gì và băng cao su có tên của bạn sẽ bị đập vào quả ngọt!</div>
+    <div id="mb-ceremony" class="hidden">
+     <div id="mb-ceremony-card">
+      <div id="mb-ceremony-emoji">💥🍉🎉</div>
+      <div id="mb-ceremony-title">BỐ!</div>
+      <div id="mb-ceremony-face"></div>
+      <div id="mb-ceremony-sub"></div>
+      <div id="mb-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="mb-fx"></div>
+  </div>
+  <div id="mb-mid">
+    <div id="mb-last">🍉 Cây ngọt mới trên bàn · Nhóm nhạc đầu tiên thắng cuộc đua vinh quang!</div>
+    <div class="mb-cols">
+      <div class="mb-col"><div class="mb-col-title">🎗️ TẤM CỜ CAO NHẤT</div><div id="mb-leaderboard"></div></div>
+      <div class="mb-col"><div class="mb-col-title">🍉 ĐƯỜNG THỨC ĂN</div><div id="mb-feed"></div></div>
+    </div>
+  </div>
+  <div id="mb-bottom">
+    <div id="mb-cta">Thêm dây thun quanh quả dưa và thử xem lúc nào nó tách ra.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

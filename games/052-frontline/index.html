@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tiền tuyến · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="fl-header">
+    <div id="fl-title">TIỀN TUYẾN</div>
+    <div id="fl-subtitle">Đỏ vs xanh cho quảng trường thành phố · mỗi bình luận đều cháy!</div>
+    <div id="fl-scorebar">
+      <div class="fl-team-score red"><span class="fl-team-name">🔴 ĐỎ</span><span id="fl-red-score" class="fl-team-num">0</span><span id="fl-red-count" class="fl-team-count">0 binh sĩ</span></div>
+      <div id="fl-clock"><span id="fl-phase">Chọn đội!</span><span id="fl-timer">—</span><span id="fl-round">Vòng 1 · Đầu tiên đến 55</span></div>
+      <div class="fl-team-score blue"><span class="fl-team-name">🔵 XANH</span><span id="fl-blue-score" class="fl-team-num">0</span><span id="fl-blue-count" class="fl-team-count">0 binh sĩ</span></div>
+    </div>
+    <div id="fl-tug"><div id="fl-tug-red"></div><div id="fl-tug-marker">⚔️</div></div>
+    <div id="fl-session">Vòng phiên chạy — Đỏ 0 · 🔵 Xanh nước biển 0</div>
+  </div>
+
+  <div id="fl-town">
+    <canvas id="fl-canvas" width="1032" height="980"></canvas>
+    <div id="fl-legacy" aria-hidden="true">
+      <div id="fl-sky">☀️</div>
+      <div id="fl-buildings"></div>
+      <div id="fl-square">⛲</div>
+      <div id="fl-red-side" class="fl-side"></div>
+      <div id="fl-blue-side" class="fl-side"></div>
+      <div id="fl-machine" class="hidden"></div>
+    </div>
+    <div id="fl-banner" class="hidden"></div>
+    <div id="fl-victory" class="hidden">
+      <div id="fl-victory-card">
+        <div id="fl-victory-emoji">🏆</div>
+        <div id="fl-victory-title">ĐỎ WINS!</div>
+        <div id="fl-victory-sub"></div>
+      </div>
+    </div>
+    <div id="fl-fx"></div>
+  </div>
+
+  <div id="fl-mid">
+    <div id="fl-left">
+      <div id="fl-mvps">
+        <div class="fl-mvp red"><span class="fl-mvp-k">🔴 ĐỎ MVP</span><span id="fl-mvp-red" class="fl-mvp-v">—</span></div>
+        <div class="fl-mvp blue"><span class="fl-mvp-k">🔵 XUẤT SẮC NHẤT ĐỘI XANH</span><span id="fl-mvp-blue" class="fl-mvp-v">—</span></div>
+      </div>
+      <div class="fl-section-title">🎖️ NHỮNG NGƯỜI LÍNH GIỎI NHẤT TRONG VÒNG NÀY</div>
+      <div id="fl-leaderboard"></div>
+    </div>
+    <div id="fl-right">
+      <div class="fl-section-title">📻 ĐÁNH GIÁ CHIẾN ĐẤU</div>
+      <div id="fl-feed"></div>
+      <div class="fl-legend">
+        <div class="fl-legend-row"><span>🎁 Quà tặng</span><span>🪂+5 · 🚁+15 · 🛡️+30</span></div>
+        <div class="fl-legend-row"><span>❤️ Thả tim</span><span>20 lượt thích = +1 pt</span></div>
+        <div class="fl-legend-row"><span>🔁 Chia sẻ · ➕ Theo dõi</span><span>+ 5 pts mỗi</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fl-bottom">
+    <div id="fl-cta">💬 Bình luận <b>A</b>/<b>1</b> = Đỏ ·  <b>B</b>/<b>2</b> = Xanh dương · Bất kỳ thông điệp chat nào tham gia vào nhóm nhỏ hơn và lửa (+1)</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

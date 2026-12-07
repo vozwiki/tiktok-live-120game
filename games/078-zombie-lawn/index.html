@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sân cỏ thây ma · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="zl-header">
+    <div id="zl-title">SÂN CỎ THÂY MA</div>
+    <div id="zl-subtitle">Những kẻ xấu gửi zombie đi để lấy bộ não của anh hùng trồng rau chiến đấu!</div>
+    <div id="zl-hud">
+      <div class="zl-hud-box"><span class="zl-hud-k">⏱️ HIỆP</span><span id="zl-timer" class="zl-hud-v">--</span></div>
+      <div class="zl-hud-box"><span class="zl-hud-k">🧠 BỘ NÃO</span><span id="zl-brains" class="zl-hud-v">1</span></div>
+      <div class="zl-hud-box"><span class="zl-hud-k">🌻 THANH TÂM</span><span id="zl-plants" class="zl-hud-v">0</span></div>
+      <div class="zl-hud-box"><span class="zl-hud-k">🧟 NHỮNG CON ZOMBIE</span><span id="zl-zombies" class="zl-hud-v">0</span></div>
+      <div class="zl-hud-box"><span class="zl-hud-k">🏆 ĐIỂM H · V</span><span id="zl-score" class="zl-hud-v">0–0</span></div>
+    </div>
+    <div id="zl-energy">
+      <div id="zl-sunbar"></div>
+      <div id="zl-hordebar"></div>
+    </div>
+    <div id="zl-next">Bình luận <b>TRỒNG CÂY</b> / <b>NGƯỜI HÙNG</b> 🌻 hoặc <b>THÂY MA</b> 🧟 để chọn một bên!</div>
+  </div>
+  <div id="zl-scene">
+    <canvas id="zl-canvas" width="1032" height="1000"></canvas>
+    <div id="zl-moment">🌻 Trại cỏ yên tĩnh... bình luận Plant hoặc Zombie và chọn một bên!</div>
+    <div id="zl-legacy">
+    <div id="zl-fog">🌫️ 🪦 🌫️ 🚧 🌫️ 🪦 🌫️</div>
+    <div id="zl-lawn">
+      <div id="zl-units"></div>
+      <div id="zl-fx"></div>
+    </div>
+    <div id="zl-house">🏠 <span id="zl-brain">🧠</span> <span id="zl-house-label">HOME · bảo vệ não bộ!</span> 🏡</div>
+    </div>
+    <div id="zl-ceremony" class="hidden">
+      <div id="zl-ceremony-card">
+      <div id="zl-ceremony-emoji">🏆🌻🧠</div>
+      <div id="zl-ceremony-title">CÁC ANH HÙNG THẮNG TRẬN ĐẤU!</div>
+      <div id="zl-ceremony-sub"></div>
+      <div id="zl-ceremony-stand"></div>
+      </div>
+    </div>
+  </div>
+  <div id="zl-mid">
+    <div class="zl-cols">
+      <div class="zl-col"><div class="zl-col-title">🌻 NHỮNG ANH HÙNG HÀNG ĐẦU</div><div id="zl-hero-board"></div></div>
+      <div class="zl-col"><div class="zl-col-title">🧟 NHỮNG KẺ XẤU HÀNG ĐẦU</div><div id="zl-villain-board"></div></div>
+    </div>
+    <div id="zl-feed"></div>
+  </div>
+  <div id="zl-bottom">
+    <div id="zl-cta">💬 <b>TRỒNG CÂY</b>/<b>NGƯỜI HÙNG</b> 🌻 Tuỳ chọn <b>THÂY MA</b> 🧟 · ❤️ ♪ 10 trái tim = mặt trời mặt trời ♪ · 🎁 Đơn vị cơ bản Nhỏ · 🎁 Vừa = đa xạ / thép · 🎁 Vô địch lớn và khổng lồ · 🔁 Chia sẻ = đơn vị miễn phí · ➕ Theo = Đơn vị mạ vàng</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

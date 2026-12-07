@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đêm nhạc Latin · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="nl-header">
+    <div id="nl-title">ĐÊM NHẠC LATIN</div>
+    <div id="nl-subtitle">Bình luận để nhảy trong đêm nhạc và bình chọn bài tiếp theo.</div>
+    <div id="nl-hud">
+      <div class="nl-hud-box"><span class="nl-hud-k">🎵 ĐANG PHÁT</span><span id="nl-song" class="nl-hud-v">—</span></div>
+      <div class="nl-hud-box"><span class="nl-hud-k" id="nl-timer-label">⏱️ · BÀI HÁT KẾT THÚC</span><span id="nl-timer" class="nl-hud-v">—</span></div>
+      <div class="nl-hud-box"><span class="nl-hud-k">💃 CÁC VŨ CÔNG</span><span id="nl-dancers" class="nl-hud-v">0</span></div>
+      <div class="nl-hud-box"><span class="nl-hud-k">🔥 CẤP SÀN NHẢY</span><span id="nl-level" class="nl-hud-v">Sưởi ấm</span></div>
+    </div>
+    <div id="nl-votes"></div>
+    <div id="nl-energy">
+      <span class="nl-energy-label">⚡ NĂNG LƯỢNG</span>
+      <div id="nl-energy-track"><div id="nl-energy-fill"></div></div>
+      <span id="nl-energy-pct">35%</span>
+    </div>
+  </div>
+
+  <div id="nl-club-wrap">
+    <div id="nl-club">
+      <canvas id="nl-canvas" width="1032" height="1008"></canvas>
+      <div id="nl-legacy" aria-hidden="true">
+        <div id="nl-neon">✨ ĐÊM NHẠC ✨</div>
+        <div id="nl-disco">🪩</div>
+        <div id="nl-stage">
+          <div class="nl-performer" id="nl-dj"><span class="nl-performer-emoji">🎧</span><span class="nl-performer-name">DJ Noche</span></div>
+          <div class="nl-performer" id="nl-singer"><span class="nl-performer-emoji">🎤</span><span class="nl-performer-name">Ca sĩ</span></div>
+          <div class="nl-performer" id="nl-king"><span class="nl-performer-emoji">👑</span><span class="nl-performer-name">Vua/Nữ hoàng · chờ được trao vương miện</span></div>
+        </div>
+        <div id="nl-floor"></div>
+        <div id="nl-fx"></div>
+      </div>
+      <div id="nl-banner" class="hidden"></div>
+      <div id="nl-crowning" class="hidden">
+        <div id="nl-crowning-card">
+          <div id="nl-crowning-emoji">👑</div>
+          <div id="nl-crowning-title">VUA/NỮ HOÀNG CỦA SÀN!</div>
+          <div id="nl-crowning-sub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="nl-mid">
+    <div id="nl-left">
+      <div class="nl-section-title">🏆 NHỮNG NGƯỜI ĐÓNG GÓP LỚN NHẤT BÀI HÁT NÀY</div>
+      <div id="nl-leaderboard"></div>
+      <div id="nl-roster-title">🪩 TRÊN SÀN</div>
+      <div id="nl-roster">Không có vũ công nào để lên sàn!</div>
+    </div>
+    <div id="nl-right">
+      <div class="nl-section-title">🌴 DIỄN BIẾN SÀN NHẢY</div>
+      <div id="nl-feed"></div>
+      <div class="nl-legend">
+        <div class="nl-legend-row"><span>🎁 Quà nhỏ</span><span>ánh sáng của bạn</span></div>
+        <div class="nl-legend-row"><span>🎁 Quà vừa</span><span>DJ kêu lên + màn trình diễn ánh sáng</span></div>
+        <div class="nl-legend-row"><span>🎁 Quà lớn</span><span>ca sĩ + vương miện</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="nl-bottom">
+    <div id="nl-cta">Bình luận để lên sàn nhảy và chọn bản nhạc cho đêm hội.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

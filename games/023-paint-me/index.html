@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tô màu cho tôi · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="pm-bg" width="1080" height="1440" aria-hidden="true"></canvas>
+  <div id="pm-header">
+    <div id="pm-title">TÔ MÀU CHO TÔI</div>
+    <div id="pm-subtitle">Bình luận và Maya vẽ chân dung của bạn · sống, đột quỵ</div>
+    <div id="pm-hud">
+      <span id="pm-queue-count">🪑 0 trong hàng</span>
+      <span id="pm-painted-count">🖼️ 0 được vẽ tối nay</span>
+      <span id="pm-goal"></span>
+    </div>
+    <div id="pm-goal-bar"><span id="pm-goal-fill"></span></div>
+  </div>
+  <div id="pm-gallery-wrap">
+    <div id="pm-gallery"></div>
+    <div id="pm-gallery-empty">✨ Những bức chân dung hoàn thành được gắn lên đây ✨</div>
+  </div>
+  <div id="pm-scene">
+    <div id="pm-painter"><div class="pm-painter-label">🎨 Maya, họa sĩ</div></div>
+    <div id="pm-easel">
+      <div id="pm-easel-frame">
+        <canvas id="pm-canvas" width="520" height="640"></canvas>
+        <div id="pm-painting-badge"></div>
+      </div>
+      <div class="pm-easel-leg l1"></div>
+      <div class="pm-easel-leg l2"></div>
+      <div class="pm-easel-leg l3"></div>
+      <div class="pm-easel-shelf"></div>
+    </div>
+    <div id="pm-sitter">
+      <div id="pm-sitter-who"></div>
+      <div id="pm-sitter-name">Không có người chăm sóc nào.</div>
+      <div id="pm-progress"><span id="pm-progress-fill"></span></div>
+      <div id="pm-progress-label"></div>
+      <div id="pm-status">Chờ đợi bình luận đầu tiên…</div>
+    </div>
+    <div id="pm-idle" class="hidden">💬 Hãy bình luận bất cứ điều gì để vẽ chân dung của bạn!</div>
+  </div>
+  <div id="pm-queue-wrap">
+    <div id="pm-queue-label">🪑 Trong LINE · các bức chân dung tiếp theo</div>
+    <div id="pm-queue"></div>
+    <div id="pm-queue-more"></div>
+  </div>
+  <div id="pm-mid">
+    <div id="pm-feed"></div>
+  </div>
+  <div id="pm-bottom">
+    <div id="pm-cta">💬 Bình luận = tham gia the line · 🎁 Món quà = nhảy lên phía trước và khung vàng · ❤️ Trái tim = tiếng vỗ tay, bàn chải nhanh hơn</div>
+  </div>
+  <div id="pm-goal-overlay" class="hidden">
+    <div id="pm-goal-card">
+      <div id="pm-goal-emoji">🎉</div>
+      <div id="pm-goal-title">MỤC TIÊU ĐÃ ĐẠT ĐƯỢC!</div>
+      <div id="pm-goal-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

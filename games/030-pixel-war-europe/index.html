@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đại chiến điểm ảnh châu Âu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pw-header">
+    <div id="pw-title">ĐẠI CHIẾN ĐIỂM ẢNH CHÂU ÂU</div>
+    <div id="pw-subtitle">Hãy viết về đất nước của bạn và giữ đèn của nó vào cho đến sáng mai</div>
+    <div id="pw-hud">
+      <div id="pw-dawn"><span id="pw-dawn-label">🌅 ĐÊM SÁNG VÀO</span><span id="pw-countdown">0:15</span></div>
+      <div class="pw-hud-box"><span class="pw-hud-k">🌃 ĐÊM</span><span id="pw-night" class="pw-hud-v">1</span></div>
+      <div class="pw-hud-box"><span class="pw-hud-k">💡 TĂNG</span><span id="pw-lit" class="pw-hud-v">21 / 21</span></div>
+      <div class="pw-hud-box"><span class="pw-hud-k">🌑 RA NGOÀI</span><span id="pw-out" class="pw-hud-v">0</span></div>
+    </div>
+    <div id="pw-dawn-bar"><span id="pw-dawn-fill"></span></div>
+  </div>
+  <div id="pw-canvas-wrap">
+    <canvas id="pw-canvas" width="1080" height="960"></canvas>
+    <div id="pw-dawn-overlay" class="hidden">
+      <div id="pw-dawn-card">
+        <div id="pw-dawn-emoji">🌅</div>
+        <div id="pw-dawn-title">- NHÀO!</div>
+        <div id="pw-dawn-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="pw-mid">
+    <div id="pw-status">💬 Hãy viết cho đất nước của bạn để làm sáng lên mọi bình luận, thích và quà tặng cho đội ngũ của bạn!</div>
+    <div id="pw-top-title">🔝 CÁC QUỐC GIA SÁNG NHẤT</div>
+    <div id="pw-top"></div>
+    <div id="pw-feed"></div>
+  </div>
+  <div id="pw-bottom">
+    <div id="pw-cta">💬 Bình luận your quốc gia = +light &nbsp;•&nbsp; 🎁 Quà tặng = big boost (+neighbours bật large) &nbsp;•&nbsp; ❤️ Lượt thả tim = trickle &nbsp;•&nbsp; ➕ Theo dõi = +light &nbsp;•&nbsp; 🏳️ Flags and accents work — "España", "🇩🇪", "UK" all match</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

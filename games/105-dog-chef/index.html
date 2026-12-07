@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đầu bếp cún con · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="dc-header">
+    <div id="dc-title">ĐẦU BẾP CÚN CON</div>
+    <div id="dc-subtitle">MỖI MÓN QUÀ LÀ MỘT THỨ TỰ ĐƯỢC PHỤC VỤ CHO BẠN THEO TÊN!</div>
+    <div id="dc-hud">
+      <div class="dc-hud-box"><span class="dc-hud-k">⏰ · DỊCH VỤ</span><span id="dc-timer" class="dc-hud-v">–</span></div>
+      <div class="dc-hud-box"><span class="dc-hud-k">⭐ SAO</span><span id="dc-stars" class="dc-hud-v">0</span></div>
+      <div class="dc-hud-box"><span class="dc-hud-k">🍽️ CHƯA ĐƯỢC PHỤC VỤ</span><span id="dc-served" class="dc-hud-v">0</span></div>
+      <div class="dc-hud-box"><span class="dc-hud-k">🧾 ĐƯỜNG XẾP</span><span id="dc-queue" class="dc-hud-v">0</span></div>
+    </div>
+    <div id="dc-happy-bar"></div>
+  </div>
+  <div id="dc-scene">
+    <canvas id="dc-canvas" width="1032" height="985"></canvas>
+    <div id="dc-banner">🎁 GỬI QUÀ ĐỂ CÚN NƯỚNG MÓN BẠN GỌI!</div>
+    <div id="dc-rail"></div>
+    <div id="dc-kitchen">
+      <div id="dc-chef"><span id="dc-chef-badge"></span><span id="dc-chef-emoji">🐶</span><span id="dc-chef-hat">👨‍🍳</span><span id="dc-tail">〰️</span></div>
+      <div id="dc-stove"><span id="dc-pan">🍳</span><span id="dc-dish">🔥</span><span id="dc-steam">💨</span></div>
+    </div>
+    <div id="dc-cooking">🍳 Cửa bếp nóng · chờ đợi thứ hàng đầu…</div>
+    <div id="dc-tables"></div>
+    <div id="dc-status">🐾 Giống như vậy khiến anh ta đùa · 50 lượt thích = Happy wag + nấu ăn nhanh hơn!</div>
+    <div id="dc-moment">🍔 Món quà nhỏ = burger · 🥩 trung bình = bít tết · 🍱 biểu diễn bữa tiệc lớn</div>
+    <div id="dc-ceremony" class="hidden"><div id="dc-ceremony-card">
+      <div id="dc-ceremony-emoji">⭐🐶🍽️</div>
+      <div id="dc-ceremony-title">DỊCH VỤ HOÀN TẤT!</div>
+      <div id="dc-ceremony-face"></div>
+      <div id="dc-ceremony-sub"></div>
+      <div id="dc-ceremony-stand"></div></div>
+    </div>
+    <div id="dc-fx"></div>
+  </div>
+  <div id="dc-mid">
+    <div id="dc-last">💬 Nhập ORDER để đặt hàng miễn phí (một người xem mỗi dịch vụ)!</div>
+    <div class="dc-cols">
+      <div class="dc-col"><div class="dc-col-title">💰 NHỮNG NGƯỜI ĐEO GẬY CAO</div><div id="dc-tippers"></div></div>
+      <div class="dc-col"><div class="dc-col-title">⭐ KHÁCH HÀNG SAO</div><div id="dc-starboard"></div></div>
+      <div class="dc-col"><div class="dc-col-title">🧾 THỨC ĂN BẾP</div><div id="dc-feed"></div></div>
+    </div>
+  </div>
+  <div id="dc-bottom">
+    <div id="dc-cta">Gửi quà để đầu bếp cún làm món nướng mang tên bạn.</div>
+    <div id="dc-streamer"><button id="dc-btn-serve" type="button">🔔 Chạy ngay</button><button id="dc-btn-end" type="button">⏹️ · Dịch vụ cuối cùng</button><button id="dc-btn-bot" type="button">🐾 Trình tự bot</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

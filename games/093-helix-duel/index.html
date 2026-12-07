@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đấu xoắn ốc · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="h-header">
+    <div id="h-title">ĐẤU XOẮN ỐC</div>
+    <div id="h-subtitle">GÕ TRÁI HOẶC PHẢI · BÓNG CHẠM ĐÁY TRƯỚC SẼ THẮNG HIỆP!</div>
+    <div id="h-hud">
+      <div class="h-hud-box left"><span class="h-hud-k">🔵 TRÁI</span><span id="h-left-score" class="h-hud-v">0</span></div>
+      <div class="h-hud-box"><span class="h-hud-k">🏆 TRÒN</span><span id="h-round" class="h-hud-v">1 · 0–0</span></div>
+      <div class="h-hud-box"><span class="h-hud-k">⏱️ THỜI GIAN</span><span id="h-time" class="h-hud-v">0:00</span></div>
+      <div class="h-hud-box right"><span class="h-hud-k">🔴 PHẢI</span><span id="h-right-score" class="h-hud-v">0</span></div>
+    </div>
+  </div>
+  <div id="h-scene">
+    <canvas id="h-canvas" width="1032" height="1100"></canvas>
+    <div id="h-banner">🌀 GÕ TRÁI HOẶC PHẢI ĐỂ CHỌN THÁP!</div>
+    <div id="h-towers">
+      <div class="h-side left">
+        <div class="h-side-name">🔵 TRÁI TOWER</div>
+        <div id="h-rail-left" class="h-rail"></div>
+        <div id="h-tower-left" class="h-tower"></div>
+        <div id="h-bar-left"></div>
+        <div id="h-likes-left" class="h-likes">❤️ 0</div>
+      </div>
+      <div id="h-vs">VS</div>
+      <div class="h-side right">
+        <div class="h-side-name">🔴 PHẢI TOWER</div>
+        <div id="h-rail-right" class="h-rail"></div>
+        <div id="h-tower-right" class="h-tower"></div>
+        <div id="h-bar-right"></div>
+        <div id="h-likes-right" class="h-likes">❤️ 0</div>
+      </div>
+    </div>
+    <div id="h-moment">🌀 Những món quà để đánh rơi quả bóng của bạn, ăn cắp sàn đối thủ, hoặc đặt lại đối thủ!</div>
+    <div id="h-ceremony" class="hidden">
+      <div id="h-ceremony-emoji">🏆🌀🎉</div>
+      <div id="h-ceremony-title">TRÁI WINS!</div>
+      <div id="h-ceremony-face"></div>
+      <div id="h-ceremony-sub"></div>
+      <div id="h-ceremony-stand"></div>
+    </div>
+    <div id="h-fx"></div>
+  </div>
+  <div id="h-mid">
+    <div id="h-last">🌀 Hai tháp, hai quả bóng chọn một bên và đẩy của bạn xuống!</div>
+    <div class="h-cols">
+      <div class="h-col"><div class="h-col-title">🔵 TOP TRÁI GIFTERS</div><div id="h-board-left"></div></div>
+      <div class="h-col"><div class="h-col-title">🔴 TOP PHẢI GIFTERS</div><div id="h-board-right"></div></div>
+      <div class="h-col"><div class="h-col-title">⚔️ · ĐẤU ĐẤU</div><div id="h-feed"></div></div>
+    </div>
+  </div>
+  <div id="h-bottom">
+    <div id="h-cta">Chọn tháp xoắn bên trái hoặc bên phải rồi đưa bóng xuống từng tầng.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

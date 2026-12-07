@@ -1,0 +1,76 @@
+/* Airport Rush — polished HUD around the canvas terminal scene */
+#stage { background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 30%, #bae6fd 52%, #fef3c7 80%, #fde68a 100%); display: flex; flex-direction: column; }
+#ap-top { padding: 20px 30px 6px; text-align: center; color: #0c4a6e; }
+#ap-title { font-size: 64px; font-weight: 900; letter-spacing: 3px; color: #fff; text-shadow: 0 4px 0 rgba(3,105,161,.85), 0 9px 24px rgba(8,47,73,.45); }
+#ap-flight-line { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 8px; font-size: 32px; font-weight: 900; }
+#ap-flight { color: #fff; background: linear-gradient(180deg, #ea580c, #c2410c); border: 2.5px solid #fdba74; border-radius: 999px; padding: 3px 24px; box-shadow: 0 5px 16px rgba(154,52,18,.45); letter-spacing: 1px; }
+#ap-phase { background: rgba(8,47,73,.88); color: #fff; border: 2.5px solid rgba(125,211,252,.8); border-radius: 999px; padding: 3px 24px; box-shadow: 0 5px 16px rgba(8,47,73,.4); letter-spacing: 1px; }
+#ap-pax { color: #0c4a6e; text-shadow: 0 2px 0 rgba(255,255,255,.7); }
+#ap-fuel { margin: 12px 10px 0; background: rgba(255,255,255,.55); border: 2px solid rgba(255,255,255,.85); border-radius: 18px; padding: 8px 18px 10px; box-shadow: 0 6px 18px rgba(8,47,73,.22); }
+#ap-fuel .tl-bar-label { font-size: 29px; font-weight: 900; color: #9a3412; letter-spacing: 1px; }
+#ap-fuel .tl-bar-track { height: 38px; border-radius: 999px; background: rgba(12,74,110,.18); box-shadow: inset 0 2px 6px rgba(12,74,110,.35); }
+#ap-fuel .tl-bar-fill { background: linear-gradient(90deg, #fbbf24, #f97316, #dc2626); border-radius: 999px; box-shadow: 0 0 16px rgba(249,115,22,.65); }
+#ap-fuel .tl-bar-value { font-size: 38px; display:inline-block; transition:transform .18s ease; font-weight: 900; color: #0c4a6e; }
+#ap-votes { margin-top: 10px; }
+.ap-votes-head { font-size: 27px; font-weight: 900; color: #7c2d12; letter-spacing: .5px; text-shadow: 0 2px 0 rgba(255,255,255,.65); }
+#ap-vote-list { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 7px; min-height: 46px; align-items: center; }
+.ap-vote-chip { background: rgba(255,255,255,.94); border: 2.5px solid #7dd3fc; border-radius: 999px; padding: 4px 18px; font-size: 28px; font-weight: 900; color: #0c4a6e; box-shadow: 0 4px 12px rgba(8,47,73,.25); }
+.ap-vote-lead { background: linear-gradient(180deg, #fef08a, #fde047); border-color: #f59e0b; color: #713f12; box-shadow: 0 5px 18px rgba(245,158,11,.55); }
+.ap-vote-none { font-size: 26px; font-weight: 800; color: #57534e; }
+
+#ap-scene { position: relative; margin: 8px 18px 0; flex: 1; min-height: 0; }
+#ap-canvas { width: 100%; height: 100%; display: block; border: 4px solid rgba(255,255,255,.9); border-radius: 28px; box-shadow: 0 16px 40px rgba(8,47,73,.4); background: #7dd3fc; }
+#ap-legacy { display: none; }
+/* share reaction: a drawn paper plane (emoji text hidden, shape via clip-path) */
+.ap-paper-plane {
+  position: absolute; right: 40px; top: 90px; width: 92px; height: 56px; z-index: 20; pointer-events: none;
+  font-size: 0; color: transparent;
+  background: linear-gradient(160deg, #ffffff 55%, #bae6fd);
+  clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%, 42% 68%);
+  filter: drop-shadow(0 8px 12px rgba(8,47,73,.45));
+  animation: ap-fly 2.5s ease-in forwards;
+}
+@keyframes ap-fly { from { transform: translate(0,0) rotate(0deg); opacity: 1; } to { transform: translate(-760px,-190px) rotate(-26deg); opacity: 0; } }
+
+#ap-mid { padding: 12px 30px 0; }
+#ap-status { font-size: 30px; font-weight: 900; text-align: center; color: #fff; background: linear-gradient(90deg, rgba(154,52,18,.92), rgba(194,65,12,.92)); border: 2.5px solid rgba(253,186,116,.85); border-radius: 999px; padding: 8px 20px; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(154,52,18,.4); text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+#ap-feed .tl-feed-row { font-size: 26px; background: rgba(8,47,73,.82); border: 1.5px solid rgba(125,211,252,.4); border-radius: 14px; }
+#ap-bottom { padding: 14px 30px 30px; }
+#ap-cta { font-size: 28px; font-weight: 900; text-align: center; background: linear-gradient(90deg, #0369a1, #0284c7 55%, #0ea5e9); border: 3px solid rgba(224,242,254,.9); border-radius: 20px; padding: 15px 12px; color: #fff; box-shadow: 0 10px 28px rgba(3,105,161,.5), inset 0 2px 0 rgba(255,255,255,.45); text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+
+#ap-overlay { position: absolute; inset: 0; background: rgba(8,47,73,.66); display: flex; align-items: center; justify-content: center; z-index: 50; }
+#ap-overlay.hidden { display: none; }
+#ap-overlay-card { background: linear-gradient(180deg, #fffbeb, #ffedd5); color: #431407; border: 5px solid #f59e0b; border-radius: 34px; padding: 48px 40px; width: 900px; text-align: center; box-shadow: 0 28px 70px rgba(0,0,0,.55); }
+#ap-overlay-stamp { display: inline-block; font-size: 30px; font-weight: 900; letter-spacing: 5px; color: #b91c1c; border: 4px solid #b91c1c; border-radius: 12px; padding: 4px 22px; transform: rotate(-4deg); }
+#ap-overlay-dest { font-size: 76px; font-weight: 900; margin-top: 18px; line-height: 1.1; color: #9a3412; }
+#ap-overlay-sub { font-size: 31px; margin-top: 12px; color: #7c2d12; font-weight: 800; }
+#ap-overlay-pax { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+.ap-pc-pax { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; font-size: 24px; font-weight: 800; max-width: 124px; background: rgba(255,255,255,.75); border: 2px solid #fdba74; border-radius: 18px; padding: 10px 8px; }
+.ap-pc-pax span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 108px; }
+.ap-pc-none { font-size: 28px; color: #57534e; }
+#ap-overlay-jets { font-size: 28px; font-weight: 900; color: #5b21b6; margin-top: 22px; }
+#ap-overlay-note { font-size: 28px; margin-top: 24px; opacity: .85; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .ap-paper-plane { animation: none; } }
+
+#ap-fuel .tl-bar-value.ap-pop{transform:scale(1.16)}
+#ap-mute{position:absolute;top:20px;right:22px;z-index:70;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:rgba(8,47,73,.92);font-size:30px;cursor:pointer}
+#ap-callout{position:absolute;left:50%;top:22px;transform:translateX(-50%) scale(.8);z-index:30;max-width:94%;text-align:center;font-size:42px;font-weight:900;color:#fff;background:linear-gradient(90deg,#c2410c,#ea580c);border:4px solid #fef3c7;border-radius:999px;padding:9px 34px;box-shadow:0 14px 34px rgba(0,0,0,.4);text-shadow:0 3px 0 rgba(0,0,0,.3);opacity:0;transition:all .22s cubic-bezier(.2,1.6,.4,1);pointer-events:none;white-space:nowrap}
+#ap-callout.show{opacity:1;transform:translateX(-50%) scale(1)}
+#ap-callout.good{background:linear-gradient(90deg,#0369a1,#0d9488)}
+#ap-combo{position:absolute;right:20px;top:104px;z-index:30;font-size:32px;font-weight:900;color:#713f12;background:linear-gradient(180deg,#fef08a,#f59e0b);border:3px solid #fff;border-radius:18px;padding:6px 18px;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;transform:rotate(3deg) scale(.8);transition:all .2s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+#ap-combo.show{opacity:1;transform:rotate(3deg) scale(1)}
+#ap-feed .tl-feed-row:nth-child(n+4){display:none}
+#ap-feed .tl-feed-row{animation:ap-feedin .3s ease}
+@keyframes ap-feedin{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
+.ap-vote-chip{transition:all .3s ease}
+.ap-vote-chip.ap-rankup{animation:ap-rankup .65s cubic-bezier(.2,1.6,.4,1);border-color:#ea580c}
+@keyframes ap-rankup{0%{transform:translateY(20px) scale(1.22)}100%{transform:none}}
+#ap-phase.ap-pop{animation:ap-phasepop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ap-phasepop{0%{transform:scale(1.3) rotate(-2deg)}100%{transform:scale(1)}}
+#ap-cta.ap-attract{animation:ap-cta-pulse 1.1s ease-in-out infinite alternate}
+@keyframes ap-cta-pulse{from{transform:scale(1)}to{transform:scale(1.025);filter:brightness(1.14)}}
+#ap-overlay:not(.hidden) #ap-overlay-card{animation:ap-winpop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ap-winpop{0%{transform:scale(.65) rotate(2deg);opacity:0}100%{transform:scale(1);opacity:1}}
+#ap-overlay:not(.hidden) #ap-overlay-stamp{animation:ap-stampslam .5s .25s cubic-bezier(.2,2,.4,1) both}
+@keyframes ap-stampslam{0%{transform:rotate(-18deg) scale(2.6);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#ap-cta.ap-attract{animation:none}}

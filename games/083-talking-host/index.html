@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Người dẫn chuyện · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="th-header">
+    <div id="th-title">NGƯỜI DẪN CHUYỆN</div>
+    <div id="th-subtitle">NÓVA đọc nó và trả lời lớn tiếng!</div>
+    <div id="th-hud">
+      <div class="th-hud-box"><span class="th-hud-k">🎙️ NHÀ CHỦ</span><span id="th-hostname" class="th-hud-v">Nova</span></div>
+      <div class="th-hud-box"><span class="th-hud-k">👗 NHÌN XEM.</span><span id="th-look" class="th-hud-v">—</span></div>
+      <div class="th-hud-box"><span class="th-hud-k">💬 ĐƯỜNG XẾP</span><span id="th-queuecount" class="th-hud-v">0</span></div>
+      <div class="th-hud-box"><span class="th-hud-k">🔥 ĐỘ HÀO HỨNG</span><span id="th-hype" class="th-hud-v">0</span></div>
+      <div class="th-hud-box"><span class="th-hud-k">🗣️ ĐÁP LẠI</span><span id="th-answered" class="th-hud-v">0</span></div>
+    </div>
+    <div id="th-progress"></div>
+  </div>
+  <div id="th-scene">
+    <div id="th-banner" class="idle">🎙️ NOVA IS LIVE · bình luận để nói chuyện với cô ấy!</div>
+    <canvas id="th-canvas" width="1032" height="980"></canvas>
+    <div id="th-set">
+      <div id="th-neon">✨ NOVA ✨</div>
+      <div id="th-host"></div>
+      <div id="th-queue-list"></div>
+    </div>
+    <div id="th-caption-card">
+      <div id="th-caption-who">🎙️ Nova</div>
+      <div id="th-caption-comment">Chờ đợi lời bình luận của anh…</div>
+      <div id="th-caption-answer"></div>
+    </div>
+    <div id="th-moment">🎙️ Nova không bao giờ hỏi cô ấy bất cứ điều gì trong trò chuyện!</div>
+    <div id="th-fx"></div>
+  </div>
+  <div id="th-mid">
+    <div id="th-last">🎙️ Không có câu trả lời nào cho đến nay.</div>
+    <div class="th-cols">
+      <div class="th-col"><div class="th-col-title">🗣️ NHỮNG NGƯỜI NÓI CHUYỆN GIỎI NHẤT</div><div id="th-leaderboard"></div></div>
+      <div class="th-col"><div class="th-col-title">🎙️ ĐÁNH THỨC CHỦ</div><div id="th-feed"></div></div>
+    </div>
+  </div>
+  <div id="th-bottom">
+    <div id="th-cta">Gửi lời nhắn cho người dẫn chuyện để tham gia chương trình.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

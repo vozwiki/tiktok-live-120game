@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hang kim cương · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="dc-top">
+    <div id="dc-title">HANG KIM CƯƠNG</div>
+    <div id="dc-counter"><span id="dc-remaining">100,000</span><span id="dc-counter-label">kim cương còn lại</span></div>
+    <div id="dc-progress"></div>
+    <div id="dc-stats"><span id="dc-banked">🏦 Số tiền ngân hàng: 0</span><span id="dc-rate">Đột: 0/s</span><span id="dc-mountain">Núi 1</span></div>
+    <div id="dc-power"></div>
+  </div>
+  <div id="dc-stage-wrap"><canvas id="dc-scene" width="1080" height="900"></canvas><button id="dc-mute" type="button" aria-label="Bật hoặc tắt tiếng">🔊</button><div id="dc-callout" class="hidden"></div><div id="dc-combo" class="hidden"></div></div>
+  <div id="dc-mid">
+    <div id="dc-shop-head"><span>🛒 B · click để mua bằng kim cương ngân hàng</span><button id="dc-autobuy" type="button">Mua tự động: TẮT</button></div>
+    <div id="dc-shop"></div>
+    <div id="dc-strips">
+      <div class="dc-strip"><span class="dc-strip-label">💪 Những người giúp đỡ</span><span id="dc-helpers"></span></div>
+      <div class="dc-strip"><span class="dc-strip-label">😈 Những kẻ phá hoại</span><span id="dc-saboteurs"></span></div>
+    </div>
+    <div id="dc-feed"></div>
+  </div>
+  <div id="dc-bottom">
+    <div id="dc-cta">Dùng vòi hút gom kim cương trong mỏ và nâng cấp thiết bị.</div>
+  </div>
+  <div id="dc-win" class="hidden">
+    <div id="dc-win-card">
+      <div id="dc-win-gems">💎💎💎</div>
+      <div id="dc-win-title">NÚI ĐƯỢC GIẢI PHÓNG!</div>
+      <div id="dc-win-sub"></div>
+      <div id="dc-win-lists"></div>
+      <div id="dc-win-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

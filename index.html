@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok LIVE Games · Chọn trò chơi</title>
+<meta name="description" content="120 trò chơi tương tác dành cho TikTok LIVE, có ảnh trong trò chơi và bảng mô phỏng tiếng Việt.">
+<style>
+  :root{--bg:#0e0e14;--panel:#171722;--panel2:#1f1f2e;--text:#f2f2f7;--muted:#a7a7ba;--accent:#fe2c55;--accent2:#25f4ee;--border:#2a2a3d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:2.5rem 1rem 1.5rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -10rem,#2b1230,var(--bg))}
+  h1{margin:0;font-size:clamp(1.8rem,6vw,3rem);letter-spacing:.02em}
+  h1 .pink{color:var(--accent)} h1 .cyan{color:var(--accent2)}
+  .intro{max-width:44rem;margin:.8rem auto 0;color:var(--muted);line-height:1.55}
+  .intro code{background:var(--panel2);padding:.1em .4em;border-radius:.3em;color:var(--text)}
+  .search{max-width:32rem;margin:1.4rem auto 0;padding:0 1rem}
+  .search input{width:100%;padding:.8rem 1rem;border-radius:.8rem;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:1rem;outline:none}
+  .search input:focus{border-color:var(--accent2)}
+  .count{text-align:center;color:var(--muted);margin:.7rem 0 0;font-size:.9rem}
+  main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.9rem}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:1rem;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+  .card:hover{border-color:var(--accent)}
+  .cover{display:block;aspect-ratio:16/10;width:100%;height:auto;object-fit:cover;border-radius:.7rem;background:#242439}
+  .card:focus-within{border-color:var(--accent2)}
+  .links{flex-wrap:wrap}
+  .status{display:inline-block;margin:.8rem 0 0;padding:.45rem .8rem;border:1px solid var(--border);border-radius:2rem;color:var(--muted);font-size:.9rem}
+  .status[data-state="live"]{color:var(--accent2)}
+  .links a.live{background:transparent;color:var(--accent2);border:1px solid var(--border);flex-basis:100%}
+  .links a:first-child{background:#c52449}
+  .cover-link{display:block}
+  .search label{display:block;text-align:left;margin-bottom:.45rem;font-size:.88rem;color:var(--muted)}
+  .live-config{max-width:34rem;margin:1.15rem auto 0;padding:1rem;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:1rem}
+  .live-config h2{font-size:1.1rem;margin:0 0 .6rem}
+  .live-config label{display:block;margin-bottom:.35rem}
+  .live-fields{display:flex;gap:.5rem;flex-wrap:wrap}
+  .live-fields input,.live-fields button{font:inherit;border-radius:.5rem;padding:.55rem .7rem}
+  .live-fields input{flex:1;min-width:10rem;color:var(--text);background:var(--bg);border:1px solid var(--border)}
+  .live-fields button{border:0;background:var(--accent2);color:#15242a;cursor:pointer;font-weight:700}
+  .live-config a{color:var(--accent2)}
+  .live-config .status{margin:.55rem 0}
+  #live-config-note{display:block;font-size:.87rem;color:var(--muted)}
+  .card h2{margin:0;font-size:1.05rem;line-height:1.3;flex:1}
+  .links{display:flex;gap:.5rem}
+  .links a{flex:1;text-align:center;text-decoration:none;padding:.5rem .4rem;border-radius:.6rem;font-weight:600;font-size:.9rem;background:var(--accent);color:#fff}
+  .links a.sim{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .links a:hover{filter:brightness(1.15)}
+  .hidden{display:none}
+  footer{text-align:center;color:var(--muted);padding:0 1rem 2.5rem;font-size:.9rem;line-height:1.6}
+  footer a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="pink">TikTok</span> <span class="cyan">LIVE</span> Games</h1>
+  <p class="intro">Chọn một trò để chơi hoặc mở bảng mô phỏng để thử bình luận, tim và quà tặng. Chế độ TikTok LIVE dùng sự kiện từ phòng phát trực tiếp đã cấu hình.</p>
+  <section class="live-config" aria-labelledby="live-config-title">
+    <h2 id="live-config-title">Cấu hình TikTok LIVE</h2>
+    <form id="live-config-form">
+      <label for="live-username">Tên tài khoản TikTok</label>
+      <div class="live-fields">
+        <input id="live-username" name="username" placeholder="@ten_tai_khoan" maxlength="33" pattern="@?[A-Za-z0-9._]{1,32}" required autocapitalize="none">
+        <button type="submit">Kết nối</button>
+        <button type="button" id="live-disconnect">Ngắt kết nối</button>
+      </div>
+    </form>
+    <output id="live-status" class="status" aria-live="polite">Đang kiểm tra kết nối TikTok LIVE…</output>
+    <output id="live-config-note" aria-live="polite"></output>
+    <a href="docs/CONNECTOR.md">Hướng dẫn cấu hình</a>
+  </section>
+  <p id="project-download" hidden><a href="tai-du-an.zip" download="TikTok-LIVE-Games-VI-VieNeu.zip" style="color:var(--accent2)">Tải dự án ZIP</a></p>
+  <p><a href="phat-truc-tiep.html" style="color:var(--accent2);font-weight:700">Chọn trò để phát trực tiếp</a></p>
+  <div class="search"><label for="q">Tìm trò chơi</label><input id="q" type="search" placeholder="Nhập tên hoặc mã trò…"></div>
+  <p class="count" id="count" aria-live="polite">Hiển thị 120 / 120 trò</p>
+</header>
+<main>
+  <div class="grid" id="grid">
+      <article class="card" data-name="001 team clash Đại chiến hai đội">
+        <a class="cover-link" href="games/001-team-clash/" aria-label="Chơi Đại chiến hai đội"><img class="cover" src="previews/001-team-clash.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến hai đội</h2>
+        <div class="links">
+          <a href="games/001-team-clash/">Chơi</a>
+          <a class="sim" href="games/001-team-clash/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=001-team-clash">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="002 vault vacuum Hút sạch kho báu">
+        <a class="cover-link" href="games/002-vault-vacuum/" aria-label="Chơi Hút sạch kho báu"><img class="cover" src="previews/002-vault-vacuum.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hút sạch kho báu</h2>
+        <div class="links">
+          <a href="games/002-vault-vacuum/">Chơi</a>
+          <a class="sim" href="games/002-vault-vacuum/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=002-vault-vacuum">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="003 phone flip parkour Parkour lật điện thoại">
+        <a class="cover-link" href="games/003-phone-flip-parkour/" aria-label="Chơi Parkour lật điện thoại"><img class="cover" src="previews/003-phone-flip-parkour.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Parkour lật điện thoại</h2>
+        <div class="links">
+          <a href="games/003-phone-flip-parkour/">Chơi</a>
+          <a class="sim" href="games/003-phone-flip-parkour/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=003-phone-flip-parkour">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="004 ball vacuum Máy hút bóng">
+        <a class="cover-link" href="games/004-ball-vacuum/" aria-label="Chơi Máy hút bóng"><img class="cover" src="previews/004-ball-vacuum.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Máy hút bóng</h2>
+        <div class="links">
+          <a href="games/004-ball-vacuum/">Chơi</a>
+          <a class="sim" href="games/004-ball-vacuum/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=004-ball-vacuum">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="005 hill rush Tăng tốc lên đồi">
+        <a class="cover-link" href="games/005-hill-rush/" aria-label="Chơi Tăng tốc lên đồi"><img class="cover" src="previews/005-hill-rush.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tăng tốc lên đồi</h2>
+        <div class="links">
+          <a href="games/005-hill-rush/">Chơi</a>
+          <a class="sim" href="games/005-hill-rush/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=005-hill-rush">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="006 live printer Máy in trực tiếp">
+        <a class="cover-link" href="games/006-live-printer/" aria-label="Chơi Máy in trực tiếp"><img class="cover" src="previews/006-live-printer.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Máy in trực tiếp</h2>
+        <div class="links">
+          <a href="games/006-live-printer/">Chơi</a>
+          <a class="sim" href="games/006-live-printer/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=006-live-printer">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="007 gold magnet Nam châm hút vàng">
+        <a class="cover-link" href="games/007-gold-magnet/" aria-label="Chơi Nam châm hút vàng"><img class="cover" src="previews/007-gold-magnet.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Nam châm hút vàng</h2>
+        <div class="links">
+          <a href="games/007-gold-magnet/">Chơi</a>
+          <a class="sim" href="games/007-gold-magnet/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=007-gold-magnet">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="008 flag wars Đại chiến cờ">
+        <a class="cover-link" href="games/008-flag-wars/" aria-label="Chơi Đại chiến cờ"><img class="cover" src="previews/008-flag-wars.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến cờ</h2>
+        <div class="links">
+          <a href="games/008-flag-wars/">Chơi</a>
+          <a class="sim" href="games/008-flag-wars/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=008-flag-wars">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="009 wild grass trimmer Máy cắt cỏ dại">
+        <a class="cover-link" href="games/009-wild-grass-trimmer/" aria-label="Chơi Máy cắt cỏ dại"><img class="cover" src="previews/009-wild-grass-trimmer.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Máy cắt cỏ dại</h2>
+        <div class="links">
+          <a href="games/009-wild-grass-trimmer/">Chơi</a>
+          <a class="sim" href="games/009-wild-grass-trimmer/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=009-wild-grass-trimmer">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="010 animal run Đường đua thú cưng">
+        <a class="cover-link" href="games/010-animal-run/" aria-label="Chơi Đường đua thú cưng"><img class="cover" src="previews/010-animal-run.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đường đua thú cưng</h2>
+        <div class="links">
+          <a href="games/010-animal-run/">Chơi</a>
+          <a class="sim" href="games/010-animal-run/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=010-animal-run">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="011 robot cleaner Robot dọn nhà">
+        <a class="cover-link" href="games/011-robot-cleaner/" aria-label="Chơi Robot dọn nhà"><img class="cover" src="previews/011-robot-cleaner.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Robot dọn nhà</h2>
+        <div class="links">
+          <a href="games/011-robot-cleaner/">Chơi</a>
+          <a class="sim" href="games/011-robot-cleaner/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=011-robot-cleaner">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="012 ocean pump Bơm nước đại dương">
+        <a class="cover-link" href="games/012-ocean-pump/" aria-label="Chơi Bơm nước đại dương"><img class="cover" src="previews/012-ocean-pump.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bơm nước đại dương</h2>
+        <div class="links">
+          <a href="games/012-ocean-pump/">Chơi</a>
+          <a class="sim" href="games/012-ocean-pump/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=012-ocean-pump">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="013 quiet run Đường chạy tĩnh lặng">
+        <a class="cover-link" href="games/013-quiet-run/" aria-label="Chơi Đường chạy tĩnh lặng"><img class="cover" src="previews/013-quiet-run.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đường chạy tĩnh lặng</h2>
+        <div class="links">
+          <a href="games/013-quiet-run/">Chơi</a>
+          <a class="sim" href="games/013-quiet-run/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=013-quiet-run">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="014 airport rush Sân bay náo nhiệt">
+        <a class="cover-link" href="games/014-airport-rush/" aria-label="Chơi Sân bay náo nhiệt"><img class="cover" src="previews/014-airport-rush.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sân bay náo nhiệt</h2>
+        <div class="links">
+          <a href="games/014-airport-rush/">Chơi</a>
+          <a class="sim" href="games/014-airport-rush/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=014-airport-rush">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="015 diamond cave Hang kim cương">
+        <a class="cover-link" href="games/015-diamond-cave/" aria-label="Chơi Hang kim cương"><img class="cover" src="previews/015-diamond-cave.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hang kim cương</h2>
+        <div class="links">
+          <a href="games/015-diamond-cave/">Chơi</a>
+          <a class="sim" href="games/015-diamond-cave/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=015-diamond-cave">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="016 present pile Chồng quà bất tận">
+        <a class="cover-link" href="games/016-present-pile/" aria-label="Chơi Chồng quà bất tận"><img class="cover" src="previews/016-present-pile.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Chồng quà bất tận</h2>
+        <div class="links">
+          <a href="games/016-present-pile/">Chơi</a>
+          <a class="sim" href="games/016-present-pile/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=016-present-pile">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="017 deep sea monster fishing Câu quái vật biển sâu">
+        <a class="cover-link" href="games/017-deep-sea-monster-fishing/" aria-label="Chơi Câu quái vật biển sâu"><img class="cover" src="previews/017-deep-sea-monster-fishing.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Câu quái vật biển sâu</h2>
+        <div class="links">
+          <a href="games/017-deep-sea-monster-fishing/">Chơi</a>
+          <a class="sim" href="games/017-deep-sea-monster-fishing/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=017-deep-sea-monster-fishing">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="018 dance stage Sân khấu vũ điệu">
+        <a class="cover-link" href="games/018-dance-stage/" aria-label="Chơi Sân khấu vũ điệu"><img class="cover" src="previews/018-dance-stage.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sân khấu vũ điệu</h2>
+        <div class="links">
+          <a href="games/018-dance-stage/">Chơi</a>
+          <a class="sim" href="games/018-dance-stage/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=018-dance-stage">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="019 rooftop evac Giải cứu trên mái nhà">
+        <a class="cover-link" href="games/019-rooftop-evac/" aria-label="Chơi Giải cứu trên mái nhà"><img class="cover" src="previews/019-rooftop-evac.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Giải cứu trên mái nhà</h2>
+        <div class="links">
+          <a href="games/019-rooftop-evac/">Chơi</a>
+          <a class="sim" href="games/019-rooftop-evac/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=019-rooftop-evac">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="020 message in a bottle Thông điệp trong chai">
+        <a class="cover-link" href="games/020-message-in-a-bottle/" aria-label="Chơi Thông điệp trong chai"><img class="cover" src="previews/020-message-in-a-bottle.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Thông điệp trong chai</h2>
+        <div class="links">
+          <a href="games/020-message-in-a-bottle/">Chơi</a>
+          <a class="sim" href="games/020-message-in-a-bottle/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=020-message-in-a-bottle">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="021 butter slide Trượt bơ">
+        <a class="cover-link" href="games/021-butter-slide/" aria-label="Chơi Trượt bơ"><img class="cover" src="previews/021-butter-slide.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Trượt bơ</h2>
+        <div class="links">
+          <a href="games/021-butter-slide/">Chơi</a>
+          <a class="sim" href="games/021-butter-slide/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=021-butter-slide">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="022 pop clinic Phòng khám nặn mụn">
+        <a class="cover-link" href="games/022-pop-clinic/" aria-label="Chơi Phòng khám nặn mụn"><img class="cover" src="previews/022-pop-clinic.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Phòng khám nặn mụn</h2>
+        <div class="links">
+          <a href="games/022-pop-clinic/">Chơi</a>
+          <a class="sim" href="games/022-pop-clinic/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=022-pop-clinic">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="023 paint me Tô màu cho tôi">
+        <a class="cover-link" href="games/023-paint-me/" aria-label="Chơi Tô màu cho tôi"><img class="cover" src="previews/023-paint-me.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tô màu cho tôi</h2>
+        <div class="links">
+          <a href="games/023-paint-me/">Chơi</a>
+          <a class="sim" href="games/023-paint-me/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=023-paint-me">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="024 cliff hauler Chở hàng qua vách đá">
+        <a class="cover-link" href="games/024-cliff-hauler/" aria-label="Chơi Chở hàng qua vách đá"><img class="cover" src="previews/024-cliff-hauler.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Chở hàng qua vách đá</h2>
+        <div class="links">
+          <a href="games/024-cliff-hauler/">Chơi</a>
+          <a class="sim" href="games/024-cliff-hauler/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=024-cliff-hauler">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="025 big top climb Leo lều xiếc">
+        <a class="cover-link" href="games/025-big-top-climb/" aria-label="Chơi Leo lều xiếc"><img class="cover" src="previews/025-big-top-climb.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Leo lều xiếc</h2>
+        <div class="links">
+          <a href="games/025-big-top-climb/">Chơi</a>
+          <a class="sim" href="games/025-big-top-climb/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=025-big-top-climb">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="026 santas house Nhà ông già Noel">
+        <a class="cover-link" href="games/026-santas-house/" aria-label="Chơi Nhà ông già Noel"><img class="cover" src="previews/026-santas-house.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Nhà ông già Noel</h2>
+        <div class="links">
+          <a href="games/026-santas-house/">Chơi</a>
+          <a class="sim" href="games/026-santas-house/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=026-santas-house">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="027 christmas snow rush Cuộc đua tuyết Giáng sinh">
+        <a class="cover-link" href="games/027-christmas-snow-rush/" aria-label="Chơi Cuộc đua tuyết Giáng sinh"><img class="cover" src="previews/027-christmas-snow-rush.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Cuộc đua tuyết Giáng sinh</h2>
+        <div class="links">
+          <a href="games/027-christmas-snow-rush/">Chơi</a>
+          <a class="sim" href="games/027-christmas-snow-rush/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=027-christmas-snow-rush">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="028 car wash Tiệm rửa xe">
+        <a class="cover-link" href="games/028-car-wash/" aria-label="Chơi Tiệm rửa xe"><img class="cover" src="previews/028-car-wash.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tiệm rửa xe</h2>
+        <div class="links">
+          <a href="games/028-car-wash/">Chơi</a>
+          <a class="sim" href="games/028-car-wash/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=028-car-wash">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="029 sky rope Leo dây giữa trời">
+        <a class="cover-link" href="games/029-sky-rope/" aria-label="Chơi Leo dây giữa trời"><img class="cover" src="previews/029-sky-rope.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Leo dây giữa trời</h2>
+        <div class="links">
+          <a href="games/029-sky-rope/">Chơi</a>
+          <a class="sim" href="games/029-sky-rope/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=029-sky-rope">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="030 pixel war europe Đại chiến điểm ảnh châu Âu">
+        <a class="cover-link" href="games/030-pixel-war-europe/" aria-label="Chơi Đại chiến điểm ảnh châu Âu"><img class="cover" src="previews/030-pixel-war-europe.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến điểm ảnh châu Âu</h2>
+        <div class="links">
+          <a href="games/030-pixel-war-europe/">Chơi</a>
+          <a class="sim" href="games/030-pixel-war-europe/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=030-pixel-war-europe">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="031 stadium chant Hò reo sân vận động">
+        <a class="cover-link" href="games/031-stadium-chant/" aria-label="Chơi Hò reo sân vận động"><img class="cover" src="previews/031-stadium-chant.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hò reo sân vận động</h2>
+        <div class="links">
+          <a href="games/031-stadium-chant/">Chơi</a>
+          <a class="sim" href="games/031-stadium-chant/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=031-stadium-chant">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="032 sunbreak bay Vịnh nắng mai">
+        <a class="cover-link" href="games/032-sunbreak-bay/" aria-label="Chơi Vịnh nắng mai"><img class="cover" src="previews/032-sunbreak-bay.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Vịnh nắng mai</h2>
+        <div class="links">
+          <a href="games/032-sunbreak-bay/">Chơi</a>
+          <a class="sim" href="games/032-sunbreak-bay/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=032-sunbreak-bay">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="033 counter rush Quầy phục vụ tốc hành">
+        <a class="cover-link" href="games/033-counter-rush/" aria-label="Chơi Quầy phục vụ tốc hành"><img class="cover" src="previews/033-counter-rush.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Quầy phục vụ tốc hành</h2>
+        <div class="links">
+          <a href="games/033-counter-rush/">Chơi</a>
+          <a class="sim" href="games/033-counter-rush/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=033-counter-rush">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="034 ludo war Đại chiến cờ cá ngựa">
+        <a class="cover-link" href="games/034-ludo-war/" aria-label="Chơi Đại chiến cờ cá ngựa"><img class="cover" src="previews/034-ludo-war.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến cờ cá ngựa</h2>
+        <div class="links">
+          <a href="games/034-ludo-war/">Chơi</a>
+          <a class="sim" href="games/034-ludo-war/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=034-ludo-war">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="035 block jury Bồi thẩm đoàn khối vuông">
+        <a class="cover-link" href="games/035-block-jury/" aria-label="Chơi Bồi thẩm đoàn khối vuông"><img class="cover" src="previews/035-block-jury.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bồi thẩm đoàn khối vuông</h2>
+        <div class="links">
+          <a href="games/035-block-jury/">Chơi</a>
+          <a class="sim" href="games/035-block-jury/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=035-block-jury">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="036 loy krathong Lễ hội Loy Krathong">
+        <a class="cover-link" href="games/036-loy-krathong/" aria-label="Chơi Lễ hội Loy Krathong"><img class="cover" src="previews/036-loy-krathong.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Lễ hội Loy Krathong</h2>
+        <div class="links">
+          <a href="games/036-loy-krathong/">Chơi</a>
+          <a class="sim" href="games/036-loy-krathong/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=036-loy-krathong">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="037 error storm Bão lỗi">
+        <a class="cover-link" href="games/037-error-storm/" aria-label="Chơi Bão lỗi"><img class="cover" src="previews/037-error-storm.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bão lỗi</h2>
+        <div class="links">
+          <a href="games/037-error-storm/">Chơi</a>
+          <a class="sim" href="games/037-error-storm/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=037-error-storm">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="038 missile war Đại chiến tên lửa">
+        <a class="cover-link" href="games/038-missile-war/" aria-label="Chơi Đại chiến tên lửa"><img class="cover" src="previews/038-missile-war.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến tên lửa</h2>
+        <div class="links">
+          <a href="games/038-missile-war/">Chơi</a>
+          <a class="sim" href="games/038-missile-war/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=038-missile-war">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="039 city tram Tàu điện thành phố">
+        <a class="cover-link" href="games/039-city-tram/" aria-label="Chơi Tàu điện thành phố"><img class="cover" src="previews/039-city-tram.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tàu điện thành phố</h2>
+        <div class="links">
+          <a href="games/039-city-tram/">Chơi</a>
+          <a class="sim" href="games/039-city-tram/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=039-city-tram">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="040 love stage Sân khấu tình yêu">
+        <a class="cover-link" href="games/040-love-stage/" aria-label="Chơi Sân khấu tình yêu"><img class="cover" src="previews/040-love-stage.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sân khấu tình yêu</h2>
+        <div class="links">
+          <a href="games/040-love-stage/">Chơi</a>
+          <a class="sim" href="games/040-love-stage/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=040-love-stage">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="041 hill clash Tranh đồi">
+        <a class="cover-link" href="games/041-hill-clash/" aria-label="Chơi Tranh đồi"><img class="cover" src="previews/041-hill-clash.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tranh đồi</h2>
+        <div class="links">
+          <a href="games/041-hill-clash/">Chơi</a>
+          <a class="sim" href="games/041-hill-clash/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=041-hill-clash">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="042 balloon battle Đại chiến bóng bay">
+        <a class="cover-link" href="games/042-balloon-battle/" aria-label="Chơi Đại chiến bóng bay"><img class="cover" src="previews/042-balloon-battle.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến bóng bay</h2>
+        <div class="links">
+          <a href="games/042-balloon-battle/">Chơi</a>
+          <a class="sim" href="games/042-balloon-battle/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=042-balloon-battle">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="043 word galaxy Thiên hà chữ">
+        <a class="cover-link" href="games/043-word-galaxy/" aria-label="Chơi Thiên hà chữ"><img class="cover" src="previews/043-word-galaxy.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Thiên hà chữ</h2>
+        <div class="links">
+          <a href="games/043-word-galaxy/">Chơi</a>
+          <a class="sim" href="games/043-word-galaxy/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=043-word-galaxy">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="044 brick box Hộp gạch">
+        <a class="cover-link" href="games/044-brick-box/" aria-label="Chơi Hộp gạch"><img class="cover" src="previews/044-brick-box.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hộp gạch</h2>
+        <div class="links">
+          <a href="games/044-brick-box/">Chơi</a>
+          <a class="sim" href="games/044-brick-box/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=044-brick-box">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="045 chest cove Vịnh rương báu">
+        <a class="cover-link" href="games/045-chest-cove/" aria-label="Chơi Vịnh rương báu"><img class="cover" src="previews/045-chest-cove.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Vịnh rương báu</h2>
+        <div class="links">
+          <a href="games/045-chest-cove/">Chơi</a>
+          <a class="sim" href="games/045-chest-cove/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=045-chest-cove">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="046 midnight manor Dinh thự lúc nửa đêm">
+        <a class="cover-link" href="games/046-midnight-manor/" aria-label="Chơi Dinh thự lúc nửa đêm"><img class="cover" src="previews/046-midnight-manor.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Dinh thự lúc nửa đêm</h2>
+        <div class="links">
+          <a href="games/046-midnight-manor/">Chơi</a>
+          <a class="sim" href="games/046-midnight-manor/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=046-midnight-manor">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="047 great sieges Những cuộc vây thành">
+        <a class="cover-link" href="games/047-great-sieges/" aria-label="Chơi Những cuộc vây thành"><img class="cover" src="previews/047-great-sieges.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Những cuộc vây thành</h2>
+        <div class="links">
+          <a href="games/047-great-sieges/">Chơi</a>
+          <a class="sim" href="games/047-great-sieges/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=047-great-sieges">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="048 sky hop saga Bước nhảy trên mây">
+        <a class="cover-link" href="games/048-sky-hop-saga/" aria-label="Chơi Bước nhảy trên mây"><img class="cover" src="previews/048-sky-hop-saga.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bước nhảy trên mây</h2>
+        <div class="links">
+          <a href="games/048-sky-hop-saga/">Chơi</a>
+          <a class="sim" href="games/048-sky-hop-saga/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=048-sky-hop-saga">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="049 ramwong fair Hội làng Ramwong">
+        <a class="cover-link" href="games/049-ramwong-fair/" aria-label="Chơi Hội làng Ramwong"><img class="cover" src="previews/049-ramwong-fair.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hội làng Ramwong</h2>
+        <div class="links">
+          <a href="games/049-ramwong-fair/">Chơi</a>
+          <a class="sim" href="games/049-ramwong-fair/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=049-ramwong-fair">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="050 crown kingdom Vương quốc vương miện">
+        <a class="cover-link" href="games/050-crown-kingdom/" aria-label="Chơi Vương quốc vương miện"><img class="cover" src="previews/050-crown-kingdom.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Vương quốc vương miện</h2>
+        <div class="links">
+          <a href="games/050-crown-kingdom/">Chơi</a>
+          <a class="sim" href="games/050-crown-kingdom/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=050-crown-kingdom">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="051 escort caravan Hộ tống đoàn xe">
+        <a class="cover-link" href="games/051-escort-caravan/" aria-label="Chơi Hộ tống đoàn xe"><img class="cover" src="previews/051-escort-caravan.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hộ tống đoàn xe</h2>
+        <div class="links">
+          <a href="games/051-escort-caravan/">Chơi</a>
+          <a class="sim" href="games/051-escort-caravan/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=051-escort-caravan">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="052 frontline Tiền tuyến">
+        <a class="cover-link" href="games/052-frontline/" aria-label="Chơi Tiền tuyến"><img class="cover" src="previews/052-frontline.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tiền tuyến</h2>
+        <div class="links">
+          <a href="games/052-frontline/">Chơi</a>
+          <a class="sim" href="games/052-frontline/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=052-frontline">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="053 noche latina Đêm nhạc Latin">
+        <a class="cover-link" href="games/053-noche-latina/" aria-label="Chơi Đêm nhạc Latin"><img class="cover" src="previews/053-noche-latina.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đêm nhạc Latin</h2>
+        <div class="links">
+          <a href="games/053-noche-latina/">Chơi</a>
+          <a class="sim" href="games/053-noche-latina/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=053-noche-latina">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="054 paint wall Bức tường sắc màu">
+        <a class="cover-link" href="games/054-paint-wall/" aria-label="Chơi Bức tường sắc màu"><img class="cover" src="previews/054-paint-wall.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bức tường sắc màu</h2>
+        <div class="links">
+          <a href="games/054-paint-wall/">Chơi</a>
+          <a class="sim" href="games/054-paint-wall/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=054-paint-wall">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="055 wedding convoy Đoàn xe cưới">
+        <a class="cover-link" href="games/055-wedding-convoy/" aria-label="Chơi Đoàn xe cưới"><img class="cover" src="previews/055-wedding-convoy.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đoàn xe cưới</h2>
+        <div class="links">
+          <a href="games/055-wedding-convoy/">Chơi</a>
+          <a class="sim" href="games/055-wedding-convoy/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=055-wedding-convoy">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="056 last farewell Lời tiễn biệt">
+        <a class="cover-link" href="games/056-last-farewell/" aria-label="Chơi Lời tiễn biệt"><img class="cover" src="previews/056-last-farewell.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Lời tiễn biệt</h2>
+        <div class="links">
+          <a href="games/056-last-farewell/">Chơi</a>
+          <a class="sim" href="games/056-last-farewell/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=056-last-farewell">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="057 live concert Hòa nhạc trực tiếp">
+        <a class="cover-link" href="games/057-live-concert/" aria-label="Chơi Hòa nhạc trực tiếp"><img class="cover" src="previews/057-live-concert.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Hòa nhạc trực tiếp</h2>
+        <div class="links">
+          <a href="games/057-live-concert/">Chơi</a>
+          <a class="sim" href="games/057-live-concert/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=057-live-concert">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="058 popup cafe Quán cà phê lưu động">
+        <a class="cover-link" href="games/058-popup-cafe/" aria-label="Chơi Quán cà phê lưu động"><img class="cover" src="previews/058-popup-cafe.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Quán cà phê lưu động</h2>
+        <div class="links">
+          <a href="games/058-popup-cafe/">Chơi</a>
+          <a class="sim" href="games/058-popup-cafe/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=058-popup-cafe">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="059 sira gecesi Đêm nhạc Sıra Gecesi">
+        <a class="cover-link" href="games/059-sira-gecesi/" aria-label="Chơi Đêm nhạc Sıra Gecesi"><img class="cover" src="previews/059-sira-gecesi.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đêm nhạc Sıra Gecesi</h2>
+        <div class="links">
+          <a href="games/059-sira-gecesi/">Chơi</a>
+          <a class="sim" href="games/059-sira-gecesi/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=059-sira-gecesi">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="060 pagoda builders Dựng chùa">
+        <a class="cover-link" href="games/060-pagoda-builders/" aria-label="Chơi Dựng chùa"><img class="cover" src="previews/060-pagoda-builders.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Dựng chùa</h2>
+        <div class="links">
+          <a href="games/060-pagoda-builders/">Chơi</a>
+          <a class="sim" href="games/060-pagoda-builders/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=060-pagoda-builders">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="061 country rumble Đại chiến quốc gia">
+        <a class="cover-link" href="games/061-country-rumble/" aria-label="Chơi Đại chiến quốc gia"><img class="cover" src="previews/061-country-rumble.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến quốc gia</h2>
+        <div class="links">
+          <a href="games/061-country-rumble/">Chơi</a>
+          <a class="sim" href="games/061-country-rumble/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=061-country-rumble">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="062 flag stampede Đường đua cờ">
+        <a class="cover-link" href="games/062-flag-stampede/" aria-label="Chơi Đường đua cờ"><img class="cover" src="previews/062-flag-stampede.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đường đua cờ</h2>
+        <div class="links">
+          <a href="games/062-flag-stampede/">Chơi</a>
+          <a class="sim" href="games/062-flag-stampede/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=062-flag-stampede">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="063 doomsday express Tàu tốc hành tận thế">
+        <a class="cover-link" href="games/063-doomsday-express/" aria-label="Chơi Tàu tốc hành tận thế"><img class="cover" src="previews/063-doomsday-express.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tàu tốc hành tận thế</h2>
+        <div class="links">
+          <a href="games/063-doomsday-express/">Chơi</a>
+          <a class="sim" href="games/063-doomsday-express/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=063-doomsday-express">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="064 bead charms Xâu hạt làm bùa">
+        <a class="cover-link" href="games/064-bead-charms/" aria-label="Chơi Xâu hạt làm bùa"><img class="cover" src="previews/064-bead-charms.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Xâu hạt làm bùa</h2>
+        <div class="links">
+          <a href="games/064-bead-charms/">Chơi</a>
+          <a class="sim" href="games/064-bead-charms/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=064-bead-charms">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="065 snake duel Đấu rắn">
+        <a class="cover-link" href="games/065-snake-duel/" aria-label="Chơi Đấu rắn"><img class="cover" src="previews/065-snake-duel.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đấu rắn</h2>
+        <div class="links">
+          <a href="games/065-snake-duel/">Chơi</a>
+          <a class="sim" href="games/065-snake-duel/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=065-snake-duel">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="066 horon Vũ điệu Horon">
+        <a class="cover-link" href="games/066-horon/" aria-label="Chơi Vũ điệu Horon"><img class="cover" src="previews/066-horon.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Vũ điệu Horon</h2>
+        <div class="links">
+          <a href="games/066-horon/">Chơi</a>
+          <a class="sim" href="games/066-horon/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=066-horon">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="067 spray wall Tường sơn phun">
+        <a class="cover-link" href="games/067-spray-wall/" aria-label="Chơi Tường sơn phun"><img class="cover" src="previews/067-spray-wall.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tường sơn phun</h2>
+        <div class="links">
+          <a href="games/067-spray-wall/">Chơi</a>
+          <a class="sim" href="games/067-spray-wall/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=067-spray-wall">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="068 dish panic Nhà bếp náo loạn">
+        <a class="cover-link" href="games/068-dish-panic/" aria-label="Chơi Nhà bếp náo loạn"><img class="cover" src="previews/068-dish-panic.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Nhà bếp náo loạn</h2>
+        <div class="links">
+          <a href="games/068-dish-panic/">Chơi</a>
+          <a class="sim" href="games/068-dish-panic/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=068-dish-panic">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="069 dune derby Đua trên đồi cát">
+        <a class="cover-link" href="games/069-dune-derby/" aria-label="Chơi Đua trên đồi cát"><img class="cover" src="previews/069-dune-derby.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đua trên đồi cát</h2>
+        <div class="links">
+          <a href="games/069-dune-derby/">Chơi</a>
+          <a class="sim" href="games/069-dune-derby/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=069-dune-derby">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="070 fishing pond Ao câu cá">
+        <a class="cover-link" href="games/070-fishing-pond/" aria-label="Chơi Ao câu cá"><img class="cover" src="previews/070-fishing-pond.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Ao câu cá</h2>
+        <div class="links">
+          <a href="games/070-fishing-pond/">Chơi</a>
+          <a class="sim" href="games/070-fishing-pond/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=070-fishing-pond">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="071 slime lab Phòng thí nghiệm slime">
+        <a class="cover-link" href="games/071-slime-lab/" aria-label="Chơi Phòng thí nghiệm slime"><img class="cover" src="previews/071-slime-lab.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Phòng thí nghiệm slime</h2>
+        <div class="links">
+          <a href="games/071-slime-lab/">Chơi</a>
+          <a class="sim" href="games/071-slime-lab/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=071-slime-lab">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="072 border control Trạm kiểm soát biên giới">
+        <a class="cover-link" href="games/072-border-control/" aria-label="Chơi Trạm kiểm soát biên giới"><img class="cover" src="previews/072-border-control.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Trạm kiểm soát biên giới</h2>
+        <div class="links">
+          <a href="games/072-border-control/">Chơi</a>
+          <a class="sim" href="games/072-border-control/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=072-border-control">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="073 toxic water Vùng nước độc">
+        <a class="cover-link" href="games/073-toxic-water/" aria-label="Chơi Vùng nước độc"><img class="cover" src="previews/073-toxic-water.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Vùng nước độc</h2>
+        <div class="links">
+          <a href="games/073-toxic-water/">Chơi</a>
+          <a class="sim" href="games/073-toxic-water/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=073-toxic-water">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="074 slow radio Đài phát thanh thư giãn">
+        <a class="cover-link" href="games/074-slow-radio/" aria-label="Chơi Đài phát thanh thư giãn"><img class="cover" src="previews/074-slow-radio.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đài phát thanh thư giãn</h2>
+        <div class="links">
+          <a href="games/074-slow-radio/">Chơi</a>
+          <a class="sim" href="games/074-slow-radio/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=074-slow-radio">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="075 micro manager Sếp quản từng ly">
+        <a class="cover-link" href="games/075-micro-manager/" aria-label="Chơi Sếp quản từng ly"><img class="cover" src="previews/075-micro-manager.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sếp quản từng ly</h2>
+        <div class="links">
+          <a href="games/075-micro-manager/">Chơi</a>
+          <a class="sim" href="games/075-micro-manager/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=075-micro-manager">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="076 temple blessing Xin lộc đền thiêng">
+        <a class="cover-link" href="games/076-temple-blessing/" aria-label="Chơi Xin lộc đền thiêng"><img class="cover" src="previews/076-temple-blessing.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Xin lộc đền thiêng</h2>
+        <div class="links">
+          <a href="games/076-temple-blessing/">Chơi</a>
+          <a class="sim" href="games/076-temple-blessing/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=076-temple-blessing">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="077 mars legion Quân đoàn Sao Hỏa">
+        <a class="cover-link" href="games/077-mars-legion/" aria-label="Chơi Quân đoàn Sao Hỏa"><img class="cover" src="previews/077-mars-legion.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Quân đoàn Sao Hỏa</h2>
+        <div class="links">
+          <a href="games/077-mars-legion/">Chơi</a>
+          <a class="sim" href="games/077-mars-legion/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=077-mars-legion">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="078 zombie lawn Sân cỏ thây ma">
+        <a class="cover-link" href="games/078-zombie-lawn/" aria-label="Chơi Sân cỏ thây ma"><img class="cover" src="previews/078-zombie-lawn.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sân cỏ thây ma</h2>
+        <div class="links">
+          <a href="games/078-zombie-lawn/">Chơi</a>
+          <a class="sim" href="games/078-zombie-lawn/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=078-zombie-lawn">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="079 throne thief Cướp ngai vàng">
+        <a class="cover-link" href="games/079-throne-thief/" aria-label="Chơi Cướp ngai vàng"><img class="cover" src="previews/079-throne-thief.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Cướp ngai vàng</h2>
+        <div class="links">
+          <a href="games/079-throne-thief/">Chơi</a>
+          <a class="sim" href="games/079-throne-thief/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=079-throne-thief">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="080 stick brawl Đại chiến người que">
+        <a class="cover-link" href="games/080-stick-brawl/" aria-label="Chơi Đại chiến người que"><img class="cover" src="previews/080-stick-brawl.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến người que</h2>
+        <div class="links">
+          <a href="games/080-stick-brawl/">Chơi</a>
+          <a class="sim" href="games/080-stick-brawl/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=080-stick-brawl">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="081 moon sweep Quét dọn Mặt Trăng">
+        <a class="cover-link" href="games/081-moon-sweep/" aria-label="Chơi Quét dọn Mặt Trăng"><img class="cover" src="previews/081-moon-sweep.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Quét dọn Mặt Trăng</h2>
+        <div class="links">
+          <a href="games/081-moon-sweep/">Chơi</a>
+          <a class="sim" href="games/081-moon-sweep/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=081-moon-sweep">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="082 punch battle Đấu quyền">
+        <a class="cover-link" href="games/082-punch-battle/" aria-label="Chơi Đấu quyền"><img class="cover" src="previews/082-punch-battle.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đấu quyền</h2>
+        <div class="links">
+          <a href="games/082-punch-battle/">Chơi</a>
+          <a class="sim" href="games/082-punch-battle/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=082-punch-battle">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="083 talking host Người dẫn chuyện">
+        <a class="cover-link" href="games/083-talking-host/" aria-label="Chơi Người dẫn chuyện"><img class="cover" src="previews/083-talking-host.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Người dẫn chuyện</h2>
+        <div class="links">
+          <a href="games/083-talking-host/">Chơi</a>
+          <a class="sim" href="games/083-talking-host/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=083-talking-host">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="084 tower battle Đại chiến tháp">
+        <a class="cover-link" href="games/084-tower-battle/" aria-label="Chơi Đại chiến tháp"><img class="cover" src="previews/084-tower-battle.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến tháp</h2>
+        <div class="links">
+          <a href="games/084-tower-battle/">Chơi</a>
+          <a class="sim" href="games/084-tower-battle/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=084-tower-battle">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="085 melon burst Dưa hấu bùng nổ">
+        <a class="cover-link" href="games/085-melon-burst/" aria-label="Chơi Dưa hấu bùng nổ"><img class="cover" src="previews/085-melon-burst.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Dưa hấu bùng nổ</h2>
+        <div class="links">
+          <a href="games/085-melon-burst/">Chơi</a>
+          <a class="sim" href="games/085-melon-burst/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=085-melon-burst">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="086 block disco Sàn nhảy khối vuông">
+        <a class="cover-link" href="games/086-block-disco/" aria-label="Chơi Sàn nhảy khối vuông"><img class="cover" src="previews/086-block-disco.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sàn nhảy khối vuông</h2>
+        <div class="links">
+          <a href="games/086-block-disco/">Chơi</a>
+          <a class="sim" href="games/086-block-disco/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=086-block-disco">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="087 sand breaker Phá khối cát">
+        <a class="cover-link" href="games/087-sand-breaker/" aria-label="Chơi Phá khối cát"><img class="cover" src="previews/087-sand-breaker.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Phá khối cát</h2>
+        <div class="links">
+          <a href="games/087-sand-breaker/">Chơi</a>
+          <a class="sim" href="games/087-sand-breaker/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=087-sand-breaker">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="088 viewer town Thị trấn khán giả">
+        <a class="cover-link" href="games/088-viewer-town/" aria-label="Chơi Thị trấn khán giả"><img class="cover" src="previews/088-viewer-town.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Thị trấn khán giả</h2>
+        <div class="links">
+          <a href="games/088-viewer-town/">Chơi</a>
+          <a class="sim" href="games/088-viewer-town/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=088-viewer-town">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="089 world conquest Chinh phục thế giới">
+        <a class="cover-link" href="games/089-world-conquest/" aria-label="Chơi Chinh phục thế giới"><img class="cover" src="previews/089-world-conquest.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Chinh phục thế giới</h2>
+        <div class="links">
+          <a href="games/089-world-conquest/">Chơi</a>
+          <a class="sim" href="games/089-world-conquest/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=089-world-conquest">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="090 sky tower Tháp chọc trời">
+        <a class="cover-link" href="games/090-sky-tower/" aria-label="Chơi Tháp chọc trời"><img class="cover" src="previews/090-sky-tower.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Tháp chọc trời</h2>
+        <div class="links">
+          <a href="games/090-sky-tower/">Chơi</a>
+          <a class="sim" href="games/090-sky-tower/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=090-sky-tower">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="091 ai quiz show Đố vui cùng AI">
+        <a class="cover-link" href="games/091-ai-quiz-show/" aria-label="Chơi Đố vui cùng AI"><img class="cover" src="previews/091-ai-quiz-show.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đố vui cùng AI</h2>
+        <div class="links">
+          <a href="games/091-ai-quiz-show/">Chơi</a>
+          <a class="sim" href="games/091-ai-quiz-show/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=091-ai-quiz-show">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="092 roof skater Trượt ván trên mái">
+        <a class="cover-link" href="games/092-roof-skater/" aria-label="Chơi Trượt ván trên mái"><img class="cover" src="previews/092-roof-skater.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Trượt ván trên mái</h2>
+        <div class="links">
+          <a href="games/092-roof-skater/">Chơi</a>
+          <a class="sim" href="games/092-roof-skater/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=092-roof-skater">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="093 helix duel Đấu xoắn ốc">
+        <a class="cover-link" href="games/093-helix-duel/" aria-label="Chơi Đấu xoắn ốc"><img class="cover" src="previews/093-helix-duel.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đấu xoắn ốc</h2>
+        <div class="links">
+          <a href="games/093-helix-duel/">Chơi</a>
+          <a class="sim" href="games/093-helix-duel/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=093-helix-duel">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="094 sky pilot Phi công trên mây">
+        <a class="cover-link" href="games/094-sky-pilot/" aria-label="Chơi Phi công trên mây"><img class="cover" src="previews/094-sky-pilot.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Phi công trên mây</h2>
+        <div class="links">
+          <a href="games/094-sky-pilot/">Chơi</a>
+          <a class="sim" href="games/094-sky-pilot/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=094-sky-pilot">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="095 wall breaker Phá tường">
+        <a class="cover-link" href="games/095-wall-breaker/" aria-label="Chơi Phá tường"><img class="cover" src="previews/095-wall-breaker.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Phá tường</h2>
+        <div class="links">
+          <a href="games/095-wall-breaker/">Chơi</a>
+          <a class="sim" href="games/095-wall-breaker/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=095-wall-breaker">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="096 football cup Cúp bóng đá">
+        <a class="cover-link" href="games/096-football-cup/" aria-label="Chơi Cúp bóng đá"><img class="cover" src="previews/096-football-cup.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Cúp bóng đá</h2>
+        <div class="links">
+          <a href="games/096-football-cup/">Chơi</a>
+          <a class="sim" href="games/096-football-cup/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=096-football-cup">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="097 needle in a haystack Mò kim đáy bể">
+        <a class="cover-link" href="games/097-needle-in-a-haystack/" aria-label="Chơi Mò kim đáy bể"><img class="cover" src="previews/097-needle-in-a-haystack.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Mò kim đáy bể</h2>
+        <div class="links">
+          <a href="games/097-needle-in-a-haystack/">Chơi</a>
+          <a class="sim" href="games/097-needle-in-a-haystack/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=097-needle-in-a-haystack">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="098 push battle Đấu đẩy">
+        <a class="cover-link" href="games/098-push-battle/" aria-label="Chơi Đấu đẩy"><img class="cover" src="previews/098-push-battle.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đấu đẩy</h2>
+        <div class="links">
+          <a href="games/098-push-battle/">Chơi</a>
+          <a class="sim" href="games/098-push-battle/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=098-push-battle">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="099 penalty Sút luân lưu">
+        <a class="cover-link" href="games/099-penalty/" aria-label="Chơi Sút luân lưu"><img class="cover" src="previews/099-penalty.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Sút luân lưu</h2>
+        <div class="links">
+          <a href="games/099-penalty/">Chơi</a>
+          <a class="sim" href="games/099-penalty/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=099-penalty">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="100 silent ward Khu bệnh viện tĩnh lặng">
+        <a class="cover-link" href="games/100-silent-ward/" aria-label="Chơi Khu bệnh viện tĩnh lặng"><img class="cover" src="previews/100-silent-ward.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Khu bệnh viện tĩnh lặng</h2>
+        <div class="links">
+          <a href="games/100-silent-ward/">Chơi</a>
+          <a class="sim" href="games/100-silent-ward/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=100-silent-ward">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="101 grand prix Đua xe Grand Prix">
+        <a class="cover-link" href="games/101-grand-prix/" aria-label="Chơi Đua xe Grand Prix"><img class="cover" src="previews/101-grand-prix.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đua xe Grand Prix</h2>
+        <div class="links">
+          <a href="games/101-grand-prix/">Chơi</a>
+          <a class="sim" href="games/101-grand-prix/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=101-grand-prix">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="102 crowd race Đường đua khán giả">
+        <a class="cover-link" href="games/102-crowd-race/" aria-label="Chơi Đường đua khán giả"><img class="cover" src="previews/102-crowd-race.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đường đua khán giả</h2>
+        <div class="links">
+          <a href="games/102-crowd-race/">Chơi</a>
+          <a class="sim" href="games/102-crowd-race/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=102-crowd-race">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="103 circle clash Đấu trường vòng tròn">
+        <a class="cover-link" href="games/103-circle-clash/" aria-label="Chơi Đấu trường vòng tròn"><img class="cover" src="previews/103-circle-clash.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đấu trường vòng tròn</h2>
+        <div class="links">
+          <a href="games/103-circle-clash/">Chơi</a>
+          <a class="sim" href="games/103-circle-clash/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=103-circle-clash">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="104 dead run Chạy thoát hiểm">
+        <a class="cover-link" href="games/104-dead-run/" aria-label="Chơi Chạy thoát hiểm"><img class="cover" src="previews/104-dead-run.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Chạy thoát hiểm</h2>
+        <div class="links">
+          <a href="games/104-dead-run/">Chơi</a>
+          <a class="sim" href="games/104-dead-run/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=104-dead-run">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="105 dog chef Đầu bếp cún con">
+        <a class="cover-link" href="games/105-dog-chef/" aria-label="Chơi Đầu bếp cún con"><img class="cover" src="previews/105-dog-chef.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đầu bếp cún con</h2>
+        <div class="links">
+          <a href="games/105-dog-chef/">Chơi</a>
+          <a class="sim" href="games/105-dog-chef/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=105-dog-chef">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="106 singing cat Mèo ca sĩ">
+        <a class="cover-link" href="games/106-singing-cat/" aria-label="Chơi Mèo ca sĩ"><img class="cover" src="previews/106-singing-cat.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Mèo ca sĩ</h2>
+        <div class="links">
+          <a href="games/106-singing-cat/">Chơi</a>
+          <a class="sim" href="games/106-singing-cat/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=106-singing-cat">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="107 ai girl Cô gái AI">
+        <a class="cover-link" href="games/107-ai-girl/" aria-label="Chơi Cô gái AI"><img class="cover" src="previews/107-ai-girl.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Cô gái AI</h2>
+        <div class="links">
+          <a href="games/107-ai-girl/">Chơi</a>
+          <a class="sim" href="games/107-ai-girl/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=107-ai-girl">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="108 run for country Chạy vì màu cờ">
+        <a class="cover-link" href="games/108-run-for-country/" aria-label="Chơi Chạy vì màu cờ"><img class="cover" src="previews/108-run-for-country.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Chạy vì màu cờ</h2>
+        <div class="links">
+          <a href="games/108-run-for-country/">Chơi</a>
+          <a class="sim" href="games/108-run-for-country/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=108-run-for-country">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="109 sky squeegee Lau kính nhà cao tầng">
+        <a class="cover-link" href="games/109-sky-squeegee/" aria-label="Chơi Lau kính nhà cao tầng"><img class="cover" src="previews/109-sky-squeegee.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Lau kính nhà cao tầng</h2>
+        <div class="links">
+          <a href="games/109-sky-squeegee/">Chơi</a>
+          <a class="sim" href="games/109-sky-squeegee/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=109-sky-squeegee">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="110 castle road Đường tới lâu đài">
+        <a class="cover-link" href="games/110-castle-road/" aria-label="Chơi Đường tới lâu đài"><img class="cover" src="previews/110-castle-road.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đường tới lâu đài</h2>
+        <div class="links">
+          <a href="games/110-castle-road/">Chơi</a>
+          <a class="sim" href="games/110-castle-road/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=110-castle-road">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="111 aquarium Bể cá">
+        <a class="cover-link" href="games/111-aquarium/" aria-label="Chơi Bể cá"><img class="cover" src="previews/111-aquarium.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bể cá</h2>
+        <div class="links">
+          <a href="games/111-aquarium/">Chơi</a>
+          <a class="sim" href="games/111-aquarium/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=111-aquarium">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="112 midnight delivery Giao hàng lúc nửa đêm">
+        <a class="cover-link" href="games/112-midnight-delivery/" aria-label="Chơi Giao hàng lúc nửa đêm"><img class="cover" src="previews/112-midnight-delivery.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Giao hàng lúc nửa đêm</h2>
+        <div class="links">
+          <a href="games/112-midnight-delivery/">Chơi</a>
+          <a class="sim" href="games/112-midnight-delivery/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=112-midnight-delivery">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="113 mystic tarot Bói bài Tarot">
+        <a class="cover-link" href="games/113-mystic-tarot/" aria-label="Chơi Bói bài Tarot"><img class="cover" src="previews/113-mystic-tarot.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Bói bài Tarot</h2>
+        <div class="links">
+          <a href="games/113-mystic-tarot/">Chơi</a>
+          <a class="sim" href="games/113-mystic-tarot/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=113-mystic-tarot">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="114 blade arena Đấu trường kiếm">
+        <a class="cover-link" href="games/114-blade-arena/" aria-label="Chơi Đấu trường kiếm"><img class="cover" src="previews/114-blade-arena.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đấu trường kiếm</h2>
+        <div class="links">
+          <a href="games/114-blade-arena/">Chơi</a>
+          <a class="sim" href="games/114-blade-arena/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=114-blade-arena">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="115 territory plus Mở rộng lãnh thổ">
+        <a class="cover-link" href="games/115-territory-plus/" aria-label="Chơi Mở rộng lãnh thổ"><img class="cover" src="previews/115-territory-plus.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Mở rộng lãnh thổ</h2>
+        <div class="links">
+          <a href="games/115-territory-plus/">Chơi</a>
+          <a class="sim" href="games/115-territory-plus/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=115-territory-plus">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="116 territory war Đại chiến lãnh thổ">
+        <a class="cover-link" href="games/116-territory-war/" aria-label="Chơi Đại chiến lãnh thổ"><img class="cover" src="previews/116-territory-war.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đại chiến lãnh thổ</h2>
+        <div class="links">
+          <a href="games/116-territory-war/">Chơi</a>
+          <a class="sim" href="games/116-territory-war/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=116-territory-war">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="117 egg smash Đập trứng">
+        <a class="cover-link" href="games/117-egg-smash/" aria-label="Chơi Đập trứng"><img class="cover" src="previews/117-egg-smash.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Đập trứng</h2>
+        <div class="links">
+          <a href="games/117-egg-smash/">Chơi</a>
+          <a class="sim" href="games/117-egg-smash/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=117-egg-smash">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="118 chicken cross Gà qua đường">
+        <a class="cover-link" href="games/118-chicken-cross/" aria-label="Chơi Gà qua đường"><img class="cover" src="previews/118-chicken-cross.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Gà qua đường</h2>
+        <div class="links">
+          <a href="games/118-chicken-cross/">Chơi</a>
+          <a class="sim" href="games/118-chicken-cross/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=118-chicken-cross">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="119 myas ice cream cart Xe kem của Mya">
+        <a class="cover-link" href="games/119-myas-ice-cream-cart/" aria-label="Chơi Xe kem của Mya"><img class="cover" src="previews/119-myas-ice-cream-cart.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Xe kem của Mya</h2>
+        <div class="links">
+          <a href="games/119-myas-ice-cream-cart/">Chơi</a>
+          <a class="sim" href="games/119-myas-ice-cream-cart/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=119-myas-ice-cream-cart">Mở TikTok LIVE</a>
+        </div>
+      </article>
+      <article class="card" data-name="120 myas driving school Trường lái xe của Mya">
+        <a class="cover-link" href="games/120-myas-driving-school/" aria-label="Chơi Trường lái xe của Mya"><img class="cover" src="previews/120-myas-driving-school.jpg" alt="" width="405" height="253" loading="lazy" decoding="async"></a>
+        <h2>Trường lái xe của Mya</h2>
+        <div class="links">
+          <a href="games/120-myas-driving-school/">Chơi</a>
+          <a class="sim" href="games/120-myas-driving-school/?sim=1">Mô phỏng</a>
+          <a class="live" href="phat-truc-tiep.html?tro=120-myas-driving-school">Mở TikTok LIVE</a>
+        </div>
+      </article>
+  </div>
+</main>
+<footer>
+  <a href="https://vozwiki.com/">Vozwiki.com</a>
+</footer>
+<script src="engine/live.js" defer></script>
+<script>
+  if (location.protocol !== 'file:') {
+    fetch('tai-du-an.zip', { method: 'HEAD' }).then(response => {
+      if (response.ok && response.headers.get('Content-Type') === 'application/zip') {
+        document.getElementById('project-download').hidden = false;
+      }
+    }).catch(() => {});
+  }
+  const query = document.getElementById('q');
+  const cards = [...document.querySelectorAll('.card')];
+  const counter = document.getElementById('count');
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').trim();
+  const names = cards.map(card => normalize(card.dataset.name));
+  query.addEventListener('input', () => {
+    const needle = normalize(query.value);
+    let visible = 0;
+    cards.forEach((card, index) => {
+      const match = names[index].includes(needle);
+      card.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
+    counter.textContent = visible ? 'Hiển thị ' + visible + ' / ' + cards.length + ' trò' : 'Không tìm thấy trò phù hợp.';
+  });
+</script>
+</body>
+</html>

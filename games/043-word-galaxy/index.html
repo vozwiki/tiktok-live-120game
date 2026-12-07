@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thiên hà chữ · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="wg-header">
+    <div id="wg-title">THIÊN HÀ CHỮ</div>
+    <div id="wg-hud">
+      <div class="wg-hud-box"><span class="wg-hud-k">⏱️ THỜI GIAN</span><span id="wg-timer" class="wg-hud-v">12s</span></div>
+      <div class="wg-hud-box"><span class="wg-hud-k">🗂️ CHỦ ĐỀ</span><span id="wg-category" class="wg-hud-v">—</span></div>
+      <div class="wg-hud-box"><span class="wg-hud-k">🔤 LỜI NÓI</span><span id="wg-wordnum" class="wg-hud-v">1/10</span></div>
+      <div class="wg-hud-box"><span class="wg-hud-k">📈 TIẾN BỘ</span><span id="wg-progress" class="wg-hud-v">0/3</span></div>
+    </div>
+    <div id="wg-status">💬 Nhớ đi từ ẩn trong trò chuyện!</div>
+  </div>
+  <div id="wg-scene">
+    <canvas id="wg-canvas" width="1032" height="1020"></canvas>
+    <div id="wg-stars"></div>
+    <div id="wg-planet">🪐</div>
+    <div id="wg-rocket">🚀</div>
+    <div id="wg-tiles"></div>
+    <div id="wg-callout">Tích và theo dõi những bức thư tiết lộ!</div>
+    <div id="wg-fx"></div>
+  </div>
+  <div id="wg-mid">
+    <div id="wg-top-title">🏆 5 ĐIỂM HÀNG ĐẦU</div>
+    <div id="wg-top"></div>
+    <div id="wg-feed"></div>
+  </div>
+  <div id="wg-bottom">
+    <div id="wg-cta">Hãy đoán từ bí mật dựa vào số chữ và những gợi ý đã mở.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

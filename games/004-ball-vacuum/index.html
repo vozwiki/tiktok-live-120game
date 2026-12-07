@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Máy hút bóng · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1080" height="1920"></canvas>
+  <div id="hud-top">
+    <div id="game-title">MÁY HÚT BÓNG</div>
+    <div id="balls-label">BALLS TRÁI</div>
+    <div id="balls-count">100</div>
+    <div id="balls-wrap"></div>
+    <div id="round-line">HIỆP 1 · Tin nhắn để thả banh!</div>
+    <div id="status-line">Không khí chạy…</div>
+  </div>
+  <div id="bottom-panel">
+    <div class="panel-col" id="feed-col">
+      <div class="panel-title">🔴 ĐƯỜNG TRUYỀN TRỰC TIẾP</div>
+      <div id="feed"></div>
+    </div>
+    <div class="panel-col" id="lb-col">
+      <div class="panel-title">🏆 NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div>
+      <div id="leaderboard"></div>
+    </div>
+  </div>
+  <div id="banner" class="hidden"></div>
+  <div id="win-screen" class="hidden">
+    <div class="win-inner">
+      <div class="win-title">&#127881; PHÒNG DỌN SẠCH!</div>
+      <div id="win-detail">0 quả bóng trái</div>
+      <div class="win-sub">A fresh, fuller phòng is coming…</div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

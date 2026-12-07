@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ao câu cá · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="fp-header">
+    <div id="fp-title">AO CÂU CÁ</div>
+    <div id="fp-subtitle">Hãy ngồi xuống chỗ ngồi · mỗi món quà bắt một con cá, xếp hạng theo kilos!</div>
+    <div id="fp-hud">
+      <div class="fp-hud-box"><span class="fp-hud-k">⏱️ HIỆP</span><span id="fp-timer" class="fp-hud-v">--</span></div>
+      <div class="fp-hud-box"><span class="fp-hud-k">⚖️ · TỔNG SỐ KG</span><span id="fp-kilos" class="fp-hud-v">0 kg</span></div>
+      <div class="fp-hud-box"><span class="fp-hud-k">👑 DẪN ĐẦU</span><span id="fp-leader" class="fp-hud-v">—</span></div>
+      <div class="fp-hud-box"><span class="fp-hud-k">🐋 BIGGEST CÂU</span><span id="fp-biggest" class="fp-hud-v">—</span></div>
+      <div class="fp-hud-box"><span class="fp-hud-k">🎣 TRONG SỐ ĐÃ TRỞ</span><span id="fp-seated" class="fp-hud-v">0</span></div>
+    </div>
+    <div id="fp-next">Bình luận <b>TÔI</b> hoặc <b>CÂU</b> để ngồi xuống vịnh!</div>
+  </div>
+  <div id="fp-scene">
+    <canvas id="fp-canvas" width="1032" height="1000"></canvas>
+    <div id="fp-moment">🌊 Mặt ao đang yên. Bình luận TÔI hoặc CÂU để lấy cần!</div>
+    <div id="fp-legacy">
+      <div id="fp-village">🏡 🌳 🏠 🌲 🏡</div>
+      <div id="fp-pond"><div id="fp-ripples"></div><div id="fp-reels"></div></div>
+      <div id="fp-dock"></div>
+      <div id="fp-waiting"></div>
+    </div>
+    <div id="fp-ceremony" class="hidden">
+      <div id="fp-ceremony-card">
+        <div id="fp-ceremony-emoji">🏆🎣🐋</div>
+        <div id="fp-ceremony-title">TRÒ VỀ!</div>
+        <div id="fp-ceremony-sub"></div>
+        <div id="fp-ceremony-stand"></div>
+      </div>
+    </div>
+    <div id="fp-fx"></div>
+  </div>
+  <div id="fp-mid">
+    <div id="fp-lastcatch">🐟 Không bắt được nữa · gửi quà và quay một trong!</div>
+    <div class="fp-cols">
+      <div class="fp-col"><div class="fp-col-title">⚖️ · BẢNG XẾP HẠNG CÂN</div><div id="fp-leaderboard"></div></div>
+      <div class="fp-col"><div class="fp-col-title">🌊 CHĂN NUÔI HỒ</div><div id="fp-feed"></div></div>
+    </div>
+  </div>
+  <div id="fp-bottom">
+    <div id="fp-cta">💬 Bình luận <b>TÔI</b> / <b>CÂU</b> = Chỗ đậu và gậy · 🎁 Nhỏ = 0. 5–2 kg cá · 🎁 Vừa = 3–15 kg · 🎁 Lớn = 20–100 kg, có thể là một harpRK cá voi · ❤️ _Những trái tim = Nuốt thức ăn + tín dụng mồi · 🔁 Chia sẻ / _ Theo sau = giải phóng ít bắt</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

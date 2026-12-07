@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dựng chùa · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pb-header">
+    <div id="pb-title">DỰNG CHÙA</div>
+    <div id="pb-subtitle">Ba đội VÀNG KIM, ĐỎ và XANH LÁ cùng dựng chùa vàng. 🙏</div>
+    <div id="pb-hud">
+      <div class="pb-hud-box"><span class="pb-hud-k">🏗️ XÂY DỰNG</span><span id="pb-percent" class="pb-hud-v">0%</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">🎉 GIAI ĐOẠN</span><span id="pb-phase" class="pb-hud-v">Các đội hình</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">👷 CÁC NHÀ XÂY DỰNG</span><span id="pb-builders" class="pb-hud-v">0</span></div>
+      <div class="pb-hud-box"><span class="pb-hud-k">🛕 CHEDIS ĐÃ HOÀN THÀNH</span><span id="pb-done" class="pb-hud-v">0</span></div>
+    </div>
+    <div id="pb-build-bar"><span id="pb-build-fill">✨</span></div>
+    <div id="pb-next">VÀNG KIM, ĐỎ hoặc XANH LÁ để gia nhập một nhóm · hoặc สาธุ để giúp đỡ tất cả mọi người</div>
+  </div>
+  <div id="pb-scene">
+    <canvas id="pb-canvas" width="1032" height="900"></canvas>
+    <div id="pb-moment">🙏 Địa điểm được ban phước · chọn một đội và đặt gạch đầu tiên!</div>
+    <div id="pb-celebration" class="hidden">
+      <div id="pb-celeb-card">
+        <div id="pb-celeb-emoji">🎆🛕🎆</div>
+        <div id="pb-celeb-title">SĀ BUSINESS! CHEDI ĐÃ HOÀN THÀNH!</div>
+        <div id="pb-celeb-sub"></div>
+      </div>
+    </div>
+    <div id="pb-fx"></div>
+    <div id="pb-legacy">
+      <div id="pb-flags"></div><div id="pb-temples"></div>
+      <div id="pb-chedi"></div><div id="pb-builders-row"></div>
+    </div>
+  </div>
+  <div id="pb-mid">
+    <div id="pb-teams"></div>
+    <div class="pb-cols">
+      <div class="pb-col">
+        <div class="pb-col-title">🏆 CÁC NHÀ XÂY DỰNG HÀNG ĐẦU</div>
+        <div id="pb-leaderboard"></div>
+      </div>
+      <div class="pb-col">
+        <div class="pb-col-title">🙏 ĐÁNH GIÁ TRANG WEB</div>
+        <div id="pb-feed"></div>
+      </div>
+    </div>
+  </div>
+  <div id="pb-bottom">
+    <div id="pb-cta">Chọn đội vàng, đỏ hoặc xanh để góp gạch dựng chùa.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

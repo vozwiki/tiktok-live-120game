@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tàu tốc hành tận thế · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="de-header">
+    <div id="de-title">TÀU TỐC HÀNH TẬN THẾ</div>
+    <div id="de-subtitle">Người bảo vệ chống lại kẻ phá hoại · đưa tàu đến 100 km trước khi nó đông lạnh!</div>
+    <div id="de-hud">
+      <div class="de-hud-box"><span class="de-hud-k">🛤️ KHOẢNG CÁCH</span><span id="de-distance" class="de-hud-v">0 km</span></div>
+      <div class="de-hud-box"><span class="de-hud-k">🔧 ĐIỀU KIỆN</span><span id="de-condition" class="de-hud-v">100%</span></div>
+      <div class="de-hud-box"><span class="de-hud-k">💨 TỐC ĐỘ</span><span id="de-speed" class="de-hud-v">0</span></div>
+      <div class="de-hud-box"><span class="de-hud-k">⏱️ · GIAI ĐOẠN</span><span id="de-phase" class="de-hud-v">Nhập tàu</span></div>
+    </div>
+    <div id="de-bars"></div>
+    <div id="de-next">Bình luận BẢO VỆ hoặc PHÁ HOẠI để chọn một bên!</div>
+  </div>
+  <div id="de-scene">
+    <canvas id="de-canvas" width="1032" height="880"></canvas>
+    <div id="de-moment">🚉 Những người không làm việc nhanh tại ga · bình luận BẢO VỆ hoặc PHÁ HOẠI!</div>
+    <div id="de-crisis" class="hidden">
+      <div id="de-crisis-title">⚠️ · KHỦNG HOẢNG</div>
+      <div id="de-crisis-options"></div>
+      <div id="de-crisis-tally"></div>
+    </div>
+    <div id="de-flash" class="hidden"></div>
+    <div id="de-results" class="hidden">
+      <div id="de-results-card">
+        <div id="de-results-emoji">🏁</div>
+        <div id="de-results-title">ĐẾN RỒI!</div>
+        <div id="de-results-sub"></div>
+      </div>
+    </div>
+    <div id="de-fx"></div>
+    <div id="de-ice" class="hidden"></div>
+    <div id="de-legacy">
+      <div id="de-sky">🌕 ✨ ❄️ ✨ ❄️ ✨ 🏔️</div>
+      <div id="de-train-wrap">
+        <div id="de-train">🚂<span class="de-car">🚃</span><span class="de-car">🚃</span><span class="de-car">🚃</span></div>
+        <div id="de-track">🛤️━━━━━━━━━━━━━━━━━━━━━━━━━━━━🛤️</div>
+        <div id="de-snow">❄️ 🌨️ ❄️ 🌨️ ❄️ 🌨️ ❄️ 🌨️ ❄️</div>
+      </div>
+    </div>
+  </div>
+  <div id="de-mid">
+    <div id="de-sides"></div>
+    <div class="de-cols">
+      <div class="de-col">
+        <div class="de-col-title">🏆 ĐỘI NGŨ CAO NHẤT</div>
+        <div id="de-leaderboard"></div>
+      </div>
+      <div class="de-col">
+        <div class="de-col-title">📣 CHẤP DẪN DẪN</div>
+        <div id="de-feed"></div>
+      </div>
+    </div>
+  </div>
+  <div id="de-bottom">
+    <div id="de-cta">Giúp đoàn tàu vượt qua đêm băng giá và đi đủ một trăm cây số.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

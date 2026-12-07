@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Máy cắt cỏ dại · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gt-canvas" width="1080" height="1920"></canvas>
+  <div id="gt-top">
+    <div id="gt-title">MÁY CẮT CỎ DẠI</div>
+    <div id="gt-counter">1,000,000 trái</div>
+    <div id="gt-bar"></div>
+    <div id="gt-rate">✂️ · cắt 250 / giây</div>
+  </div>
+  <div id="gt-machines"></div>
+  <div id="gt-bottom">
+    <div id="gt-feed"></div>
+    <div id="gt-cta">💬 Bình luận để cắm cờ. Thả tim để cắt nhanh hơn. Tặng quà để gọi máy cắt cỏ và máy kéo.</div>
+  </div>
+  <div id="gt-overlay" class="hidden">
+    <div id="gt-overlay-card">
+      <div id="gt-overlay-emoji">🏆</div>
+      <div id="gt-overlay-title">MEADOW ĐƯỢC GIẢI PHÓNG!</div>
+      <div id="gt-overlay-sub"></div>
+      <div id="gt-overlay-top"></div>
+      <div id="gt-overlay-note"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

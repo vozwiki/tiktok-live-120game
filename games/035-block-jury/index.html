@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bồi thẩm đoàn khối vuông · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bj-header">
+    <div id="bj-title">BỒI THẨM ĐOÀN KHỐI VUÔNG</div>
+    <div id="bj-subtitle">Chuyện nói là bồi thẩm đoàn đánh giá họ, đấu hai người, vương miện một!</div>
+    <div id="bj-hud">
+      <div id="bj-phase"><span id="bj-phase-label">GIAI ĐOẠN</span><span id="bj-phase-name">PHÒNG CHỜ</span></div>
+      <div id="bj-timer"><span id="bj-timer-label">⏱ THỜI GIAN</span><span id="bj-countdown">0:08</span></div>
+      <div id="bj-champ"><span id="bj-champ-label">👑 NHÀ VÔ ĐỊCH ĐANG CẦM QUYỀN</span><span id="bj-champ-name">· chưa có ·</span></div>
+    </div>
+  </div>
+  <div id="bj-canvas-wrap">
+    <canvas id="bj-canvas" width="1020" height="940"></canvas>
+    <div id="bj-gavel" class="hidden">
+      <div id="bj-gavel-emoji">🔨</div>
+      <div id="bj-gavel-text"></div>
+    </div>
+    <div id="bj-crown-overlay" class="hidden">
+      <div id="bj-crown-card">
+        <div id="bj-crown-emoji">👑</div>
+        <div id="bj-crown-title">- THẰNG VÔ ĐỊCH!</div>
+        <div id="bj-crown-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="bj-duel" class="hidden">
+    <div id="bj-duel-cards">
+      <div class="bj-duelist" id="bj-duelist-a">
+        <div class="bj-duel-letter">A</div>
+        <div class="bj-duel-avatar"></div>
+        <div class="bj-duel-name">—</div>
+        <div class="bj-duel-avg">Trung bình —</div>
+        <div class="bj-duel-votes">0 phiếu</div>
+      </div>
+      <div id="bj-vs">VS</div>
+      <div class="bj-duelist" id="bj-duelist-b">
+        <div class="bj-duel-letter">B</div>
+        <div class="bj-duel-avatar"></div>
+        <div class="bj-duel-name">—</div>
+        <div class="bj-duel-avg">Trung bình —</div>
+        <div class="bj-duel-votes">0 phiếu</div>
+      </div>
+    </div>
+    <div id="bj-votebar"><span id="bj-vote-a"></span><span id="bj-vote-b"></span></div>
+    <div id="bj-vote-pct"><span id="bj-pct-a">A 0%</span><span id="bj-duel-note">💬 Nhận xét A hoặc B để bỏ phiếu!</span><span id="bj-pct-b">B 0%</span></div>
+  </div>
+  <div id="bj-status">💬 Nhập TÔI hoặc THAM GIA để nhập · tỷ lệ trò chuyện mỗi người tham gia 1 · 10!</div>
+  <div id="bj-mid">
+    <div id="bj-left">
+      <div id="bj-bracket" class="bj-panel">
+        <div class="bj-panel-title">🏆 TƠ ĐỆM</div>
+        <div id="bj-bracket-tree"></div>
+      </div>
+      <div id="bj-stand" class="bj-panel">
+        <div class="bj-panel-title">🎤 TRÊN TRẠM CHỨNG KIẾN</div>
+        <div id="bj-stand-avatar"></div>
+        <div id="bj-stand-line"><span id="bj-stand-name">Chờ đợi các thí sinh…</span><span id="bj-stand-avg">—</span></div>
+        <div id="bj-stand-sub"><span id="bj-stand-count">0 xếp hạng</span><span id="bj-stand-cheer">👏 Tâm hồn: 0</span></div>
+        <div id="bj-stand-bars"></div>
+      </div>
+    </div>
+    <div id="bj-right">
+      <div id="bj-top-title">⭐ XẾP HẠNG CAO NHẤT</div>
+      <div id="bj-top"></div>
+      <div id="bj-feed-title">⚖️ · QUYỀN CUNG CẤP CHO TÒA ÁN</div>
+      <div id="bj-feed"></div>
+    </div>
+  </div>
+  <div id="bj-bottom">
+    <div id="bj-cta">Gõ tham gia để lên sân khấu. Khán giả chấm điểm từ một đến mười.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

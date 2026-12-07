@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chinh phục thế giới · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="wc-header">
+    <div id="wc-title">CHINH PHỤC THẾ GIỚI</div>
+    <div id="wc-subtitle">Hãy đánh dấu đất nước của bạn để chinh phục · hoặc TÔI cho một đội quân độc lập!</div>
+    <div id="wc-hud">
+      <div class="wc-hud-box"><span class="wc-hud-k">🎭 GIAI ĐOẠN</span><span id="wc-phase" class="wc-hud-v">CHIẾN TRANH</span></div>
+      <div class="wc-hud-box"><span class="wc-hud-k">⏱️ · PHIÊN</span><span id="wc-timer" class="wc-hud-v">--</span></div>
+      <div class="wc-hud-box"><span class="wc-hud-k">🗺️ BẢN ĐỒ</span><span id="wc-map" class="wc-hud-v">1</span></div>
+      <div class="wc-hud-box"><span class="wc-hud-k">⚔️ · QUÂN ĐỘI</span><span id="wc-armies" class="wc-hud-v">0</span></div>
+      <div class="wc-hud-box"><span class="wc-hud-k">👑 NHÀ CAI TRỊ</span><span id="wc-ruler" class="wc-hud-v">—</span></div>
+    </div>
+    <div id="wc-progress"></div>
+  </div>
+  <div id="wc-scene">
+    <div id="wc-banner" class="war">⚔️ · GÕ ĐẤT NƯỚC CỦA BẠN ĐỂ HẠ CÁNH QUÂN ĐỘI CỦA BẠN!</div>
+    <canvas id="wc-canvas" width="1032" height="945"></canvas>
+    <div id="wc-legacy"><div id="wc-map-grid"></div></div>
+    <div id="wc-dice" class="hidden">
+      <div id="wc-dice-title">🎲 TRẬN ĐẤU ĐÁ</div>
+      <div id="wc-dice-vs"></div>
+      <div id="wc-dice-row">
+        <div class="wc-dice-side"><div id="wc-dice-atk-name" class="wc-dice-name">Thợ tấn công</div><div id="wc-dice-atk" class="wc-dice-faces">⚀⚀⚀</div><div id="wc-dice-atk-total" class="wc-dice-total">?</div></div>
+        <div id="wc-dice-mid">VS</div>
+        <div class="wc-dice-side"><div id="wc-dice-def-name" class="wc-dice-name">Đội bảo vệ</div><div id="wc-dice-def" class="wc-dice-faces">⚀⚀⚀</div><div id="wc-dice-def-total" class="wc-dice-total">?</div></div>
+      </div>
+      <div id="wc-dice-result"></div>
+    </div>
+    <div id="wc-moment">🌍 Nhập đất nước của bạn (ví dụ: Canada) hoặc TÔI và quân đội của bạn hạ cánh trên bản đồ!</div>
+    <div id="wc-ceremony" class="hidden">
+     <div id="wc-ceremony-card">
+      <div id="wc-ceremony-emoji">👑🌍🎉</div>
+      <div id="wc-ceremony-title">NGƯỜI CAI TRỊ THẾ GIỚI!</div>
+      <div id="wc-ceremony-face"></div>
+      <div id="wc-ceremony-sub"></div>
+      <div id="wc-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="wc-fx"></div>
+  </div>
+  <div id="wc-mid">
+    <div id="wc-last">🎲 Không có trận chiến nào nữa · hạ cánh quân đội của bạn, sau đó bình luận để tiến hành vào một hàng xóm!</div>
+    <div class="wc-cols">
+      <div class="wc-col"><div class="wc-col-title">🗺️ LÃNH THỔ ĐƯỢC GIỮ</div><div id="wc-leaderboard"></div></div>
+      <div class="wc-col"><div class="wc-col-title">⚔️ · LƯỢNG THỨC ĂN CHIẾN TRANH</div><div id="wc-feed"></div></div>
+    </div>
+  </div>
+  <div id="wc-bottom">
+    <div id="wc-cta">Chọn quốc gia để đổ quân lên bản đồ và chiếm vùng lân cận.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

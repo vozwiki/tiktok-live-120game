@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bức tường sắc màu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="pw-header">
+    <div id="pw-title">BỨC TƯỜNG SẮC MÀU</div>
+    <div id="pw-subtitle">Gửi quà để họa sĩ phun tên bạn lên tường. Quà càng lớn thì nét vẽ càng nổi bật!</div>
+    <div id="pw-hud">
+      <div class="pw-hud-box"><span class="pw-hud-k">🖌️ ĐÃ VẼ</span><span id="pw-painted" class="pw-hud-v">0</span></div>
+      <div class="pw-hud-box"><span class="pw-hud-k">🧱 BỨC TƯỜNG</span><span id="pw-wall-num" class="pw-hud-v">#1</span></div>
+      <div class="pw-hud-box"><span class="pw-hud-k">⏳ · XẾP HÀNG</span><span id="pw-queue-count" class="pw-hud-v">0</span></div>
+      <div class="pw-hud-box"><span class="pw-hud-k">👑 NGƯỜI TẶNG HÀNG ĐẦU</span><span id="pw-top" class="pw-hud-v pw-small">—</span></div>
+    </div>
+    <div id="pw-progress"></div>
+  </div>
+
+  <div id="pw-scene">
+    <canvas id="pw-canvas" width="1032" height="1008"></canvas>
+    <div id="pw-legacy" aria-hidden="true">
+      <div id="pw-skyline">🌆 🏙️ 🌆</div>
+      <div id="pw-wall">
+        <div id="pw-pieces"></div>
+        <div id="pw-doodles"><span>✦ · doodle nhà</span><span>♡ nhóm đường phố</span><span>★ Đám đông</span></div>
+        <div id="pw-splatters"></div>
+      </div>
+      <div id="pw-artist"><div id="pw-artist-emoji">🧑‍🎨</div><div id="pw-spray">💨</div><div id="pw-scaffold">🪜</div></div>
+      <div id="pw-cans"></div>
+      <div id="pw-fx"></div>
+    </div>
+    <div id="pw-current">🎨 Nghệ sĩ đang làm nóng các hộp…</div>
+    <div id="pw-showcase" class="hidden">
+      <div id="pw-show-card">
+        <div id="pw-show-emoji">📸✨</div>
+        <div id="pw-show-title">BỨC TƯỜNG HOÀN THÀNH!</div>
+        <div id="pw-show-sub"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pw-mid">
+    <div id="pw-left">
+      <div class="pw-panel-title">⏳ · CHỜ ĐƯỢC SƠN <span class="pw-dim">(các món quà nhảy hàng!)</span></div>
+      <div id="pw-queue-list">Không ai chờ đợi để lên hàng!</div>
+      <div class="pw-panel-title">🏆 ĐÁNH GIÁ TƯỜNG NÀY</div>
+      <div id="pw-leaderboard"></div>
+    </div>
+    <div id="pw-right">
+      <div class="pw-panel-title">🧱 ĐỒ ĂN TƯỜNG</div>
+      <div id="pw-feed"></div>
+      <div class="pw-legend">
+        <div class="pw-legend-row"><span>🎁 Quà nhỏ</span><span>thẻ nhanh</span></div>
+        <div class="pw-legend-row"><span>🎁 Quà vừa</span><span>Bảng thư</span></div>
+        <div class="pw-legend-row"><span>🎁 Quà lớn</span><span>vàng 3D + nhãn dán</span></div>
+        <div class="pw-legend-row"><span>🎁 2,000+</span><span>Đèn màu và hình dán</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pw-bottom">
+    <div id="pw-cta">Đưa màu và chân dung của bạn lên bức tường thành phố.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

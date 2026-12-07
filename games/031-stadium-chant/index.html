@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hò reo sân vận động · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sc-header">
+    <div id="sc-title">HÒ REO SÂN VẬN ĐỘNG</div>
+    <div id="sc-subtitle">Hai vị trí đứng, một trận đấu hát, hãy làm cho phía của bạn tiếng lớn nhất!</div>
+    <div id="sc-scoreboard">
+      <div class="sc-team-box" id="sc-box-a">
+        <span class="sc-team-name" id="sc-name-a">ĐỎ</span>
+        <span class="sc-team-fans" id="sc-fans-a">0 máy bay sạc</span>
+        <span class="sc-round-wins" id="sc-wins-a">●●</span>
+      </div>
+      <div id="sc-timer-box">
+        <span id="sc-phase">PHÒNG CHỜ</span>
+        <span id="sc-timer">0:20</span>
+        <span id="sc-round">HIỆP 1</span>
+      </div>
+      <div class="sc-team-box" id="sc-box-b">
+        <span class="sc-team-name" id="sc-name-b">XANH</span>
+        <span class="sc-team-fans" id="sc-fans-b">0 máy bay sạc</span>
+        <span class="sc-round-wins" id="sc-wins-b">●●</span>
+      </div>
+    </div>
+    <div id="sc-meters">
+      <div class="sc-meter" id="sc-meter-a-wrap">
+        <div class="sc-meter-label"><span id="sc-meter-a-label">ĐỎ CHANT</span><span id="sc-meter-a-val">0</span></div>
+        <div class="sc-meter-track"><span class="sc-meter-fill" id="sc-meter-a-fill"></span></div>
+      </div>
+      <div id="sc-vs">VS</div>
+      <div class="sc-meter" id="sc-meter-b-wrap">
+        <div class="sc-meter-label"><span id="sc-meter-b-label">KHÁN ĐÀI XANH LAM</span><span id="sc-meter-b-val">0</span></div>
+        <div class="sc-meter-track"><span class="sc-meter-fill" id="sc-meter-b-fill"></span></div>
+      </div>
+    </div>
+  </div>
+  <div id="sc-canvas-wrap">
+    <canvas id="sc-canvas" width="1080" height="960"></canvas>
+    <div id="sc-tifo" class="hidden">
+      <div id="sc-tifo-card">
+        <div id="sc-tifo-emoji">🚩</div>
+        <div id="sc-tifo-title">CỜ CỔ VŨ!</div>
+        <div id="sc-tifo-sub"></div>
+      </div>
+    </div>
+    <div id="sc-result-overlay" class="hidden">
+      <div id="sc-result-card">
+        <div id="sc-result-emoji">🏆</div>
+        <div id="sc-result-title"></div>
+        <div id="sc-result-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="sc-mid">
+    <div id="sc-status">💬 Bình luận ĐỎ hoặc XANH LAM để chọn khán đài. Bình luận khác sẽ vào bên ít người hơn.</div>
+    <div id="sc-loud-title">🔊 NHỮNG NGƯỜI HÂM MỘ LỚN NHẤT</div>
+    <div id="sc-loud"></div>
+    <div id="sc-feed"></div>
+  </div>
+  <div id="sc-bottom">
+    <div id="sc-cta">💬 ĐỎ / XANH LAM = tham gia a stand · ❤️ Trái tim = tiếng hát lớn hơn (bị bao vây mỗi giây) · 🎁 Món quà = cờ vẫy / pháo / tifo · 🔁 Chia sẻ + 3 · ➕ Đang theo + 5 · Thắng trước 2 hiệp là trận đấu</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* Sky Pilot — split sky/cabin view, hull + distance bars, seat grid */
+#stage { background: linear-gradient(180deg, #082f49 0%, #075985 40%, #0c4a6e 100%); display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#sp-header { padding: 14px 30px 2px; text-align: center; z-index: 2; }
+#sp-title { font-size: 58px; font-weight: 900; letter-spacing: 2px; color: #e0f2fe; text-shadow: 0 0 18px #38bdf8, 0 3px 0 rgba(0,0,0,.35); }
+#sp-subtitle { font-size: 27px; font-weight: 700; color: #bae6fd; }
+#sp-hud { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+.sp-hud-box { background: rgba(0,0,0,.42); border-radius: 18px; padding: 7px 12px; display: flex; flex-direction: column; align-items: center; min-width: 200px; }
+.sp-hud-k { font-size: 18px; font-weight: 800; letter-spacing: 1px; color: #7dd3fc; }
+.sp-hud-v { font-size: 30px; font-weight: 900; color: #fff; line-height: 1.15; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sp-bars { display: flex; gap: 22px; margin: 2px 40px 0; }
+#sp-hull-bar, #sp-dist-bar { flex: 1; }
+#sp-bars .tl-bar-label { font-size: 23px; text-align: left; }
+#sp-bars .tl-bar-track { height: 24px; }
+#sp-bars .tl-bar-value { font-size: 23px; text-align: right; margin-top: 2px; }
+#sp-hull-bar .tl-bar-label, #sp-hull-bar .tl-bar-value { color: #fecaca; }
+#sp-hull-bar .tl-bar-fill { background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e); }
+#sp-dist-bar .tl-bar-label, #sp-dist-bar .tl-bar-value { color: #bbf7d0; }
+#sp-dist-bar .tl-bar-fill { background: linear-gradient(90deg, #38bdf8, #34d399); }
+#sp-gauges { display: flex; justify-content: center; gap: 14px; margin-top: 4px; }
+#sp-gauges span { background: rgba(0,0,0,.45); border: 2px solid rgba(125,211,252,.6); border-radius: 999px; padding: 5px 18px; font-size: 24px; font-weight: 900; color: #e0f2fe; font-variant-numeric: tabular-nums; }
+#sp-scene { flex: 1; position: relative; margin: 8px 24px 0; border-radius: 24px; overflow: hidden; border: 3px solid rgba(255,255,255,.6); box-shadow: 0 12px 40px rgba(0,0,0,.4); display: flex; flex-direction: column; }
+#sp-banner { text-align: center; font-size: 33px; font-weight: 900; padding: 12px 10px; color: #fff; letter-spacing: 1px; z-index: 6; }
+#sp-banner.boarding { background: rgba(3,105,161,.95); }
+#sp-banner.flying { background: rgba(21,101,52,.95); }
+#sp-banner.danger { background: rgba(185,28,28,.96); animation: sp-flash .5s ease-in-out infinite alternate; }
+#sp-banner.done { background: rgba(120,53,15,.96); }
+@keyframes sp-flash { from { filter: brightness(1); } to { filter: brightness(1.4); } }
+#sp-sky { flex: 1.25; position: relative; background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 55%, #e0f2fe 88%, #fef9c3 100%); overflow: hidden; }
+#sp-sky.shake { animation: sp-shake .45s ease-in-out; }
+@keyframes sp-shake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-12px,6px); } 40% { transform: translate(10px,-8px); } 60% { transform: translate(-8px,-5px); } 80% { transform: translate(7px,5px); } }
+.sp-cloud { position: absolute; font-size: 84px; opacity: .9; animation: sp-drift 9s linear infinite alternate; }
+@keyframes sp-drift { from { transform: translateX(-26px); } to { transform: translateX(46px); } }
+#sp-plane { position: absolute; left: 8%; bottom: 34%; font-size: 150px; line-height: 1; filter: drop-shadow(0 14px 16px rgba(0,0,0,.4)); transition: left .5s linear, bottom .5s linear, transform .5s ease; z-index: 3; }
+#sp-runway { position: absolute; left: 0; right: 0; bottom: 54px; text-align: center; font-size: 34px; font-weight: 900; color: #44403c; background: linear-gradient(180deg, #d6d3d1, #a8a29e); border-top: 5px solid #fff; padding: 8px 0; letter-spacing: 2px; }
+#sp-toast { position: absolute; left: 50%; transform: translateX(-50%); top: 18px; z-index: 6; font-size: 31px; font-weight: 900; color: #fff; background: rgba(8,47,73,.92); border: 3px solid #fde047; border-radius: 999px; padding: 9px 30px; white-space: nowrap; }
+#sp-toast.hidden { display: none; }
+#sp-moment { position: absolute; left: 16px; right: 16px; bottom: 6px; z-index: 6; font-size: 27px; font-weight: 900; color: #082f49; text-align: center; min-height: 40px; display: flex; align-items: center; justify-content: center; line-height: 1.25; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+#sp-cabin { background: linear-gradient(180deg, #1e3a5f, #172554); padding: 10px 22px 14px; border-top: 4px solid rgba(255,255,255,.35); }
+#sp-cabin-title { font-size: 26px; font-weight: 900; color: #bae6fd; margin-bottom: 8px; }
+#sp-standby { color: #fde68a; font-size: 23px; }
+#sp-seats { display: grid; grid-template-columns: repeat(8, 1fr); gap: 9px; }
+.sp-seat { background: rgba(255,255,255,.1); border: 3px solid rgba(125,211,252,.45); border-radius: 16px; padding: 7px 2px 5px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 96px; }
+.sp-seat.filled { background: rgba(14,116,144,.55); border-color: #38bdf8; }
+.sp-seat .sp-seat-emoji { font-size: 30px; line-height: 1; }
+.sp-seat .sp-seat-name { font-size: 19px; font-weight: 800; color: #fff; max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-seat.empty .sp-seat-name { color: rgba(255,255,255,.45); }
+#sp-ceremony { position: absolute; inset: 0; background: rgba(8,47,73,.8); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; text-align: center; padding: 0 50px; }
+#sp-ceremony.hidden { display: none; }
+#sp-ceremony-emoji { font-size: 88px; }
+#sp-ceremony-title { font-size: 56px; font-weight: 900; color: #fde68a; line-height: 1.15; text-shadow: 0 0 26px #f59e0b; }
+#sp-ceremony-sub { font-size: 31px; color: #fff; margin-top: 12px; line-height: 1.5; }
+#sp-ceremony-stand { display: flex; gap: 16px; align-items: flex-end; margin-top: 22px; }
+.sp-stand { background: rgba(0,0,0,.5); border: 3px solid #38bdf8; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #fff; font-weight: 900; }
+.sp-stand .sp-stand-medal { font-size: 44px; }
+.sp-stand .sp-stand-name { font-size: 26px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-stand .sp-stand-kg { font-size: 21px; color: #bae6fd; }
+.sp-stand.first { padding-bottom: 32px; border-color: #fde68a; box-shadow: 0 0 30px rgba(253,230,138,.8); }
+#sp-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 9; }
+.sp-burst { position: absolute; animation: sp-burst 1.5s ease-out forwards; }
+@keyframes sp-burst { 0% { transform: scale(.4); opacity: 0; } 25% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1.6) translateY(-40px); opacity: 0; } }
+#sp-mid { padding: 12px 30px 0; }
+#sp-last { font-size: 29px; font-weight: 900; text-align: center; background: rgba(0,0,0,.45); border: 3px solid #38bdf8; border-radius: 18px; padding: 13px 16px; color: #e0f2fe; min-height: 76px; display: flex; align-items: center; justify-content: center; gap: 12px; line-height: 1.3; }
+.sp-cols { display: flex; gap: 18px; margin-top: 10px; }
+.sp-col { flex: 1; min-width: 0; }
+.sp-col-title { font-size: 25px; font-weight: 900; color: #fff; margin-bottom: 6px; text-shadow: 0 2px 4px rgba(0,0,0,.4); }
+#sp-repairers .tl-lb-row, #sp-damagers .tl-lb-row { font-size: 23px; }
+#sp-feed .tl-feed-row { font-size: 22px; background: rgba(0,0,0,.4); margin-top: 7px; }
+#sp-bottom { padding: 10px 30px 24px; }
+#sp-cta { font-size: 23px; font-weight: 800; text-align: center; background: rgba(0,0,0,.45); border-radius: 16px; padding: 13px 12px; color: #fff; line-height: 1.4; }
+
+/* --- canvas scene (graphics redo) --- */
+#sp-scene { flex: 0 0 auto; line-height: 0; background: #7dd3fc; }
+#sp-canvas { width: 1032px; height: 960px; display: block; }
+#sp-sky, #sp-cabin { display: none; }
+#sp-banner { position: absolute; top: 0; left: 0; right: 0; line-height: 1.25; font-size: 34px; padding: 11px 10px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+#sp-toast { top: 76px; line-height: 1.3; }
+#sp-moment { bottom: 10px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 960px; min-height: 0; font-size: 23px; line-height: 1.25; color: #fff; background: rgba(8,47,73,.88); border: 2px solid rgba(125,211,252,.85); border-radius: 999px; padding: 7px 22px; box-shadow: 0 6px 24px rgba(0,0,0,.45); text-shadow: none; }
+#sp-ceremony { background: radial-gradient(ellipse at 50% 42%, rgba(8,47,73,.14), rgba(8,47,73,.62) 78%); line-height: 1.3; }
+.sp-stand { background: rgba(8,47,73,.78); }
+
+/* ===== PASS 2: hero UI, prompt, callouts, combo, recap, compact feed ===== */
+.p2-fx{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.p2-hero{position:absolute;top:70px;left:50%;transform:translateX(-50%);z-index:32;display:flex;align-items:center;gap:12px;max-width:94%;padding:4px 22px 6px 8px;border-radius:999px;background:var(--p2bg);border:3px solid var(--p2a);box-shadow:0 14px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);color:#fff;pointer-events:none;white-space:nowrap}
+.p2-face{width:68px;height:68px;flex:0 0 auto}
+.p2-kicker{font-size:17px;font-weight:900;letter-spacing:3px;color:var(--p2b);line-height:1}
+.p2-big{font-size:44px;font-weight:900;line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.p2-sub{font-size:21px;font-weight:800;opacity:.92;line-height:1.1}
+.p2-delta{font-size:30px;font-weight:900;color:var(--p2b);text-align:center}.p2-delta:empty{display:none}
+.p2-hero.p2-pop{animation:p2pop .45s cubic-bezier(.2,1.8,.4,1)}
+.p2-hero.p2-flip{animation:p2flip .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes p2pop{0%{transform:translateX(-50%) scale(.92,1.06)}45%{transform:translateX(-50%) scale(1.06,.94)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes p2flip{0%{transform:translateX(-50%) rotateX(0)}45%{transform:translateX(-50%) rotateX(88deg) scale(1.05)}100%{transform:translateX(-50%) rotateX(0)}}
+.p2-callout{position:absolute;top:164px;left:50%;transform:translate(-50%,-26px) scale(.9);z-index:33;padding:12px 34px;border-radius:18px;background:linear-gradient(90deg,var(--p2a),var(--p2b));color:#111827;font-size:34px;font-weight:900;letter-spacing:1px;box-shadow:0 16px 42px rgba(0,0,0,.55);opacity:0;pointer-events:none;white-space:nowrap;max-width:96%}
+.p2-callout.p2-show{opacity:1;transform:translate(-50%,0) scale(1);transition:transform .28s cubic-bezier(.2,1.7,.4,1),opacity .2s}
+.p2-prompt{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:32;padding:11px 30px;border-radius:999px;background:rgba(8,10,24,.88);border:3px solid var(--p2a);color:#fff;font-size:30px;font-weight:900;letter-spacing:.4px;box-shadow:0 12px 34px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap;max-width:97%;animation:p2pulse 1.8s ease-in-out infinite}
+.p2-prompt b{color:var(--p2b)}
+.p2-prompt.p2-attract{font-size:36px;padding:16px 38px;background:var(--p2bg)}
+@keyframes p2pulse{0%,100%{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 7px rgba(255,255,255,.14)}}
+.p2-combo{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);z-index:32;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+.p2-combo.p2-on{opacity:1}
+.p2-combo-label{font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 22px var(--p2a)}
+.p2-combo-track{width:340px;height:14px;margin:4px auto 0;border-radius:7px;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.5);overflow:hidden}
+.p2-combo-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--p2a),var(--p2b));border-radius:7px}
+.p2-recap{position:absolute;bottom:212px;left:50%;transform:translateX(-50%);z-index:33;padding:12px 32px;border-radius:20px;background:var(--p2bg);border:3px solid var(--p2b);color:#fff;font-size:29px;font-weight:900;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap;max-width:97%}
+.p2-mute{position:absolute;bottom:86px;right:14px;z-index:34;width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.65);background:rgba(8,10,24,.78);color:#fff;font-size:26px;cursor:pointer}
+.p2-ring{position:absolute;left:50%;top:46%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:10px solid var(--p2b);z-index:31;pointer-events:none;animation:p2ring .65s ease-out forwards}
+@keyframes p2ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(9);opacity:0}}
+.p2-flash{position:absolute;inset:0;z-index:29;background:#fff;opacity:0;pointer-events:none}
+.p2-flash.p2-go{animation:p2flash .38s ease-out}
+@keyframes p2flash{0%{opacity:.5}100%{opacity:0}}
+
+/* PASS2 compact mid/bottom so the scene (not the feed) owns the screen */
+#sp-mid{padding-top:8px}
+#sp-last{font-size:25px;padding:9px 14px}
+.sp-cols{margin-top:6px}
+.sp-col-title{font-size:21px;margin-bottom:4px}
+#sp-mid .tl-feed-row,#sp-mid .tl-lb-row{font-size:20px;padding:4px 10px;margin-top:5px}
+#sp-bottom{padding-top:7px}
+#sp-cta{font-size:21px;padding:9px 12px}
+#sp-moment{visibility:hidden}

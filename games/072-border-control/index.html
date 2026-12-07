@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trạm kiểm soát biên giới · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bc-header">
+    <div id="bc-title">TRẠM KIỂM SOÁT BIÊN GIỚI</div>
+    <div id="bc-subtitle">Bình luận <b>TÔI</b> hay đất nước của bạn để tham gia hàng đợi tại phòng!</div>
+    <div id="bc-hud">
+      <div class="bc-hud-box"><span class="bc-hud-k">⏱️ · THAY ĐỔI</span><span id="bc-timer" class="bc-hud-v">--</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">⭐ ĐIỂM</span><span id="bc-score" class="bc-hud-v">0</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">✅ ĐÚNG</span><span id="bc-correct" class="bc-hud-v">0</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">❌ · SAI LẦM</span><span id="bc-mistakes" class="bc-hud-v">0</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">🧳 CHUẨN BỊ XỬ LÝ</span><span id="bc-processed" class="bc-hud-v">0/20</span></div>
+    </div>
+    <div id="bc-next">🛂 Đàn phòng đang mở · bình luận <b>TÔI</b> để xếp hàng với ảnh + quốc gia của bạn!</div>
+  </div>
+  <div id="bc-scene">
+    <canvas id="bc-canvas" width="1032" height="900"></canvas>
+    <div id="bc-legacy">
+    <div id="bc-booth-top">🏳️ ĐỊA NGẠCH BIÊN GIỚI <span id="bc-rank">🎖️ Lần đầu tiên</span></div>
+    <div id="bc-main">
+      <div id="bc-traveller">
+        <div id="bc-face">🧍</div>
+        <div id="bc-trav-name">Chờ đợi…</div>
+        <div id="bc-trav-flag">🌍</div>
+        <div id="bc-stamp" class="hidden"></div>
+      </div>
+      <div id="bc-passport">
+        <div id="bc-pass-title">🛂 HỘ CHIẾU</div>
+        <div id="bc-pass-photo">👤</div>
+        <div class="bc-pass-row"><span>Tên</span><b id="bc-pass-name">—</b></div>
+        <div class="bc-pass-row"><span>Quốc gia</span><b id="bc-pass-country">—</b></div>
+        <div class="bc-pass-row"><span>Thời hạn hết hạn</span><b id="bc-pass-expiry">—</b></div>
+        <div class="bc-pass-row"><span>Hình ảnh</span><b id="bc-pass-match">—</b></div>
+        <div id="bc-hint">🔎 Kiểm tra: ảnh vs khuôn mặt, quốc gia vs cờ, hết hạn, bảng điều khiển!</div>
+      </div>
+      <div id="bc-wanted">
+        <div id="bc-wanted-title">🚨 ĐƯỢC TÌM KIẾM.</div>
+        <div id="bc-wanted-list">—</div>
+        <div id="bc-advice">💬 Đám đông: hét lên <b>DUYỆT</b> hoặc <b>TỪ CHỐI</b>!</div>
+      </div>
+    </div>
+    <div id="bc-queue-wrap"><span id="bc-queue-label">🧍 ĐƯỜNG XẾP</span><div id="bc-queue"></div></div>
+    </div>
+    <div id="bc-buttons">
+      <button id="bc-approve" type="button">✅ CHẤP THUẬN <span>(A)</span></button>
+      <button id="bc-deny" type="button">⛔ · PHỦ NHẬN <span>(D)</span></button>
+    </div>
+    <div id="bc-moment">🛂 Thư giấy, xin vui lòng…</div>
+    <div id="bc-alarm" class="hidden">🚨 BÁO ĐỘNG! NGƯỜI BỊ TRUY NÃ ĐÃ QUA TRẠM! 🚨</div>
+    <div id="bc-results" class="hidden">
+      <div id="bc-results-card">
+      <div id="bc-results-emoji">🎖️🛂🏆</div>
+      <div id="bc-results-title">TRỞ LẠI!</div>
+      <div id="bc-results-sub"></div>
+      <div id="bc-results-stats"></div>
+      </div>
+    </div>
+    <div id="bc-fx"></div>
+  </div>
+  <div id="bc-mid">
+    <div class="bc-cols">
+      <div class="bc-col"><div class="bc-col-title">🎁 TẶNG QUÀ NHIỀU NHẤT</div><div id="bc-leaderboard"></div></div>
+      <div class="bc-col"><div class="bc-col-title">🛂 ĐỒ ĂN CỦA CỖ MÁY</div><div id="bc-feed"></div></div>
+    </div>
+  </div>
+  <div id="bc-bottom">
+    <div id="bc-cta">💬 Bình luận <b>TÔI</b> / quốc gia = queue &nbsp;•&nbsp; 💬 <b>DUYỆT</b>/<b>TỪ CHỐI</b> = lời khuyên đám đông · 🎁 Nhỏ = gợi ý · 🎁 Tìm hành lý vừa · 🎁 Đường lớn = VIP · ❤️ _Những trái tim = Làm thêm giờ · 🔁 Chia sẻ = hàng đợi + chuyển lên · ➕ _Theo dõi = hàng đợi</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

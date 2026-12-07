@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bước nhảy trên mây · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sh-header">
+    <div id="sh-title">BƯỚC NHẢY TRÊN MÂY</div>
+    <div id="sh-island-big">ĐẢO <span id="sh-island">1</span> / 20</div>
+    <div id="sh-hud">
+      <div class="sh-hud-box"><span class="sh-hud-k">🏆 TỐI CAO NHẤT</span><span id="sh-highest" class="sh-hud-v">1</span></div>
+      <div class="sh-hud-box"><span class="sh-hud-k">⭐ PHIÊN TỐT NHẤT</span><span id="sh-best" class="sh-hud-v">1</span></div>
+      <div class="sh-hud-box"><span class="sh-hud-k">👥 NHỮNG KẺ PHÁ HOẠI</span><span id="sh-sab-count" class="sh-hud-v">0</span></div>
+      <div class="sh-hud-box"><span class="sh-hud-k">👥 CÁC NHÂN VIÊN CỨU HỘ</span><span id="sh-res-count" class="sh-hud-v">0</span></div>
+    </div>
+    <div id="sh-height-bar"><span id="sh-height-fill">🧒</span></div>
+    <div id="sh-status">💬 Nhập PHÁ HOẠI (hoặc 1) để làm hỏng anh hùng · hoặc RESCUE (hoặc 2) để nâng chúng lên!</div>
+  </div>
+  <div id="sh-scene">
+    <canvas id="sh-canvas" width="1040" height="940"></canvas>
+    <div id="sh-meter-sab">
+      <div class="sh-meter-label">😈 TẠO PHÁ HOẠI <span id="sh-sab-pts">0</span></div>
+      <div class="sh-meter-track"><span id="sh-sab-fill"></span></div>
+    </div>
+    <div id="sh-track">
+      <div id="sh-islands"></div>
+      <div id="sh-hero">🧒</div>
+      <div id="sh-whale" class="hidden">🐳</div>
+      <div id="sh-fx"></div>
+    </div>
+    <div id="sh-meter-res">
+      <div class="sh-meter-label">😇 CỨU HỘ <span id="sh-res-pts">0</span></div>
+      <div class="sh-meter-track"><span id="sh-res-fill"></span></div>
+    </div>
+    <div id="sh-result" class="hidden">
+      <div id="sh-result-emoji">🏆</div>
+      <div id="sh-result-title">- ĐỨNG TRÊN TRỜI!</div>
+      <div id="sh-result-sub"></div>
+    </div>
+  </div>
+  <div id="sh-mid">
+    <div class="sh-side-col">
+      <div class="sh-side-title sh-sab-title">😈 NHỮNG KẺ PHÁ HOẠI HÀNG ĐẦU</div>
+      <div id="sh-sab-top"></div>
+      <div class="sh-side-title">😈 DANH SÁCH PHÁ HOẠI</div>
+      <div id="sh-sab-roster"></div>
+    </div>
+    <div class="sh-side-col">
+      <div class="sh-side-title sh-res-title">😇 CÁC NHÂN VIÊN CỨU HỘ HÀNG ĐẦU</div>
+      <div id="sh-res-top"></div>
+      <div class="sh-side-title">😇 DANH SÁCH CỨU HỘ</div>
+      <div id="sh-res-roster"></div>
+    </div>
+  </div>
+  <div id="sh-feed"></div>
+  <div id="sh-bottom">
+    <div id="sh-cta">Đưa nhân vật nhảy qua từng đảo trên mây và chinh phục tầng cao nhất.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đại chiến tháp · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="tb-header">
+    <div id="tb-title">ĐẠI CHIẾN THÁP</div>
+    <div id="tb-subtitle">GÕ 1 FOR ĐỎ · GÕ 2 FOR XANH LAM · tháp đầu tiên để đường bàn thắng thắng!</div>
+    <div id="tb-hud">
+      <div class="tb-hud-box"><span class="tb-hud-k">🎭 GIAI ĐOẠN</span><span id="tb-phase" class="tb-hud-v">PHÒNG CHỜ</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">⏱️ ĐỒNG HỒ</span><span id="tb-timer" class="tb-hud-v">--</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">🔴 ĐỎ</span><span id="tb-red-h" class="tb-hud-v">0</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">🔵 XANH</span><span id="tb-blue-h" class="tb-hud-v">0</span></div>
+      <div class="tb-hud-box"><span class="tb-hud-k">🏆 ĐÁP ỨNG</span><span id="tb-match" class="tb-hud-v">0 – 0</span></div>
+    </div>
+    <div id="tb-progress"></div>
+  </div>
+  <div id="tb-scene">
+    <div id="tb-banner" class="lobby">⏳ · LOBBY · loại 1 cho ĐỎ, 2 cho XANH LAM!</div>
+    <canvas id="tb-canvas" width="1032" height="980"></canvas>
+    <div id="tb-sky">tôm hùm & nnbsp;&nbsp;&nbsp;&nbsp; & nnbsp; tôm và nho; & nnbsp; & nnbsp;</div>
+    <div id="tb-towers">
+      <div class="tb-side" id="tb-side-red">
+        <div class="tb-side-head">🔴 ĐỎ <span id="tb-red-sup" class="tb-sup">0 người ủng hộ</span></div>
+        <div class="tb-well" id="tb-well-red">
+          <div class="tb-goal-line"><span>🏁 MỤC TIÊU</span></div>
+          <div class="tb-stack" id="tb-stack-red"></div>
+          <div class="tb-slider" id="tb-slider-red"></div>
+          <div class="tb-platform"></div>
+        </div>
+        <button class="tb-drop-btn red" id="tb-drop-red" type="button">⬇️ DROP ĐỎ (A / ←)</button>
+      </div>
+      <div class="tb-side" id="tb-side-blue">
+        <div class="tb-side-head">🔵 XANH <span id="tb-blue-sup" class="tb-sup">0 người ủng hộ</span></div>
+        <div class="tb-well" id="tb-well-blue">
+          <div class="tb-goal-line"><span>🏁 MỤC TIÊU</span></div>
+          <div class="tb-stack" id="tb-stack-blue"></div>
+          <div class="tb-slider" id="tb-slider-blue"></div>
+          <div class="tb-platform"></div>
+        </div>
+        <button class="tb-drop-btn blue" id="tb-drop-blue" type="button">⬇️ THẢ KHỐI XANH (L / →)</button>
+      </div>
+    </div>
+    <div id="tb-moment">🧱 Nhập 1 hoặc 2 để chọn tháp của bạn · bình luận đẩy khối đến trung tâm!</div>
+    <div id="tb-ceremony" class="hidden">
+      <div id="tb-ceremony-emoji">🏆🧱🎉</div>
+      <div id="tb-ceremony-title">ĐỎ WINS!</div>
+      <div id="tb-ceremony-sub"></div>
+      <div id="tb-ceremony-stand"></div>
+    </div>
+    <div id="tb-fx"></div>
+  </div>
+  <div id="tb-mid">
+    <div id="tb-last">🧱 Không có khối nào rơi xuống · quà tặng mở rộng, khóa và chạy rẩy!</div>
+    <div class="tb-cols">
+      <div class="tb-col"><div class="tb-col-title">⭐ NHỮNG NGƯỜI ỦNG HỘ HÀNG ĐẦU</div><div id="tb-leaderboard"></div></div>
+      <div class="tb-col"><div class="tb-col-title">🏗️ ĐÁNH GIÁ CHIẾN ĐẤU</div><div id="tb-feed"></div></div>
+    </div>
+  </div>
+  <div id="tb-bottom">
+    <div id="tb-cta">💬 <b>1</b> / <b>ĐỎ</b> hoặc <b>2</b> / <b>XANH LAM</b> để chọn tháp · Bình luận để đẩy khối vào giữa · ❤️ 20 tim làm khối trượt đều hơn · 🎁 Quà nhỏ mở rộng khối, quà vừa khóa và hoàn lại, quà lớn làm rung tháp đối thủ · A / ← thả khối đỏ, L / → thả khối xanh</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

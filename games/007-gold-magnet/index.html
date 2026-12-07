@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nam châm hút vàng · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="topbar">
+    <div id="counter-label">🪙 XU TRÁI IN KHO</div>
+    <div id="coins-big"><span id="coins">10,000</span></div>
+    <div id="vault-line">THƯ PHÒNG <span id="vault-num">1</span> • <span id="vault-size">10,000</span> xu</div>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div id="status-line"><span id="pull-rate">Tắt: 2/s</span>  ·  <span id="jail-line"></span></div>
+  </div>
+  <canvas id="scene" width="1080" height="1050"></canvas>
+  <div id="strips">
+    <div class="strip"><div class="strip-title">⚡ · NHỮNG NGƯỜI GIÚP ĐỠ HÀNG ĐẦU</div><div id="helpers"></div></div>
+    <div class="strip"><div class="strip-title">😈 NHỮNG KẺ PHÁ HOẠI HÀNG ĐẦU</div><div id="saboteurs"></div></div>
+  </div>
+  <div id="feed-wrap"><div id="feed"></div></div>
+  <div id="prompt">💬 Nhận xét để thả đồng xu của bạn! thích điện từ</div>
+  <div id="win" class="hidden">
+    <div id="win-title">NAM CHÂM HÚT VÀNG</div>
+    <div id="win-sub"></div>
+    <div id="win-lists"></div>
+    <div id="win-count">Kho tàng tiếp theo mở ra <span id="win-timer">10</span>s…</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

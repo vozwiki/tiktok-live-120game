@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thông điệp trong chai · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="mb-canvas" width="1080" height="1200" aria-hidden="true"></canvas>
+  <div id="mb-sky">
+    <div id="mb-sun"></div>
+    <div id="mb-clouds"><span>☁️</span><span>☁️</span><span>☁️</span></div>
+    <div id="mb-title">THÔNG ĐIỆP TRONG CHAI</div>
+    <div id="mb-subtitle">Mỗi bình luận sẽ là một chai để người đọc đọc lên tiếng</div>
+    <div id="mb-hud">
+      <span id="mb-queue-count">🌊 0 chai chờ đợi</span>
+      <span id="mb-read-count">📖 Đã đọc 0 lời nhắn tối nay</span>
+      <span id="mb-goal"></span>
+    </div>
+    <div id="mb-goal-bar"><span id="mb-goal-fill"></span></div>
+  </div>
+  <div id="mb-sea">
+    <div class="mb-wave w1"></div>
+    <div class="mb-wave w2"></div>
+    <div class="mb-wave w3"></div>
+    <div id="mb-opened" class="hidden">
+      <div id="mb-opened-card">
+        <div id="mb-opened-who"></div>
+        <div id="mb-opened-text"></div>
+        <div id="mb-opened-kind"></div>
+      </div>
+    </div>
+    <div id="mb-current-empty">💬 Hãy bình luận bất cứ điều gì và nó sẽ trở thành một chai…</div>
+  </div>
+  <div id="mb-sand">
+    <div id="mb-queue"></div>
+    <div id="mb-queue-more"></div>
+    <div id="mb-read-pile"></div>
+  </div>
+  <div id="mb-mid">
+    <div id="mb-status">Đợi đợi thông điệp đầu tiên…</div>
+    <div id="mb-feed"></div>
+    <button id="mb-next-btn" type="button">📖 MỞ CHAI TIẾP THEO</button>
+  </div>
+  <div id="mb-bottom">
+    <div id="mb-cta">💬 Bình luận = a bottle · 🎁 Món quà = chai vàng · ❤️ # Các trái tim = lấp lánh</div>
+  </div>
+  <div id="mb-held">🔒 <span id="mb-held-count">0</span> được giữ</div>
+  <button id="mb2-mute" type="button" aria-label="Bật hoặc tắt tiếng">🔊</button>
+  <div id="mb2-callout"></div>
+  <div id="mb2-combo"></div>
+  <div id="mb-goal-overlay" class="hidden">
+    <div id="mb-goal-card">
+      <div id="mb-goal-emoji">🎉</div>
+      <div id="mb-goal-title">MỤC TIÊU ĐÃ ĐẠT ĐƯỢC!</div>
+      <div id="mb-goal-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

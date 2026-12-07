@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tiệm rửa xe · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="cw-header">
+    <div id="cw-title">TIỆM RỬA XE</div>
+    <div id="cw-subtitle">Mỗi bình luận đều ném một quả bóng bùn · rửa xe sạch trước khi đồng hồ kết thúc</div>
+    <div id="cw-hud">
+      <div id="cw-clean-dial"><span id="cw-clean-num">45%</span><span id="cw-clean-label">TẨY SẠCH</span></div>
+      <div class="cw-hud-box"><span class="cw-hud-k">⏱ THỜI GIAN</span><span id="cw-timer" class="cw-hud-v">3:00</span></div>
+      <div class="cw-hud-box"><span class="cw-hud-k">🚗 DẢI SẠCH</span><span id="cw-washed" class="cw-hud-v">0</span></div>
+      <div class="cw-hud-box"><span class="cw-hud-k">🧱 THỊT</span><span id="cw-dirt" class="cw-hud-v">55</span></div>
+    </div>
+    <div id="cw-dirt-bar"><span id="cw-dirt-fill"></span></div>
+    <div id="cw-round-line">Vòng 1 · tốt nhất làm sạch vòng này: 45%</div>
+  </div>
+  <div id="cw-canvas-wrap">
+    <canvas id="cw-canvas" width="1080" height="880"></canvas>
+    <div id="cw-pressure"><span id="cw-pressure-label">PRESSURE ×1.0</span><span id="cw-pressure-fill"></span></div>
+    <div id="cw-done-overlay" class="hidden">
+      <div id="cw-done-card">
+        <div id="cw-done-emoji">✨</div>
+        <div id="cw-done-title">XE KHÔNG BỊ VẾT BẨN!</div>
+        <div id="cw-done-sub"></div>
+      </div>
+    </div>
+    <div id="cw-round-overlay" class="hidden">
+      <div id="cw-done-card">
+        <div id="cw-done-emoji">⏱️</div>
+        <div id="cw-done-title">ĐÃ ĐẾN LÚC RỒI!</div>
+        <div id="cw-done-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="cw-mid">
+    <div id="cw-status">Nhắm vào ống nhục bằng chuột · giữ click (hoặc không gian) để phun. mũi tên di chuyển ống nhục cũng vậy.</div>
+    <div id="cw-feed"></div>
+    <div id="cw-buttons">
+      <button id="cw-wash-btn" type="button">💦 GIỮ ĐỂ RỬA</button>
+      <button id="cw-reset-btn" type="button">🧽 XE ĐẶT LẠI</button>
+    </div>
+  </div>
+  <div id="cw-bottom">
+    <div id="cw-cta">💬 Bình luận = mud bóng · 🎁 Món quà nhỏ = khẩu pháo bọt · Món quà trung bình = xô bùn · Món quà lớn = thứ hai washer · ❤️ Trái tim của con người = thêm áp lực · ➕ ♪ Theo sau = trái banh bùn ♪ · 🔁 Chia sẻ = bong bóng</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

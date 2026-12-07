@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhà ông già Noel · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sh-room">
+    <div id="sh-title">NHÀ ÔNG GIÀ NOEL</div>
+    <div id="sh-subtitle">Đứng hàng, ngồi trên lòng ông già Noel, nói lời ước Giáng sinh của mình</div>
+    <div id="sh-hud">
+      <span id="sh-queue-count">👧 0 trẻ em chờ đợi</span>
+      <span id="sh-granted">🎁 0 ước muốn được thực hiện tối nay</span>
+      <span id="sh-goal"></span>
+    </div>
+  </div>
+  <div id="sh-scene">
+    <canvas id="sh-canvas" width="1032" height="900"></canvas>
+    <!-- DOM state hooks; the room itself is drawn on canvas -->
+    <div id="sh-window"><div id="sh-window-label">❄️ · TUYẾT BÊN NGOÀI ·</div></div>
+    <div id="sh-tree">🎄</div>
+    <div id="sh-fireplace"><div id="sh-fire">🔥</div><div id="sh-fire-label">ĐỒ HỎA</div></div>
+    <div id="sh-santa"><div id="sh-santa-body">🎅</div><div id="sh-chair">🪑</div><div id="sh-child">🧒</div></div>
+  </div>
+  <div id="sh-main">
+    <div id="sh-santa-area">
+      <div id="sh-current">
+        <div id="sh-current-label">GIỜ THÌ Ở TRÊN LÒNG ÔNG GIÀ NOEL.</div>
+        <div id="sh-current-who">Không ai bình luận để tham gia hàng!</div>
+        <div id="sh-current-wish"></div>
+        <div id="sh-current-present"></div>
+      </div>
+    </div>
+    <div id="sh-side">
+      <div id="sh-queue-title">📋 ĐƯỜNG</div>
+      <div id="sh-queue"></div>
+      <div id="sh-queue-more"></div>
+      <div id="sh-quick">⚡ · CHẾ ĐỘ ƯỚC MUỐN NHANH</div>
+      <div id="sh-nice-title">😇 DANH SÁCH CỦA ÔNG GIÀ NOEL RẤT ĐẸP.</div>
+      <div id="sh-nice-list"></div>
+    </div>
+  </div>
+  <div id="sh-buttons">
+    <button id="sh-answer-btn" type="button">🎅 ÔNG GIÀ TRẢ LỜI</button>
+    <button id="sh-next-btn" type="button">🎁 TẶNG QUÀ VÀ MỜI BẠN TIẾP THEO</button>
+  </div>
+  <div id="sh-mid">
+    <div id="sh-status">Ông già Noel đang ở cạnh lửa, chờ đứa con đầu tiên…</div>
+    <div id="sh-feed"></div>
+  </div>
+  <div id="sh-bottom">
+    <div id="sh-cta">💬 Thông điệp trò chuyện = Nhập dòng (tin nhắn là mong muốn của bạn) · 🎁 Quà (100 cộng với tiền xu) = nhảy qua phía trước · 🎁 Quà (500+đồng) = xe trượt tuyết · ❤️ _Trái tim = Tham gia vào Danh sách Tốt đẹp · ➕ Theo sau = tham gia với phù hiệu mới theo dõi</div>
+  </div>
+  <div id="sh-sleigh" class="hidden">
+    <canvas id="sh-sleigh-canvas" width="1080" height="1920"></canvas>
+    <div id="sh-sleigh-scene">
+      <div id="sh-sleigh-sky">🌙 ⭐ ✨</div>
+      <div id="sh-sleigh-emoji">🦌🦌🛷🎅</div>
+      <div id="sh-sleigh-who"></div>
+      <div id="sh-sleigh-text">đang đi xe lượn với ông già Noel qua bầu trời đêm!</div>
+    </div>
+  </div>
+  <div id="sh-goal-overlay" class="hidden">
+    <div id="sh-goal-card">
+      <div id="sh-goal-emoji">🎄</div>
+      <div id="sh-goal-title">MỤC TIÊU CỦA BUỔI HỌP ĐÃ ĐẠT ĐƯỢC!</div>
+      <div id="sh-goal-sub"></div>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="pass2.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

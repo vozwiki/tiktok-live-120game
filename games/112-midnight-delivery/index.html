@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giao hàng lúc nửa đêm · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="md-header">
+    <div id="md-title">GIAO HÀNG LÚC NỬA ĐÊM</div>
+    <div id="md-subtitle">Hai giờ sáng. Một người giao hàng. Cả bầy ma đuổi theo. Chọn phe đi!</div>
+    <div id="md-sides">
+      <div class="md-side md-haunt"><span class="md-side-k">👻 ĐỊA NGỤC</span><span id="md-haunt-score" class="md-side-v">0</span><span id="md-haunt-count" class="md-side-c">0 người săn mồi</span></div>
+      <div class="md-vs"><span id="md-round">HIỆP 1</span><span id="md-series">Đội đạt ba điểm trước sẽ thắng.</span></div>
+      <div class="md-side md-protect"><span class="md-side-k">🛡️ BẢO VỆ</span><span id="md-protect-score" class="md-side-v">0</span><span id="md-protect-count" class="md-side-c">0 bảo vệ</span></div>
+    </div>
+    <div id="md-bars">
+      <div id="md-dist-bar"></div>
+      <div id="md-health-bar"></div>
+    </div>
+    <div id="md-hud">
+      <div class="md-hud-box"><span class="md-hud-k">📦 ĐỂ GIAO HÀNG</span><span id="md-dist" class="md-hud-v">400 m</span></div>
+      <div class="md-hud-box"><span class="md-hud-k">👻 NHỮNG MA</span><span id="md-ghosts" class="md-hud-v">0</span></div>
+      <div class="md-hud-box"><span class="md-hud-k">⏱️ · THỜI GIAN TRÒN</span><span id="md-timer" class="md-hud-v">—</span></div>
+      <div class="md-hud-box"><span class="md-hud-k">💨 TỐC ĐỘ CỦA NGƯỜI LÁI XE</span><span id="md-speed" class="md-hud-v">0</span></div>
+    </div>
+  </div>
+  <div id="md-scene">
+    <div id="md-banner">🌙 PICK A SIDE — bình luận HAUNT or BẢO VỆ!</div>
+    <canvas id="md-canvas" width="1032" height="940"></canvas>
+    <div id="md-tension" style="display:none"></div>
+    <div id="md-attract" style="display:none"><div id="md-attract-emoji">🛵</div><div id="md-attract-big">Một người cưỡi ngựa. 400 m.</div><div id="md-attract-small">Giao kiện hàng trước khi người giao hàng hoảng sợ.</div></div>
+    <div id="md-status">🛵 Người đi xe đang chờ dưới ánh đèn đường nhấp nháy.</div>
+    <div id="md-moment">👻 HUNT = Gửi một con ma · 🛡️ BẢO VỆ = lá chắn + tốc độ · 🎁 Món quà giúp đỡ bên cạnh bạn</div>
+    <div id="md-ceremony" class="hidden">
+      <div id="md-ceremony-emoji">📦🎉</div>
+      <div id="md-ceremony-title">ĐƯỢC GIAO!</div>
+      <div id="md-ceremony-sub"></div>
+      <div id="md-ceremony-stand"></div>
+      <div id="md-ceremony-recap"></div>
+    </div>
+    <div id="md-fx"></div>
+  </div>
+  <div id="md-mid">
+    <div id="md-roster">👻 — · 🛡️ —</div>
+    <div class="md-cols">
+      <div class="md-col"><div class="md-col-title">👻 NHỮNG KẺ SĂN LÙNG HÀNG ĐẦU</div><div id="md-haunters"></div></div>
+      <div class="md-col"><div class="md-col-title">🛡️ CÁC BỘ BẢO VỆ CAO NHẤT</div><div id="md-protectors"></div></div>
+      <div class="md-col"><div class="md-col-title">🌙 ĐÊM ĂN</div><div id="md-feed"></div></div>
+    </div>
+  </div>
+  <div id="md-bottom">
+    <div id="md-cta">💬 <b>ÁM</b> = # A = Bóng Ma # ·  <b>BẢO VỆ</b> = lá chắn/ Tốc độ · 🎁 ♪ Những món quà nâng đỡ bạn ♪ · ❤️ ♪ 100 trái tim = tốc độ ánh sáng đường phố ♪ · 🔁 Chia sẻ = Phần bị vỡ · ➕ Hãy theo sau = tham gia một bên</div>
+    <div id="md-streamer"><button id="md-btn-start" type="button">▶️ ▶ Bắt đầu theo đuổi (S)</button><button id="md-btn-auto" type="button">🤖 Autopilot: BẬT</button><button id="md-btn-horn" type="button">📯 Horn (Thế giới)</button><button id="md-btn-reset" type="button">· Đặt lại đêm</button><button id="md-btn-mute" type="button">🔊 Đang bật tiếng</button></div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

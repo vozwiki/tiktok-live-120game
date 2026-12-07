@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phá tường · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="wb-header">
+    <div id="wb-title">PHÁ TƯỜNG</div>
+    <div id="wb-subtitle">Cảm ơn các bạn! · Xóa đổ nát, tìm vàng!</div>
+    <div id="wb-hud">
+      <div class="wb-hud-box"><span class="wb-hud-k">🧱 BỨC TƯỜNG</span><span id="wb-level" class="wb-hud-v">1</span></div>
+      <div class="wb-hud-box"><span class="wb-hud-k">🪙 CÁC KHOẢN TÍN DỤNG</span><span id="wb-credits" class="wb-hud-v">0</span></div>
+      <div class="wb-hud-box"><span class="wb-hud-k">🏆 BỨC TƯỜNG BỊ PHÁ VỠ</span><span id="wb-walls" class="wb-hud-v">0 / 3</span></div>
+      <div class="wb-hud-box"><span class="wb-hud-k">👷 ĐỘI NGŨ THỦY THỦ ĐOÀN</span><span id="wb-crew" class="wb-hud-v">0</span></div>
+    </div>
+    <div id="wb-bars">
+      <div id="wb-wall-bar"></div>
+      <div id="wb-vac-bar"></div>
+    </div>
+  </div>
+  <div id="wb-scene">
+    <div id="wb-banner" class="smash">👊 CÙNG PHÁ TƯỜNG · GÕ PHÁ ĐỂ THAM GIA!</div>
+    <canvas id="wb-canvas" width="1032" height="960"></canvas>
+    <div id="wb-toast" class="hidden"></div>
+    <div id="wb-legacy">
+    <div id="wb-wallwrap">
+      <div id="wb-wall"></div>
+      <div id="wb-fist" class="hidden">👊</div>
+    </div>
+    <div id="wb-floor">
+      <div id="wb-rubble">🪨 đống đổ nát: 0</div>
+      <div id="wb-vacuum">🌀 không khí không hoạt động</div>
+      <div id="wb-drain">🕳️ DRAIN → tín dụng</div>
+    </div>
+    </div>
+    <div id="wb-moment">🧱 Bức tường 1 đứng · mỗi giống như là một cú đấm, quà tặng mang lại các công cụ nặng!</div>
+    <div id="wb-ceremony" class="hidden">
+     <div id="wb-ceremony-card">
+      <div id="wb-ceremony-emoji">🧱💥🎉</div>
+      <div id="wb-ceremony-title">BỨC TƯỜNG BỊ PHÁ HỦY!</div>
+      <div id="wb-ceremony-sub"></div>
+      <div id="wb-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="wb-fx"></div>
+  </div>
+  <div id="wb-mid">
+    <div id="wb-last">👊 Nhập BREAK để tham gia đội phá hủy · sau đó đấm với thích!</div>
+    <div class="wb-cols">
+      <div class="wb-col"><div class="wb-col-title">👷 ĐỘI NGŨ PHÁ HỦY</div><div id="wb-board"></div></div>
+      <div class="wb-col"><div class="wb-col-title">💎 NHỮNG NGƯỜI TÌM KIẾM KHO BÁU</div><div id="wb-treasure"></div></div>
+      <div class="wb-col"><div class="wb-col-title">🧱 DÒNG CẤP DỮ LIỆU DEMO</div><div id="wb-feed"></div></div>
+    </div>
+  </div>
+  <div id="wb-bottom">
+    <div id="wb-cta">Thả tim và gửi quà để phá từng lớp gạch trước mặt.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

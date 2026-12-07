@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chọn trò phát trực tiếp · TikTok</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="engine/player.css">
+<script src="engine/voice-lines.js" defer></script>
+<script src="engine/live.js" defer></script>
+<script src="engine/player.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="controls">
+    <a class="back" href="./">← Danh mục trò chơi</a>
+    <h1>Phát trực tiếp</h1>
+    <p class="state" id="live-status" role="status">Đang kiểm tra bộ kết nối…</p>
+    <form>
+      <label for="tro-chon">Trò đang phát</label>
+      <select id="tro-chon" name="tro"></select>
+      <p class="description" id="loi-dan"></p>
+      <label class="checkbox"><input type="checkbox" id="doc-tu-dong"> Bật lời dẫn khi có tương tác</label>
+      <button type="submit">Mở trò đã chọn</button>
+    </form>
+    <div class="links">
+      <a id="mo-mo-phong" href="./">Thử bằng mô phỏng</a>
+      <a id="mo-rieng" href="./" target="_blank" rel="noopener">Mở trò trong thẻ riêng</a>
+    </div>
+    <details>
+      <summary>Dùng làm nguồn trình duyệt trong OBS</summary>
+      <p>Sao chép địa chỉ bên dưới vào nguồn trình duyệt, kích thước 1080 × 1920. Đổi địa chỉ trong OBS khi chọn trò khác.</p>
+      <input id="dia-chi" type="url" readonly aria-label="Địa chỉ nguồn trình duyệt">
+      <button type="button" id="sao-chep">Sao chép địa chỉ</button>
+      <p role="status" id="trang-thai-sao-chep"></p>
+    </details>
+    <a href="docs/CONNECTOR.md">Hướng dẫn cấu hình tài khoản TikTok</a>
+  </section>
+  <iframe id="tro-dang-phat" title="Trò chơi đang phát" allow="autoplay"></iframe>
+</main>
+</body>
+</html>

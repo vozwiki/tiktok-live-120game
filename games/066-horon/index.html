@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vũ điệu Horon · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ho-header">
+    <div id="ho-title">VŨ ĐIỆU HORON</div>
+    <div id="ho-subtitle">Lễ hội nhảy dân gian · tham gia vòng tròn!</div>
+    <div id="ho-hud">
+      <div class="ho-hud-box"><span class="ho-hud-k">🎶 GIỜ THÌ NHẢY ĐI</span><span id="ho-dance" class="ho-hud-v">Vũ điệu Horon</span></div>
+      <div class="ho-hud-box"><span class="ho-hud-k">🔥 NĂNG LƯỢNG CỦA ĐẢNG</span><span id="ho-energy" class="ho-hud-v">20%</span></div>
+      <div class="ho-hud-box"><span class="ho-hud-k">🥁 NHỊP</span><span id="ho-tempo" class="ho-hud-v">96 BPM</span></div>
+      <div class="ho-hud-box"><span class="ho-hud-k">💃 CÁC VŨ CÔNG</span><span id="ho-dancers" class="ho-hud-v">0</span></div>
+    </div>
+    <div id="ho-energy-bar"><span id="ho-energy-fill">🔥</span></div>
+    <div id="ho-next">Bình luận <b>tôi</b> để tham gia sàn nhảy!</div>
+  </div>
+  <div id="ho-scene">
+    <canvas id="ho-canvas" width="1032" height="1040"></canvas>
+    <div id="ho-bunting" class="ho-legacy">🎉 🌸 🎉 🌼 🎉 🌸 🎉 🌼 🎉</div>
+    <div id="ho-floor" class="ho-legacy">
+      <div id="ho-centre"></div>
+      <div id="ho-circle"></div>
+    </div>
+    <div id="ho-musicians"></div>
+    <div id="ho-ceremony" class="hidden">
+      <div id="ho-ceremony-emoji">🧺🍞👑</div>
+      <div id="ho-ceremony-title">LỄ LỄ!</div>
+      <div id="ho-ceremony-sub"></div>
+    </div>
+    <div id="ho-fx"></div>
+  </div>
+  <div id="ho-mid">
+    <div class="ho-col">
+      <div class="ho-col-title">👑 NHỮNG NGƯỜI ĐÓNG GÓP HÀNG ĐẦU</div>
+      <div id="ho-leaderboard"></div>
+    </div>
+    <div class="ho-col">
+      <div class="ho-col-title">🎉 ĐỒ ĂN MỪNG</div>
+      <div id="ho-feed"></div>
+    </div>
+  </div>
+  <div id="ho-bottom">
+    <div id="ho-cta">💬 Bình luận <b>tôi</b> / ➕ Theo dõi / 🔁 Chia sẻ = tham gia the nhảy &nbsp;•&nbsp; ❤️ Lượt thả tim = faster tempo + năng lượng &nbsp;•&nbsp; 🎁 Small = 🌸 flower crown spotlight &nbsp;•&nbsp; 🎁 Medium = 🪙 vàng kim rain &nbsp;•&nbsp; 🎁 Large = 👑 wedding role + ceremony &nbsp;•&nbsp; 🔥 100% năng lượng = ceremony, then a mới nhảy!</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

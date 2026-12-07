@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phòng thí nghiệm slime · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sl-header">
+    <div id="sl-title">PHÒNG THÍ NGHIỆM SLIME</div>
+    <div id="sl-subtitle">Hãy gửi quà xem cái gì đi vào bát!</div>
+    <div id="sl-hud">
+      <div class="sl-hud-box"><span class="sl-hud-k">🫧 CHẤT NHẦY</span><span id="sl-name" class="sl-hud-v">Goo không có tên</span></div>
+      <div class="sl-hud-box"><span class="sl-hud-k">🧂 CÁC THÀNH PHẦN</span><span id="sl-count" class="sl-hud-v">0/10</span></div>
+      <div class="sl-hud-box"><span class="sl-hud-k">🎨 MÀU SẮC</span><span id="sl-swatch" class="sl-hud-v"><span id="sl-swatch-dot"></span><span id="sl-colour">măng</span></span></div>
+      <div class="sl-hud-box"><span class="sl-hud-k">✨ KẾT CẤU</span><span id="sl-texture" class="sl-hud-v">mượt mà</span></div>
+      <div class="sl-hud-box"><span class="sl-hud-k">🏆 KẾT THÚC</span><span id="sl-finished" class="sl-hud-v">0</span></div>
+    </div>
+    <div id="sl-next">🎁 Mỗi món quà rơi vào một thành phần 10 thành phần làm xong mớ mẩn!</div>
+  </div>
+  <div id="sl-scene">
+    <canvas id="sl-canvas" width="1032" height="860"></canvas>
+    <div id="sl-legacy">
+    <div id="sl-shelves">🧴 🫙 🧪 ⚗️ 🫙 🧴 &nbsp;&nbsp; 🧪 🫙 ⚗️ 🧴 🫙 🧪</div>
+    <div id="sl-bubble"><span id="sl-bubble-who">Gustav 🪳</span><span id="sl-bubble-text">Chào mừng đến với phòng thí nghiệm của tôi!</span></div>
+    <div id="sl-lab">
+      <div id="sl-chemist">
+        <div id="sl-chemist-face">🪳</div>
+        <div id="sl-chemist-coat">🥼</div>
+        <div id="sl-chemist-name">Gustav</div>
+        <div id="sl-spoon">🥄</div>
+      </div>
+      <div id="sl-bowl-wrap">
+        <div id="sl-drop"></div>
+        <div id="sl-slime"><span id="sl-slime-face">◕‿◕</span><span id="sl-slime-sparkles"></span></div>
+        <div id="sl-bowl"></div>
+        <div id="sl-bench"></div>
+      </div>
+    </div>
+    </div>
+    <div id="sl-moment">🫧 Bảng bốc nhẹ nhàng · gửi quà để bắt đầu công thức!</div>
+    <div id="sl-showcase" class="hidden">
+      <div id="sl-show-card">
+      <div id="sl-show-emoji">🏆🫧✨</div>
+      <div id="sl-show-title">SLIME XONG RỒI!</div>
+      <div id="sl-show-sub"></div>
+      <div id="sl-show-blob">◕‿◕</div>
+      </div>
+    </div>
+    <div id="sl-fx"></div>
+  </div>
+  <div id="sl-mid">
+    <div id="sl-callout">🎁 Không có thành phần nào... món quà của bạn, thành phần của bạn, thẻ gọi của bạn!</div>
+    <div id="sl-gallery-wrap"><div class="sl-col-title">🏆 PHÒNG TRƯNG BÀY SLIME</div><div id="sl-gallery"><span class="sl-gallery-empty">Những cái sơn hoàn thành sẽ xếp hàng ở đây…</span></div></div>
+    <div class="sl-cols">
+      <div class="sl-col"><div class="sl-col-title">🎁 TẶNG QUÀ NHIỀU NHẤT</div><div id="sl-leaderboard"></div></div>
+      <div class="sl-col"><div class="sl-col-title">🧪 THỰC PHẨM TRONG PHÒNG THÍ NGHIỆM</div><div id="sl-feed"></div></div>
+    </div>
+  </div>
+  <div id="sl-bottom">
+    <div id="sl-cta">Thêm nguyên liệu và xem phòng thí nghiệm khuấy chất nhầy đổi màu.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

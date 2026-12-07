@@ -1,0 +1,92 @@
+/* Midnight Delivery — 2 AM horror chase, wet asphalt and fog */
+#stage { background: linear-gradient(180deg, #020617 0%, #0f172a 38%, #1e1b4b 74%, #111827 100%); display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#md-header { padding: 12px 30px 0; text-align: center; z-index: 2; }
+#md-title { font-size: 56px; font-weight: 900; letter-spacing: 2px; color: #e0e7ff; text-shadow: 0 3px 0 rgba(0,0,0,.6), 0 0 26px rgba(129,140,248,.85); }
+#md-subtitle { font-size: 27px; font-weight: 700; color: #c7d2fe; }
+#md-sides { display: flex; justify-content: center; align-items: stretch; gap: 12px; margin-top: 9px; }
+.md-side { flex: 1; border-radius: 16px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; border: 3px solid rgba(255,255,255,.28); }
+.md-haunt { background: rgba(76,29,149,.82); }
+.md-protect { background: rgba(21,94,117,.85); }
+.md-side-k { font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #fff; }
+.md-side-v { font-size: 44px; font-weight: 900; color: #fff; line-height: 1.05; }
+.md-side-c { font-size: 20px; font-weight: 800; color: #e0e7ff; }
+.md-vs { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 240px; }
+#md-round { font-size: 30px; font-weight: 900; color: #fde68a; letter-spacing: 1px; }
+#md-series { font-size: 19px; font-weight: 700; color: #a5b4fc; text-align: center; }
+#md-bars { display: flex; gap: 22px; margin: 2px 40px 0; }
+#md-dist-bar, #md-health-bar { flex: 1; }
+#md-bars .tl-bar-label { font-size: 22px; text-align: left; color: #e0e7ff; }
+#md-bars .tl-bar-track { height: 20px; }
+#md-bars .tl-bar-value { font-size: 21px; text-align: right; margin-top: 1px; color: #e0e7ff; }
+#md-dist-bar .tl-bar-fill { background: linear-gradient(90deg, #f59e0b, #fde047); }
+#md-health-bar .tl-bar-fill { background: linear-gradient(90deg, #22d3ee, #34d399); }
+#md-hud { display: flex; justify-content: center; gap: 10px; margin-top: 2px; }
+.md-hud-box { background: rgba(2,6,23,.78); border-radius: 16px; padding: 5px 10px; display: flex; flex-direction: column; align-items: center; min-width: 228px; border: 3px solid rgba(255,255,255,.24); }
+.md-hud-k { font-size: 18px; font-weight: 800; letter-spacing: 1px; color: #a5b4fc; }
+.md-hud-v { font-size: 31px; font-weight: 900; color: #fff; line-height: 1.15; white-space: nowrap; }
+#md-scene { flex: 1; position: relative; margin: 8px 24px 0; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #020617, #1e293b); border: 3px solid rgba(165,180,252,.5); box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+#md-banner { position: absolute; top: 0; left: 0; right: 0; z-index: 9; text-align: center; font-size: 33px; font-weight: 900; padding: 11px 10px; color: #fff; letter-spacing: 1px; background: rgba(30,27,75,.92); transition: background .6s ease; }
+#md-banner.chase { background: rgba(76,29,149,.94); }
+#md-banner.danger { background: rgba(153,27,27,.95); animation: md-flash .4s ease-in-out infinite alternate; }
+#md-banner.delivered { background: rgba(21,101,52,.95); animation: md-flash .5s ease-in-out infinite alternate; }
+@keyframes md-flash { from { filter: brightness(1); } to { filter: brightness(1.45); } }
+#md-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.md-float { position: absolute; transform: translate(-50%, -50%); font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 14px #818cf8, 0 2px 0 rgba(0,0,0,.6); white-space: nowrap; animation: md-rise 3.2s ease-out forwards; pointer-events: none; z-index: 6; }
+@keyframes md-rise { 0% { opacity: 0; transform: translate(-50%,-10%) scale(.6); } 16% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); } 100% { opacity: 0; transform: translate(-42%,-220%) rotate(-6deg); } }
+#md-status { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 8; width: 94%; text-align: center; font-size: 30px; font-weight: 900; color: #fff; background: rgba(30,27,75,.9); border: 3px solid rgba(255,255,255,.32); border-radius: 16px; padding: 8px 18px; }
+#md-moment { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 8; width: 94%; text-align: center; font-size: 24px; font-weight: 800; color: #fef9c3; background: rgba(0,0,0,.55); border-radius: 12px; padding: 6px 14px; }
+#md-ceremony { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 36%, rgba(49,46,129,.94), rgba(2,6,23,.94) 82%); text-align: center; padding: 30px; }
+#md-ceremony.hidden { display: none; }
+#md-ceremony-emoji { font-size: 155px; line-height: 1.1; }
+#md-ceremony-title { font-size: 76px; font-weight: 900; color: #fff; letter-spacing: 1px; text-shadow: 0 4px 0 rgba(0,0,0,.5); }
+#md-ceremony-sub { font-size: 34px; font-weight: 800; color: #fef9c3; margin-top: 10px; }
+#md-ceremony-stand { font-size: 29px; font-weight: 800; color: #fff; margin-top: 22px; line-height: 1.55; background: rgba(0,0,0,.4); border-radius: 18px; padding: 16px 34px; }
+#md-fx { position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+.md-fall { position: absolute; font-size: 42px; animation: md-fall 2.4s linear forwards; }
+@keyframes md-fall { from { transform: translateY(-70px) rotate(0deg); opacity: 1; } to { transform: translateY(980px) rotate(280deg); opacity: .3; } }
+#md-mid { padding: 10px 30px 0; z-index: 2; }
+#md-roster { text-align: center; font-size: 24px; font-weight: 800; color: #e0e7ff; background: rgba(30,27,75,.72); border-radius: 14px; padding: 8px 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-cols { display: flex; gap: 14px; margin-top: 10px; }
+.md-col { flex: 1; background: rgba(2,6,23,.78); border: 3px solid rgba(255,255,255,.22); border-radius: 16px; padding: 8px 12px; min-height: 196px; }
+.md-col-title { font-size: 21px; font-weight: 900; color: #a5b4fc; text-align: center; margin-bottom: 5px; }
+.md-col .tl-lb-row, .md-col .tl-feed-row { font-size: 23px; color: #fff; }
+.md-col .tl-lb-empty { font-size: 22px; color: #a5b4fc; text-align: center; }
+#md-bottom { padding: 10px 30px 16px; z-index: 2; }
+#md-cta { text-align: center; font-size: 24px; font-weight: 700; color: #1e1b4b; background: rgba(224,231,255,.95); border-radius: 14px; padding: 9px 16px; }
+#md-streamer { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+#md-streamer button { font-size: 24px; font-weight: 900; font-family: inherit; color: #fff; background: rgba(49,46,129,.94); border: 3px solid rgba(255,255,255,.4); border-radius: 14px; padding: 9px 22px; cursor: pointer; }
+
+/* Graphics redo: moonlit UI, results let the street show through */
+#stage { background: linear-gradient(180deg, #020617 0%, #0f172a 34%, #1e1b4b 72%, #0b1120 100%); }
+#md-title { text-shadow: 0 3px 0 rgba(0,0,0,.7), 0 0 30px rgba(129,140,248,.95); }
+.md-haunt { background: linear-gradient(180deg, rgba(109,40,217,.9), rgba(76,29,149,.88)); border-color: rgba(216,180,254,.6); box-shadow: 0 8px 24px rgba(76,29,149,.5), inset 0 1px 0 rgba(255,255,255,.25); }
+.md-protect { background: linear-gradient(180deg, rgba(8,145,178,.9), rgba(21,94,117,.88)); border-color: rgba(165,243,252,.55); box-shadow: 0 8px 24px rgba(21,94,117,.5), inset 0 1px 0 rgba(255,255,255,.25); }
+.md-hud-box { background: linear-gradient(180deg, rgba(15,23,42,.9), rgba(30,27,75,.85)); border-color: rgba(165,180,252,.4); box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+#md-scene { border: 4px solid rgba(165,180,252,.65); box-shadow: 0 16px 48px rgba(0,0,0,.65), inset 0 0 80px rgba(30,27,75,.35); }
+#md-banner { background: linear-gradient(180deg, rgba(30,27,75,.95), rgba(30,27,75,.85)); text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+#md-status { background: linear-gradient(180deg, rgba(30,27,75,.93), rgba(49,46,129,.9)); box-shadow: 0 8px 24px rgba(0,0,0,.55); }
+#md-ceremony { background: radial-gradient(ellipse at 50% 34%, rgba(79,70,229,.36), rgba(2,6,23,.42) 82%); backdrop-filter: blur(1.5px); justify-content: flex-start; padding-top: 96px; }
+#md-ceremony-emoji { font-size: 96px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+#md-ceremony-title { text-shadow: 0 4px 0 rgba(30,27,75,.9), 0 0 36px rgba(253,224,71,.85); }
+#md-ceremony-sub { text-shadow: 0 2px 0 rgba(2,6,23,.9); }
+#md-ceremony-stand { background: rgba(2,6,23,.74); border: 3px solid rgba(253,224,71,.5); box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+#md-scene:has(#md-ceremony:not(.hidden)) #md-status, #md-scene:has(#md-ceremony:not(.hidden)) #md-moment { opacity: 0; }
+#md-roster { border: 3px solid rgba(165,180,252,.35); }
+.md-col { background: linear-gradient(180deg, rgba(15,23,42,.88), rgba(30,27,75,.82)); border-color: rgba(165,180,252,.38); box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+#md-cta { box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+#md-streamer button { background: linear-gradient(180deg, #4338ca, #312e81); box-shadow: 0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3); }
+
+/* Pass 2 */
+.md-side-v { font-size: 56px; transition: transform .18s ease; display: inline-block; }
+.md-hud-box { min-width: 200px; padding: 3px 8px; }
+.md-hud-v { font-size: 26px; }
+#md-tension { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); z-index: 9; width: 92%; text-align: center; font-size: 31px; font-weight: 900; color: #fff; background: linear-gradient(180deg,#b91c1c,#7f1d1d); border: 3px solid #fecaca; border-radius: 16px; padding: 9px 16px; box-shadow: 0 10px 28px rgba(0,0,0,.55); animation: md-tension-pulse .5s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes md-tension-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.025); } }
+#md-attract { position: absolute; inset: 110px 50px 180px; z-index: 8; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+#md-attract-emoji { font-size: 140px; line-height: 1.05; filter: drop-shadow(0 12px 20px rgba(0,0,0,.7)); animation: md-attract-bob 1.6s ease-in-out infinite alternate; }
+@keyframes md-attract-bob { from { transform: translateY(-8px) rotate(-3deg); } to { transform: translateY(10px) rotate(3deg); } }
+#md-attract-big { font-size: 62px; font-weight: 900; color: #fff; text-shadow: 0 4px 0 rgba(30,27,75,.9), 0 0 34px rgba(129,140,248,.95); }
+#md-attract-small { font-size: 33px; font-weight: 800; color: #c7d2fe; text-shadow: 0 2px 0 rgba(2,6,23,.9); margin-top: 8px; }
+#md-ceremony-recap { font-size: 27px; font-weight: 800; color: #1e1b4b; background: rgba(224,231,255,.94); border-radius: 14px; padding: 10px 22px; margin-top: 16px; }
+#md-cta { animation: md-cta-pulse 1.8s ease-in-out infinite alternate; }
+@keyframes md-cta-pulse { from { filter: brightness(1); } to { filter: brightness(1.1); } }

@@ -1,0 +1,138 @@
+/* Ball Vacuum — carnival ball pit, canvas scene + DOM HUD. */
+#stage { background: linear-gradient(#e11d48 0%, #fbcfe8 30%, #c4b5fd 72%, #4c1d95 100%); }
+#game { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#hud-top { position: absolute; left: 0; top: 0; width: 100%; padding: 22px 40px 0; z-index: 5; text-align: center; }
+#game-title {
+  display: block; width: fit-content; margin: 0 auto; font-size: 34px; font-weight: 900; letter-spacing: 4px; color: #7c2d12;
+  background: linear-gradient(180deg,#fef3c7,#fde68a); border: 4px solid #92400e;
+  padding: 6px 30px; border-radius: 999px; box-shadow: 0 8px 22px rgba(90,30,10,.35);
+}
+#balls-label {
+  margin: 12px auto 0; display: block; width: fit-content; font-size: 40px; font-weight: 900; letter-spacing: 8px; color: #fff;
+  background: rgba(159,18,57,.78); border: 3px solid rgba(255,255,255,.9);
+  padding: 4px 34px 4px 42px; border-radius: 999px;
+  text-shadow: 0 3px 0 rgba(0,0,0,.3);
+}
+#balls-count {
+  font-size: 148px; font-weight: 900; line-height: 0.98; color: #fff;
+  text-shadow: 0 5px 0 #be185d, 0 12px 32px rgba(0,0,0,.45);
+}
+#balls-wrap { margin-top: 8px; }
+#balls-wrap .tl-bar { margin: 0; display: flex; align-items: center; gap: 16px; }
+#balls-wrap .tl-bar-track {
+  flex: 1; height: 36px; border-radius: 18px; background: rgba(40,10,50,.45);
+  border: 3px solid #fff; box-shadow: inset 0 3px 8px rgba(0,0,0,.35);
+}
+#balls-wrap .tl-bar-fill { background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8); border-radius: 18px; }
+#balls-wrap .tl-bar-value {
+  color: #fff; font-size: 32px; font-weight: 900; margin: 0; min-width: 150px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+#balls-wrap .tl-bar-label { display: none; }
+#round-line {
+  margin-top: 12px; display: inline-block; font-size: 33px; font-weight: 900; color: #fff;
+  background: rgba(76,29,149,.82); border: 3px solid rgba(255,255,255,.85);
+  padding: 7px 26px; border-radius: 999px; text-shadow: 0 2px 6px rgba(0,0,0,.4);
+}
+#status-line {
+  margin-top: 10px; display: inline-block; font-size: 30px; font-weight: 800; color: #4c1d95;
+  background: rgba(255,255,255,.92); padding: 7px 24px; border-radius: 999px;
+  border: 3px solid #f0abfc; box-shadow: 0 6px 18px rgba(76,29,149,.3);
+}
+#bottom-panel {
+  position: absolute; left: 28px; right: 28px; bottom: 24px; z-index: 5;
+  display: flex; gap: 20px;
+}
+.panel-col {
+  border-radius: 26px; padding: 14px 20px 16px;
+  background: linear-gradient(170deg, rgba(59,16,84,.95), rgba(40,10,64,.95));
+  border: 4px solid rgba(240,171,252,.75);
+  box-shadow: 0 14px 34px rgba(30,5,50,.5);
+}
+#feed-col { flex: 1.35; }
+#lb-col { flex: 1; }
+.panel-title { font-size: 25px; font-weight: 900; letter-spacing: 2px; color: #fde047; margin-bottom: 9px; }
+#feed .tl-feed { gap: 6px; }
+#feed .tl-feed-row {
+  font-size: 26px; font-weight: 700; color: #fff; background: rgba(255,255,255,.10);
+  border: 2px solid rgba(255,255,255,.14); border-radius: 13px; padding: 5px 13px;
+}
+#leaderboard .tl-leaderboard { gap: 6px; }
+#leaderboard .tl-lb-row {
+  font-size: 27px; font-weight: 700; color: #fff; background: rgba(255,255,255,.10);
+  border: 2px solid rgba(255,255,255,.14); border-radius: 13px; padding: 5px 13px;
+}
+#leaderboard .tl-lb-rank { color: #fde047; }
+#leaderboard .tl-lb-value { color: #f0abfc; }
+#banner {
+  position: absolute; left: 50%; top: 30%; transform: translateX(-50%); z-index: 8;
+  text-align: center; font-size: 50px; font-weight: 900; color: #fff;
+  background: linear-gradient(160deg, rgba(190,18,60,.96), rgba(124,58,237,.96));
+  border: 5px solid #fff; border-radius: 28px; padding: 26px 38px; max-width: 92%;
+  box-shadow: 0 18px 48px rgba(60,10,60,.55); text-shadow: 0 3px 0 rgba(0,0,0,.25);
+}
+#win-screen {
+  position: absolute; inset: 0; z-index: 9;
+  background: radial-gradient(circle at 50% 38%, rgba(190,24,93,.88), rgba(40,8,64,.94));
+  display: flex; align-items: center; justify-content: center;
+}
+.win-inner {
+  text-align: center; padding: 52px 56px; border-radius: 36px;
+  background: rgba(255,255,255,.10); border: 4px solid rgba(253,224,71,.85);
+}
+.win-title { font-size: 88px; font-weight: 900; color: #fde047; text-shadow: 0 4px 0 #92400e; }
+#win-detail { font-size: 48px; font-weight: 800; margin-top: 18px; color: #fff; }
+.win-sub { font-size: 33px; opacity: .92; margin-top: 28px; color: #f5d0fe; }
+.hidden { display: none !important; }
+
+/* ==== PASS2-JUICE (presentation only; mechanics untouched) ==== */
+.p2-cv{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:60}
+.p2-pill{position:absolute;left:50%;transform:translateX(-50%);z-index:61;pointer-events:none;
+  display:flex;align-items:center;gap:14px;max-width:980px;padding:14px 34px;border-radius:999px;
+  background:rgba(10,12,24,.78);border:3px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 34px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+.p2-pill-dot{width:20px;height:20px;border-radius:50%;background:#4ade80;flex:0 0 auto;
+  box-shadow:0 0 14px #4ade80;animation:p2pulse 1.6s ease-in-out infinite}
+.p2-pill-txt{font-size:44px;font-weight:900;letter-spacing:.4px;color:#fff;white-space:nowrap;
+  text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.p2-pill.tense{border-color:#f87171;background:rgba(80,10,16,.85);animation:p2tense .55s ease-in-out infinite alternate}
+.p2-pill.tense .p2-pill-dot{background:#f87171;box-shadow:0 0 16px #f87171}
+.p2-pill.teach{border-color:#fbbf24;background:rgba(60,42,4,.85)}
+.p2-pill.teach .p2-pill-dot{background:#fbbf24;box-shadow:0 0 14px #fbbf24}
+@keyframes p2pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes p2tense{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.045)}}
+.p2-combo{position:absolute;right:26px;z-index:61;pointer-events:none;text-align:center;
+  padding:12px 24px;border-radius:24px;background:rgba(70,20,4,.85);border:3px solid #fb923c;
+  opacity:0;transform:translateY(-16px) scale(.85);transition:opacity .25s,transform .25s}
+.p2-combo.on{opacity:1;transform:none}
+.p2-combo.pop{animation:p2pop .32s ease-out}
+.p2-combo-n{font-size:42px;font-weight:900;color:#fdba74;white-space:nowrap}
+.p2-combo-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}
+.p2-combo-bar i{display:block;height:100%;background:#fb923c;border-radius:5px}
+@keyframes p2pop{0%{scale:1.28}100%{scale:1}}
+.p2-toast{position:absolute;left:26px;z-index:61;pointer-events:none;max-width:620px;
+  padding:14px 28px;border-radius:24px;background:rgba(8,40,24,.88);border:3px solid #4ade80;
+  font-size:40px;font-weight:900;color:#bbf7d0;opacity:0;transform:translateX(-40px)}
+.p2-toast.go{animation:p2toast 3.6s ease-out forwards}
+@keyframes p2toast{0%{opacity:0;transform:translateX(-60px) scale(.9)}
+  10%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+.p2-recap{position:absolute;left:50%;top:760px;transform:translateX(-50%);z-index:63;pointer-events:none;
+  width:860px;padding:44px 40px;border-radius:40px;text-align:center;
+  background:linear-gradient(160deg,rgba(24,20,52,.94),rgba(64,24,72,.94));
+  border:5px solid #fbbf24;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.p2-recap.go{animation:p2recap .6s cubic-bezier(.2,1.6,.4,1)}
+.p2-recap-t{font-size:72px;font-weight:900;color:#fde047;text-shadow:0 5px 0 rgba(0,0,0,.4)}
+.p2-recap-s{font-size:42px;font-weight:700;color:#fff;margin-top:16px;line-height:1.35}
+@keyframes p2recap{from{opacity:0;transform:translateX(-50%) translateY(90px) scale(.8)}
+  to{opacity:1;transform:translateX(-50%)}}
+.p2-flash{position:absolute;inset:0;z-index:59;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 45%,transparent 42%,rgba(255,240,180,.5) 100%)}
+.p2-flash.go{animation:p2flash .45s ease-out}
+@keyframes p2flash{0%{opacity:1}100%{opacity:0}}
+.p2-mute{position:absolute;top:18px;right:18px;z-index:64;width:76px;height:76px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.4);background:rgba(10,12,24,.65);font-size:36px;cursor:pointer}
+#feed{max-height:258px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+#status-line{animation:p2prompt 2.2s ease-in-out infinite}
+@keyframes p2prompt{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+
+

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sân khấu tình yêu · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ls-header">
+    <div id="ls-neon">💖 GIAI ĐOẠN TÌNH YÊU</div>
+    <div id="ls-hud">
+      <div class="ls-hud-box"><span class="ls-hud-k">⏱️ · NGÀY</span><span id="ls-timer" class="ls-hud-v">—</span></div>
+      <div class="ls-hud-box"><span class="ls-hud-k">💘 ĐƯỜNG ĐO PHÙ HỢP</span><span id="ls-meter-num" class="ls-hud-v">0%</span></div>
+      <div class="ls-hud-box"><span class="ls-hud-k">👥 KHÁN GIẢ</span><span id="ls-audience" class="ls-hud-v">0</span></div>
+      <div class="ls-hud-box"><span class="ls-hud-k">💑 ĐÁP ỨNG</span><span id="ls-matches" class="ls-hud-v">0</span></div>
+    </div>
+    <div id="ls-meter-bar"><span id="ls-meter-fill">💘</span></div>
+    <div id="ls-status">💬 Nhập ngày để ngồi · khán giả quyết định với thích và trái tim!</div>
+  </div>
+  <div id="ls-stage-wrap">
+    <canvas id="ls-canvas" width="1080" height="960"></canvas>
+    <div id="ls-spotlight"></div>
+    <div id="ls-daters">
+      <div class="ls-dater" id="ls-dater-a">
+        <div class="ls-chair">🪑</div>
+        <div class="ls-dater-avatar"></div>
+        <div class="ls-dater-name">Trọng A · chờ…</div>
+      </div>
+      <div id="ls-heart">💖</div>
+      <div class="ls-dater" id="ls-dater-b">
+        <div class="ls-chair">🪑</div>
+        <div class="ls-dater-avatar"></div>
+        <div class="ls-dater-name">Trọng B · chờ…</div>
+      </div>
+    </div>
+    <div id="ls-question" class="hidden">❓ <span id="ls-question-text"></span></div>
+    <div id="ls-verdict" class="hidden">
+      <div id="ls-verdict-emoji">💘</div>
+      <div id="ls-verdict-title">ĐÚNG RỒI!</div>
+      <div id="ls-verdict-sub"></div>
+    </div>
+    <div id="ls-fx"></div>
+  </div>
+  <div id="ls-mid">
+    <div id="ls-nextup-title">⏭️ TIẾP THEO</div>
+    <div id="ls-nextup">Không có tình nguyện viên nào cho đến nay!</div>
+    <div id="ls-audience-title">👥 KHÁN GIẢ TRONG STUDIO</div>
+    <div id="ls-audience-grid"></div>
+    <div id="ls-wall-title">💘 BỨC TƯỜNG TÌNH YÊU</div>
+    <div id="ls-wall">Không có cặp nào · là trận đấu đầu tiên!</div>
+    <div id="ls-feed"></div>
+  </div>
+  <div id="ls-bottom">
+    <div id="ls-cta">💬 Bất kỳ tin nhắn chat = ghế khán giả · Kiểu <b>HẸN HÒ</b> tình nguyện · ❤️ Lượt thả tim +1 match · 🎁 Small +5, vòng hoa bình phương + 20, lớn tắm hoa hồng +40 · 🔁 Chia sẻ + 5 · ➕ Hãy theo sau + 5 ( sóng!)</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tàu điện thành phố · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="ct-header">
+    <div id="ct-title">TÀU ĐIỆN THÀNH PHỐ</div>
+    <div id="ct-theme-line"><span id="ct-theme">📍 Luân Đôn</span> <span id="ct-route">Đường 1</span></div>
+    <div id="ct-hud">
+      <div class="ct-hud-box"><span class="ct-hud-k">⛽ · KHÍ</span><span id="ct-gas-num" class="ct-hud-v">100 / 100</span></div>
+      <div class="ct-hud-box"><span class="ct-hud-k">🚏 TRẠM</span><span id="ct-station" class="ct-hud-v">3 / 8</span></div>
+      <div class="ct-hud-box"><span class="ct-hud-k">🧑‍🤝‍🧑 NGƯỜI ĐI XE</span><span id="ct-riders" class="ct-hud-v">0</span></div>
+      <div class="ct-hud-box"><span class="ct-hud-k">👨‍✈️ · LÁI XE</span><span id="ct-driver" class="ct-hud-v">—</span></div>
+    </div>
+    <div id="ct-gas-bar"><span id="ct-gas-fill"></span></div>
+    <div id="ct-status">🚋 Tất cả lên tàu!</div>
+  </div>
+  <div id="ct-canvas-wrap">
+    <canvas id="ct-canvas" width="1080" height="960"></canvas>
+    <div id="ct-station-card" class="hidden">
+      <div id="ct-station-emoji">🚏</div>
+      <div id="ct-station-name">Trạm</div>
+      <div id="ct-station-sub">Cửa mở · bưu thiếp được!</div>
+    </div>
+    <div id="ct-celebration" class="hidden">
+      <div id="ct-celebration-card">
+        <div id="ct-celebration-emoji">🎉</div>
+        <div id="ct-celebration-title">ĐƯỜNG ĐI HOÀN TẤT!</div>
+        <div id="ct-celebration-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div id="ct-mid">
+    <div id="ct-next">Giao tiếp tiếp: <span id="ct-next-name">—</span></div>
+    <div id="ct-passengers-title">🧑‍🤝‍🧑 TRÊN TÀU</div>
+    <div id="ct-passengers"></div>
+    <div id="ct-feed"></div>
+  </div>
+  <div id="ct-bottom">
+    <div id="ct-cta">Bình luận để đón tàu điện. Cùng đưa hành khách qua các trạm trong thành phố.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* Hill Clash — full canvas hill scene, terraced vehicle decks, tug-of-war gauge */
+#stage { background: linear-gradient(180deg, #0284c7 0%, #38bdf8 26%, #4ade80 68%, #166534 100%); display: flex; flex-direction: column; }
+#hc-header { padding: 14px 30px 4px; text-align: center; z-index: 2; }
+#hc-title { font-size: 58px; font-weight: 900; letter-spacing: 3px; color: #fff; text-shadow: 0 0 20px rgba(2,132,199,.9), 0 4px 0 rgba(0,0,0,.35); }
+#hc-hud { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+.hc-hud-box { background: linear-gradient(180deg, rgba(8,47,73,.82), rgba(12,74,110,.82)); border: 2px solid rgba(186,230,253,.5); border-radius: 20px; padding: 7px 18px; display: flex; flex-direction: column; align-items: center; min-width: 178px; box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+.hc-hud-k { font-size: 20px; font-weight: 900; letter-spacing: 1px; color: #bae6fd; }
+.hc-hud-v { font-size: 38px; font-weight: 900; color: #fff; line-height: 1.08; }
+#hc-status { font-size: 27px; font-weight: 900; text-align: center; color: #fff; margin-top: 9px; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
+#hc-gauge-wrap { display: flex; align-items: center; gap: 12px; padding: 16px 30px 0; }
+#hc-gauge-label-a, #hc-gauge-label-b { font-size: 27px; font-weight: 900; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,.55); white-space: nowrap; }
+#hc-gauge { position: relative; flex: 1; height: 36px; background: linear-gradient(90deg, #dc2626 0%, #f87171 42%, #ffffff 50%, #60a5fa 58%, #2563eb 100%); border-radius: 18px; border: 3px solid rgba(255,255,255,.9); box-shadow: inset 0 3px 8px rgba(0,0,0,.35), 0 5px 14px rgba(0,0,0,.3); }
+#hc-gauge-centre { position: absolute; left: 50%; top: -7px; bottom: -7px; width: 5px; background: #fff; transform: translateX(-50%); border-radius: 3px; box-shadow: 0 0 8px rgba(0,0,0,.4); }
+#hc-gauge-marker { position: absolute; left: 50%; top: -40px; transform: translateX(-50%); font-size: 44px; transition: left .3s linear; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+#hc-pushbars { padding: 9px 30px 0; display: flex; flex-direction: column; gap: 6px; }
+.hc-push { display: flex; align-items: center; gap: 10px; }
+.hc-push-name { font-size: 24px; font-weight: 900; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,.55); width: 150px; }
+.hc-push-track { flex: 1; height: 23px; background: rgba(0,0,0,.42); border: 2px solid rgba(255,255,255,.45); border-radius: 12px; overflow: hidden; }
+#hc-push-a-fill { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, #dc2626 0 20px, #f87171 20px 40px); transition: width .3s linear; }
+#hc-push-b-fill { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, #2563eb 0 20px, #60a5fa 20px 40px); transition: width .3s linear; }
+.hc-push-num { font-size: 27px; font-weight: 900; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,.55); width: 92px; text-align: right; }
+#hc-hill { position: relative; margin: 12px 20px 0; flex: 1; min-height: 0; border-radius: 28px; overflow: hidden; background: #38bdf8; border: 4px solid rgba(255,255,255,.65); box-shadow: 0 16px 44px rgba(0,0,0,.45); }
+#hc-bg, #hc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hc-summit, #hc-lane-a, #hc-lane-b, #hc-fx { display: none; }
+#hc-mid { padding: 8px 30px 0; }
+#hc-top-title { font-size: 23px; font-weight: 900; color: #fff; margin: 3px 0 4px; text-shadow: 0 2px 5px rgba(0,0,0,.5); }
+#hc-top .tl-lb-row { font-size: 25px; padding: 5px 12px; margin-top: 4px; background: rgba(6,60,35,.55); border: 1px solid rgba(255,255,255,.22); }
+#hc-feed .tl-feed-row { font-size: 24px; background: rgba(6,60,35,.62); margin-top: 5px; border-radius: 12px; padding: 5px 12px; }
+#hc-bottom { padding: 9px 30px 18px; }
+#hc-cta { font-size: 24px; font-weight: 900; text-align: center; background: linear-gradient(90deg, rgba(127,29,29,.92), rgba(20,83,45,.92), rgba(30,58,138,.92)); border: 2px solid rgba(255,255,255,.45); border-radius: 18px; padding: 13px 12px; color: #fff; line-height: 1.35; box-shadow: 0 8px 24px rgba(0,0,0,.35); }

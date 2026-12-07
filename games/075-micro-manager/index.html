@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sếp quản từng ly · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="mm-header">
+    <div id="mm-title">SẾP QUẢN TỪNG LY</div>
+    <div id="mm-subtitle">Bố tôi có thể làm xong trước thời hạn?</div>
+    <div id="mm-hud">
+      <div class="mm-hud-box"><span class="mm-hud-k">⏰ · THỜI HẠN</span><span id="mm-timer" class="mm-hud-v">--</span></div>
+      <div class="mm-hud-box"><span class="mm-hud-k">📄 NHIỆM VỤ</span><span id="mm-task" class="mm-hud-v">—</span></div>
+      <div class="mm-hud-box"><span class="mm-hud-k">🛎️ SỰ GIÁN ĐOẠN</span><span id="mm-count" class="mm-hud-v">0</span></div>
+      <div class="mm-hud-box"><span class="mm-hud-k">😤 SỰ SỤP ĐỔ</span><span id="mm-melt" class="mm-hud-v">0/3</span></div>
+      <div class="mm-hud-box"><span class="mm-hud-k">🏆 NHIỆM VỤ ĐÃ HOÀN THÀNH</span><span id="mm-done" class="mm-hud-v">0</span></div>
+    </div>
+    <div id="mm-progress"></div>
+    <div id="mm-next">📋 Chọn nhiệm vụ chán nản hôm nay…</div>
+  </div>
+  <div id="mm-scene">
+    <canvas id="mm-canvas" width="1032" height="880"></canvas>
+    <div id="mm-moment">💼 Văn phòng đang yên tĩnh. Quà tặng sẽ làm gián đoạn công việc!</div>
+    <div id="mm-popups"></div>
+    <div id="mm-results" class="hidden">
+      <div id="mm-results-card">
+        <div id="mm-results-emoji">✅</div>
+        <div id="mm-results-title">NHIỆM VỤ ĐÃ HOÀN THÀNH!</div>
+        <div id="mm-results-sub"></div>
+        <div id="mm-results-top"></div>
+      </div>
+    </div>
+    <div id="mm-legacy">
+      <div id="mm-office">🪟 🗄️ 🪴 🖼️ 🕐</div>
+      <div id="mm-desk">
+        <div id="mm-worker">🧑‍💻<span id="mm-worker-label">- Thằng quạt, làm việc…</span></div>
+        <div id="mm-desk-items">🖥️ ⌨️ 📄📄 ☕ 📎 🗂️</div>
+        <div id="mm-stickies"></div>
+      </div>
+    </div>
+    <div id="mm-fx"></div>
+  </div>
+  <div id="mm-mid">
+    <div class="mm-cols">
+      <div class="mm-col"><div class="mm-col-title">🧑‍💼 MÁY CẮT ĐỨT ĐẦU</div><div id="mm-leaderboard"></div></div>
+      <div class="mm-col"><div class="mm-col-title">📎 TIẾP CẬN VĂN PHÒNG</div><div id="mm-feed"></div></div>
+    </div>
+  </div>
+  <div id="mm-bottom">
+    <div id="mm-controls">
+      <button id="mm-work" type="button">⌨️ · ĐỌC DỊ)</button>
+      <button id="mm-mute" type="button">🔊 Đang bật tiếng</button>
+    </div>
+    <div id="mm-cta">🎁 Small = “Câu hỏi chính xác về sự xuất hiện của máy tính · 🎁 Yêu cầu họp vừa · 🎁 Lớn = CÂU HỎI yêu cầu một cập nhật trạng thái · ❤️ / Chia / chia sẻ / _ Theo sau tập trung nâng cao · 💬 Comments = sticky notes</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xâu hạt làm bùa · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bc-header">
+    <div id="bc-title">XÂU HẠT LÀM BÙA</div>
+    <div id="bc-subtitle">Ảnh của bạn, được xây dựng một hạt đúc vào một quyến rũ của một chiếc fuse-bead ✨</div>
+    <div id="bc-hud">
+      <div class="bc-hud-box"><span class="bc-hud-k">🎨 GIỜ LÀM</span><span id="bc-current" class="bc-hud-v">—</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">🧮 HỘI NGHỊ ĐỊA HẠT</span><span id="bc-beads" class="bc-hud-v">0 / 0</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">🧍 ĐƯỜNG XẾP</span><span id="bc-queue-count" class="bc-hud-v">0</span></div>
+      <div class="bc-hud-box"><span class="bc-hud-k">🖼️ PHÒNG TRƯNG BÀY</span><span id="bc-gallery-count" class="bc-hud-v">0 / 3</span></div>
+    </div>
+    <div id="bc-next">Bình luận <b>tôi</b>, theo dõi hoặc chia sẻ cho một phép màu miễn phí</div>
+  </div>
+  <div id="bc-scene">
+    <canvas id="bc-canvas" width="1032" height="888"></canvas>
+    <div id="bc-board-wrap">
+      <canvas id="bc-board" width="560" height="560"></canvas>
+      <div id="bc-shine" class="hidden"></div>
+      <div id="bc-showcase" class="hidden"></div>
+    </div>
+    <div id="bc-side">
+      <div id="bc-ref"></div>
+      <svg id="bc-ring" width="170" height="170" viewBox="0 0 170 170">
+        <circle cx="85" cy="85" r="72" class="bc-ring-bg"></circle>
+        <circle id="bc-ring-fill" cx="85" cy="85" r="72"></circle>
+        <text id="bc-ring-text" x="85" y="96" text-anchor="middle">0%</text>
+      </svg>
+      <div id="bc-shape-label">⭕ · quyến rũ tròn</div>
+      <div id="bc-queue-title">🧍 TIẾP THEO</div>
+      <div id="bc-queue"></div>
+    </div>
+    <div id="bc-session" class="hidden">
+      <div id="bc-session-card">
+        <div id="bc-session-emoji">🖼️🌸✨</div>
+        <div id="bc-session-title">PHÒNG TRƯNG BÀY HOÀN TẤT!</div>
+        <div id="bc-session-sub"></div>
+      </div>
+    </div>
+    <div id="bc-fx"></div>
+  </div>
+  <div id="bc-gallery-wrap">
+    <div id="bc-gallery-title">🖼️ NHỮNG MỰC QUYẾN RŨ HOÀN THÀNH</div>
+    <div id="bc-gallery"></div>
+  </div>
+  <div id="bc-mid">
+    <div class="bc-col">
+      <div class="bc-col-title">💖 NHỮNG NGƯỜI ỦNG HỘ HÀNG ĐẦU</div>
+      <div id="bc-leaderboard"></div>
+    </div>
+    <div class="bc-col">
+      <div class="bc-col-title">🧵 ĐÁNH GIÁ STUDIO</div>
+      <div id="bc-feed"></div>
+    </div>
+  </div>
+  <div id="bc-bottom">
+    <div id="bc-cta">💬 Bình luận <b>tôi</b> / ➕ Theo dõi / 🔁 Chia sẻ = free charm queue &nbsp;•&nbsp; ❤️ Lượt thả tim = beads placed faster &nbsp;•&nbsp; 🎁 Quà nhỏ = queue-nhảy lên ❤️ heart &nbsp;•&nbsp; 🎁 Medium = ⭐ star + sparkle &nbsp;•&nbsp; 🎁 Large = 🌈 rainbow glitter showcase</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bói bài Tarot · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="mt-header">
+    <div id="mt-title">BÓI BÀI TAROT</div>
+    <div id="mt-subtitle">Nhập hoặc hỏi một câu hỏi · thẻ sẽ trả lời, nhẹ nhàng</div>
+    <div id="mt-hud">
+      <div class="mt-hud-box"><span class="mt-hud-k">🃏 ĐỌC ĐƯỢC THỰC HIỆN</span><span id="mt-done" class="mt-hud-v">0</span></div>
+      <div class="mt-hud-box"><span class="mt-hud-k">👥 ĐỨNG HÀNG</span><span id="mt-qlen" class="mt-hud-v">0</span></div>
+      <div class="mt-hud-box"><span class="mt-hud-k">🕯️ NĂNG LƯỢNG NẾN</span><span id="mt-energy" class="mt-hud-v">0</span></div>
+      <div class="mt-hud-box"><span class="mt-hud-k">💜 BỨC TIM</span><span id="mt-hearts" class="mt-hud-v">0</span></div>
+    </div>
+    <div id="mt-energy-bar"></div>
+  </div>
+  <div id="mt-scene">
+    <div id="mt-banner">🔮 NHẬP CHO VIỆC ĐỌC CỦA BẠN</div>
+    <canvas id="mt-canvas" width="1032" height="1000"></canvas>
+    <div id="mt-asker" class="hidden">
+      <span id="mt-asker-avatar"></span>
+      <span id="mt-asker-text"></span>
+    </div>
+    <div id="mt-table">
+      <div id="mt-reader">🧙‍♀️</div>
+      <div class="mt-candle" id="mt-candle-l">🕯️</div>
+      <div class="mt-candle" id="mt-candle-r">🕯️</div>
+      <div id="mt-ball">🔮</div>
+      <div id="mt-cards"></div>
+      <div id="mt-shuffle" class="hidden">🃏🃏🃏</div>
+    </div>
+    <div id="mt-verdict" class="hidden">
+      <div id="mt-verdict-emoji">✨</div>
+      <div id="mt-verdict-title">THẺ NÓI…</div>
+      <div id="mt-verdict-text"></div>
+      <div id="mt-verdict-sub"></div>
+      <div id="mt-verdict-recap"></div>
+    </div>
+    <div id="mt-tension" style="display:none"></div>
+    <div id="mt-attract" style="display:none"><div id="mt-attract-emoji">🔮</div><div id="mt-attract-big">Nhập vào chat</div><div id="mt-attract-small">tham gia hàng đọc</div></div>
+    <div id="mt-status">🌙 Bảng đã sẵn sàng. Hãy bình luận hoặc hỏi một câu hỏi kết thúc bằng · ? ·</div>
+    <div id="mt-moment">🎁 món quà trung bình = nhảy hàng VIP · lớn = nhảy + 5 thẻ lan rộng · ❤️ Trái tim nuôi dưỡng những ngọn nến</div>
+    <div id="mt-fx"></div>
+  </div>
+  <div id="mt-mid">
+    <div id="mt-spotlight">🏆 Đọc giờ: chờ đợi đọc lần đầu tiên…</div>
+    <div class="mt-cols">
+      <div class="mt-col"><div class="mt-col-title">👥 ĐƯỜNG ĐỌC</div><div id="mt-queue"></div></div>
+      <div class="mt-col"><div class="mt-col-title">🃏 NHỮNG BÀI ĐỌC GẦN ĐÂY</div><div id="mt-recent"></div></div>
+      <div class="mt-col"><div class="mt-col-title">✨ ĂN TRÒN</div><div id="mt-feed"></div></div>
+    </div>
+  </div>
+  <div id="mt-bottom">
+    <div id="mt-cta">💬 hoặc câu hỏi = hãy nhập hàng đợi · 🎁 Nhảy VIP / 5 lá bài · ❤️ _Trái tim = năng lượng nến + con dấu trái tim · ➕ Xin mời kéo. · 🔁 Chia sẻ = sao sáng</div>
+    <div id="mt-streamer">
+      <button id="mt-btn-next" type="button">🃏 Khớp tiếp theo (Thế độ)</button>
+      <button id="mt-btn-skip" type="button">⏭️ · Lượt đọc (N)</button>
+      <button id="mt-btn-auto" type="button">🤖 Tự động tiến: BẬT</button>
+      <button id="mt-btn-question" type="button">❓ Câu hỏi: CHI · N</button>
+      <button id="mt-btn-mute" type="button">🔊 Đang bật tiếng</button>
+    </div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

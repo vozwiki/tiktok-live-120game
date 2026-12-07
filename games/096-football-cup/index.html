@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cúp bóng đá · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="fc-header">
+    <div id="fc-title">CÚP BÓNG ĐÁ</div>
+    <div id="fc-subtitle">GÕ BRAZIL OR FRANCE · quà tặng của bạn gửi bạn vào một cuộc chạy đua vào mục tiêu!</div>
+    <div id="fc-scoreboard">
+      <div class="fc-team" id="fc-team-a">
+        <span class="fc-flag" id="fc-flag-a">🇧🇷</span>
+        <span class="fc-name" id="fc-name-a">BRA-XIN</span>
+        <span class="fc-score" id="fc-score-a">0</span>
+        <span class="fc-fans" id="fc-fans-a">0 máy bay sạc</span>
+      </div>
+      <div id="fc-clockbox">
+        <span id="fc-clock">0:00</span>
+        <span id="fc-phase">GIAO BÓNG</span>
+        <span id="fc-match">Khớp 1 · cups 0–0</span>
+      </div>
+      <div class="fc-team" id="fc-team-b">
+        <span class="fc-flag" id="fc-flag-b">🇫🇷</span>
+        <span class="fc-name" id="fc-name-b">PHÁP</span>
+        <span class="fc-score" id="fc-score-b">0</span>
+        <span class="fc-fans" id="fc-fans-b">0 máy bay sạc</span>
+      </div>
+    </div>
+    <div id="fc-momentum">
+      <div id="fc-mom-a"></div>
+      <div id="fc-mom-b"></div>
+    </div>
+  </div>
+  <div id="fc-scene">
+    <div id="fc-banner" class="play">⚽ KICKOFF — GÕ BRAZIL OR FRANCE TO THAM GIA!</div>
+    <canvas id="fc-canvas" width="1032" height="960"></canvas>
+    <div id="fc-goalflash" class="hidden"></div>
+    <div id="fc-legacy">
+    <div id="fc-pitch">
+      <div class="fc-goal fc-goal-top" id="fc-goal-a">🥅</div>
+      <div class="fc-box fc-box-top"></div>
+      <div class="fc-halfway"></div>
+      <div class="fc-circle"></div>
+      <div class="fc-box fc-box-bottom"></div>
+      <div class="fc-goal fc-goal-bottom" id="fc-goal-b">🥅</div>
+      <div id="fc-stands-a" class="fc-stands fc-stands-left"></div>
+      <div id="fc-stands-b" class="fc-stands fc-stands-right"></div>
+      <div id="fc-runner" class="hidden"><span id="fc-runner-face"></span><span id="fc-runner-ball">⚽</span></div>
+    </div>
+    </div>
+    <div id="fc-moment">🏟️ Sân vận động đang tràn ngập. Hãy chọn đội của mình, rồi tặng quà tấn công!</div>
+    <div id="fc-ceremony" class="hidden">
+     <div id="fc-ceremony-card">
+      <div id="fc-ceremony-emoji">🏆⚽🎉</div>
+      <div id="fc-ceremony-title">BRAZIL THẮNG GIẢI!</div>
+      <div id="fc-ceremony-face"></div>
+      <div id="fc-ceremony-sub"></div>
+      <div id="fc-ceremony-stand"></div>
+     </div>
+    </div>
+    <div id="fc-fx"></div>
+  </div>
+  <div id="fc-mid">
+    <div id="fc-last">⚽ · Nhập BRAZIL hoặc FRANCE · quà tặng đặt ảnh của bạn trên người chơi!</div>
+    <div class="fc-cols">
+      <div class="fc-col"><div class="fc-col-title" id="fc-col-a">🇧🇷 NHỮNG NGƯỜI GHI BÀN HÀNG ĐẦU</div><div id="fc-board-a"></div></div>
+      <div class="fc-col"><div class="fc-col-title" id="fc-col-b">🇫🇷 NHỮNG NGƯỜI GHI BÀN HÀNG ĐẦU</div><div id="fc-board-b"></div></div>
+      <div class="fc-col"><div class="fc-col-title">🏟️ ĐÁNH THỨC ĂN PHÙ HỢP</div><div id="fc-feed"></div></div>
+    </div>
+  </div>
+  <div id="fc-bottom">
+    <div id="fc-cta">💬 Bình luận <b>BRA-XIN</b> 🇧🇷 / <b>PHÁP</b> 🇫🇷 = Tham gia đội · 🎁 Tiểu = cầu thủ chạy (~40% đích) · 🎁 Vừa = vội sao chạy (~70%) · 🎁 Lớn = Mục tiêu bảo đảm · ❤️ Trái tim lấp đầy đà tấn công. · ➕ Hãy theo sau = fan hâm mộ trên khán đài · 🔁 Chia sẻ = Đám đông sóng</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>

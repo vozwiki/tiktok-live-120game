@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đài phát thanh thư giãn · Trò chơi tương tác</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../engine/tiklive.css">
+<link rel="stylesheet" href="../../engine/scenes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../engine/presentation.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sr-header">
+    <div id="sr-onair">● TRÊN KHÔNG</div>
+    <div id="sr-title">ĐÀI PHÁT THANH THƯ GIÃN</div>
+    <div id="sr-subtitle">Những bài hát chậm, những bức chân dung sống · mọi món quà đều được vẽ trên ghế!</div>
+    <div id="sr-songbar"></div>
+    <div id="sr-hud">
+      <div class="sr-hud-box"><span class="sr-hud-k">🎨 CÁC BỨC CHÂN DUNG ĐƯỢC THỰC HIỆN</span><span id="sr-done" class="sr-hud-v">0</span></div>
+      <div class="sr-hud-box"><span class="sr-hud-k">📶 TÍN HIỆU</span><span id="sr-signal" class="sr-hud-v">40%</span></div>
+      <div class="sr-hud-box"><span class="sr-hud-k">🖼️ ĐỨNG HÀNG</span><span id="sr-queue" class="sr-hud-v">0</span></div>
+      <div class="sr-hud-box"><span class="sr-hud-k">👑 HÌNH ẢNH ĐÊM</span><span id="sr-night" class="sr-hud-v">—</span></div>
+    </div>
+    <div id="sr-next">🎁 Hãy gửi cho tôi bất kỳ món quà nào · bức chân dung của bạn được vẽ trực tiếp, từng bước!</div>
+  </div>
+  <div id="sr-scene">
+    <canvas id="sr-scene-canvas" width="1032" height="950"></canvas>
+    <div id="sr-moment">🌙 Studio ấm áp và vinyl quay…</div>
+    <div id="sr-dedication">💌 Những lời cống hiến xuất hiện ở đây · bình luận · để [tên] · với món quà của bạn!</div>
+    <div id="sr-legacy">
+      <div id="sr-studio">🪔 🎙️ 📻 🕯️ 🎷</div>
+      <div id="sr-easel-wrap">
+        <div id="sr-easel" class="frame-decorative">
+          <canvas id="sr-canvas" width="560" height="560"></canvas>
+          <div id="sr-caption">🌙 Hình ảnh trang trí · mặt trăng trên phòng thu</div>
+        </div>
+        <div id="sr-easel-legs">tôm;&nbsp; & nnbsp; tôm & nnbsp;&nbsp; & nnbsp; dời sang một bên</div>
+      </div>
+      <div id="sr-gallery-title">🖼️ BỨC TƯỜNG PHÒNG TRƯNG BÀY</div>
+      <div id="sr-gallery"><div class="sr-gallery-empty">Những bức chân dung xong treo ở đây…</div></div>
+    </div>
+    <div id="sr-fx"></div>
+  </div>
+  <div id="sr-mid">
+    <div class="sr-cols">
+      <div class="sr-col"><div class="sr-col-title">🎵 Song LIST · bình luận một tiêu đề để yêu cầu</div><div id="sr-songs"></div></div>
+      <div class="sr-col"><div class="sr-col-title">💌 TICK CỦA YÊU CẦU</div><div id="sr-feed"></div></div>
+    </div>
+  </div>
+  <div id="sr-bottom">
+    <div id="sr-controls">
+      <button id="sr-mute" type="button">🔊 Đang bật tiếng</button>
+      <button id="sr-pick" type="button">👑 Chọn chân dung của đêm</button>
+      <button id="sr-skip" type="button">⏭️ · Bài hát tiếp theo</button>
+    </div>
+    <div id="sr-cta">Gửi lời nhắn cho đài phát thanh đêm và chọn bài nhạc tiếp theo.</div>
+  </div>
+</div>
+<script src="../../engine/tiklive.js"></script>
+<script defer src="../../engine/live.js"></script>
+<script src="game.js"></script>
+<script src="../../engine/scene-profiles.js"></script>
+<script src="../../engine/scenes.js"></script>
+<script src="../../engine/input-vi.js"></script>
+<script src="../../engine/voice-lines.js"></script>
+<script src="../../engine/presentation.js"></script>
+</body>
+</html>
